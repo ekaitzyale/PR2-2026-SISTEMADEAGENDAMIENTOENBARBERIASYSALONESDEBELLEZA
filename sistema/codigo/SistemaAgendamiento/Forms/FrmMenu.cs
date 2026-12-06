@@ -35,6 +35,8 @@ namespace SistemaAgendamiento.Forms
         private Label fechaAgenda;
         private MonthCalendar calendario;
         private FlowLayoutPanel tarjetasInicio;
+        private FlowLayoutPanel accesosInicio;
+        private Label notaInicio;
         private int versionConsulta;
         private bool cancelando, cambiandoEstado;
 
@@ -72,7 +74,7 @@ namespace SistemaAgendamiento.Forms
         private void ConstruirInterfaz()
         {
             var lateral = new Panel { Dock = DockStyle.Left, Width = 220, BackColor = panel, Padding = new Padding(18, 24, 18, 15) };
-            var marca = new Label { Text = "✦  BARBER & BEAUTY", Dock = DockStyle.Top, Height = 70, ForeColor = dorado, Font = new Font("Segoe UI", 13, FontStyle.Bold) };
+            var marca = new Label { Text = "✦  BARBER & BEAUTY", UseMnemonic = false, Dock = DockStyle.Top, Height = 70, ForeColor = dorado, Font = new Font("Segoe UI", 13, FontStyle.Bold) };
             navegacion = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true };
             navegacion.Controls.Add(Boton("⌂   Panel principal", async (s, e) => await MostrarInicio()));
             navegacion.Controls.Add(Boton("◉   Clientes", async (s, e) => await MostrarModulo("Clientes")));
@@ -81,6 +83,15 @@ namespace SistemaAgendamiento.Forms
             navegacion.Controls.Add(Boton("▦   Citas y agenda", async (s, e) => await MostrarModulo("Citas")));
             navegacion.Controls.Add(Boton("↻   Actualizar", async (s, e) => await Actualizar()));
             navegacion.Controls.Add(Boton("⏻   Salir", (s, e) => Close()));
+            navegacion.Resize += (s, e) =>
+            {
+                int ancho = Math.Max(1, navegacion.ClientSize.Width - SystemInformation.VerticalScrollBarWidth);
+                foreach (Control boton in navegacion.Controls)
+                {
+                    boton.Width = ancho;
+                    boton.Margin = new Padding(0, 5, 0, 5);
+                }
+            };
             lateral.Controls.Add(navegacion);
             lateral.Controls.Add(marca);
 
@@ -91,7 +102,7 @@ namespace SistemaAgendamiento.Forms
             encabezado.Controls.Add(subtitulo);
             encabezado.Controls.Add(titulo);
             estado = new Label { Dock = DockStyle.Bottom, Height = 32, ForeColor = secundario, Font = new Font("Segoe UI", 9) };
-            contenido = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
+            contenido = new Panel { Dock = DockStyle.Fill };
             contenido.Resize += AjustarTarjetas;
             principal.Controls.Add(contenido);
             principal.Controls.Add(estado);
@@ -107,7 +118,10 @@ namespace SistemaAgendamiento.Forms
             subtitulo.Text = descripcion;
             while (contenido.Controls.Count > 0) contenido.Controls[0].Dispose();
             tarjetasInicio = null;
+            accesosInicio = null;
+            notaInicio = null;
             tabla = null;
+            calendario = null;
             buscarCliente = null;
             estado.Text = "Sistema de agendamiento  •  " + DateTime.Now.ToString("dd/MM/yyyy");
         }
@@ -128,7 +142,7 @@ namespace SistemaAgendamiento.Forms
         {
             Encabezado("Inicio", "Resumen de tu negocio y acceso rápido a las operaciones");
             var disposicion = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true };
-            var tarjetas = new FlowLayoutPanel { Width = 1050, Height = 155, AutoSize = false, WrapContents = true };
+            var tarjetas = new FlowLayoutPanel { AutoSize = false, WrapContents = true };
             tarjetasInicio = tarjetas;
             string[] nombres = { "Clientes registrados", "Profesionales activos", "Servicios activos", "Citas programadas" };
             var indicadores = new Label[nombres.Length];
@@ -136,11 +150,13 @@ namespace SistemaAgendamiento.Forms
                 tarjetas.Controls.Add(Tarjeta(nombres[i], out indicadores[i]));
             disposicion.Controls.Add(tarjetas);
             disposicion.Controls.Add(Etiqueta("ACCESOS RÁPIDOS", 12, dorado, true));
-            var accesos = new FlowLayoutPanel { Width = 1050, Height = 65 };
+            var accesos = new FlowLayoutPanel { Height = 65 };
+            accesosInicio = accesos;
             accesos.Controls.Add(Boton("Ver clientes", async (s, e) => await MostrarModulo("Clientes"), true));
             accesos.Controls.Add(Boton("Ver agenda", async (s, e) => await MostrarModulo("Citas"), true));
             disposicion.Controls.Add(accesos);
-            disposicion.Controls.Add(Etiqueta("Gestiona tus clientes, servicios y reservas en tiempo real. Las citas incluyen validación de horarios para evitar conflictos.", 10, secundario));
+            notaInicio = Etiqueta("Gestiona tus clientes, servicios y reservas en tiempo real. Las citas incluyen validación de horarios para evitar conflictos.", 10, secundario);
+            disposicion.Controls.Add(notaInicio);
             contenido.Controls.Add(disposicion);
             AjustarTarjetas(this, EventArgs.Empty);
             estado.Text = "Consultando indicadores…";
@@ -167,60 +183,153 @@ namespace SistemaAgendamiento.Forms
         private void AjustarTarjetas(object sender, EventArgs e)
         {
             if (moduloActual != "Inicio" || tarjetasInicio == null || tarjetasInicio.IsDisposed) return;
-            int ancho = Math.Max(490, contenido.ClientSize.Width - 28);
+            int ancho = Math.Max(1, contenido.ClientSize.Width - SystemInformation.VerticalScrollBarWidth - 12);
             tarjetasInicio.Width = ancho;
-            int columnas = ancho >= 990 ? 4 : ancho >= 740 ? 3 : 2;
-            int anchoTarjeta = Math.Max(190, ancho / columnas - 17);
-            foreach (Control control in tarjetasInicio.Controls) control.Width = anchoTarjeta;
-            tarjetasInicio.Height = (int)Math.Ceiling(tarjetasInicio.Controls.Count / (double)columnas) * 150;
+            accesosInicio.Width = ancho;
+            notaInicio.MaximumSize = new Size(ancho, 0);
+            int columnas = ancho >= 990 ? 4 : ancho >= 740 ? 3 : ancho >= 420 ? 2 : 1;
+            int anchoTarjeta = Math.Max(1, ancho / columnas - 17);
+            int altoTarjeta = columnas <= 2 ? 108 : 130;
+            foreach (Control control in tarjetasInicio.Controls)
+            {
+                control.Width = anchoTarjeta;
+                control.Height = altoTarjeta;
+            }
+            tarjetasInicio.Height = (int)Math.Ceiling(tarjetasInicio.Controls.Count / (double)columnas) * (altoTarjeta + 20);
+        }
+
+        private static FlowLayoutPanel BarraFlexible()
+        {
+            return new FlowLayoutPanel
+            {
+                Dock = DockStyle.Fill, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                WrapContents = true, Margin = Padding.Empty
+            };
+        }
+
+        private Button BotonBarra(string nombre, EventHandler accion, bool destacado = false)
+        {
+            var boton = Boton(nombre, accion, destacado);
+            boton.Width = TextRenderer.MeasureText(nombre, boton.Font).Width + 18;
+            return boton;
+        }
+
+        private void PrepararFiltrosAgenda(FlowLayoutPanel filtros)
+        {
+            filtros.Controls.Add(BotonBarra("◀ Anterior", (s, e) => CambiarDia(-1)));
+            filtros.Controls.Add(BotonBarra("Hoy", (s, e) => filtroFecha.Value = DateTime.Today));
+            filtros.Controls.Add(BotonBarra("Siguiente ▶", (s, e) => CambiarDia(1)));
+            filtroFecha = new DateTimePicker
+            {
+                Width = 140, Format = DateTimePickerFormat.Short, Value = DateTime.Today,
+                CalendarMonthBackground = panel, CalendarForeColor = texto, AccessibleName = "Fecha de la agenda"
+            };
+            filtroProfesional = new ComboBox
+            {
+                Width = 190, DropDownStyle = ComboBoxStyle.DropDownList,
+                BackColor = panel, ForeColor = texto, FlatStyle = FlatStyle.Flat, AccessibleName = "Profesional de la agenda"
+            };
+            filtroProfesional.Items.Add(new OpcionProfesional(0, "Todos los profesionales"));
+            filtroProfesional.SelectedIndex = 0;
+            foreach (Control filtro in new Control[] { filtroFecha, filtroProfesional })
+            {
+                int espacio = Math.Max(0, 43 - filtro.Height);
+                filtro.Margin = new Padding(0, 5 + espacio / 2, 10, 5 + espacio - espacio / 2);
+                filtros.Controls.Add(filtro);
+            }
+            filtroFecha.ValueChanged += async (s, e) => await CargarTabla();
+            filtroProfesional.SelectedIndexChanged += async (s, e) => await CargarTabla();
+        }
+
+        private void AgregarCalendario(TableLayoutPanel distribucion, FlowLayoutPanel barra, FlowLayoutPanel filtros)
+        {
+            var panelCalendario = new TableLayoutPanel
+            {
+                AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Anchor = AnchorStyles.Top | AnchorStyles.Left,
+                BackColor = panel, Padding = new Padding(12), Margin = new Padding(12, 0, 0, 0),
+                ColumnCount = 1, RowCount = 2
+            };
+            panelCalendario.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            panelCalendario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            panelCalendario.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            var encabezado = Etiqueta("SELECCIONAR FECHA", 10, dorado, true);
+            calendario = new MonthCalendar
+            {
+                MaxSelectionCount = 1, ShowTodayCircle = true, CalendarDimensions = new Size(1, 1), BackColor = panel,
+                ForeColor = texto, TitleBackColor = fondo, TitleForeColor = dorado, SelectionStart = filtroFecha.Value.Date,
+                AccessibleName = "Calendario de la agenda", Anchor = AnchorStyles.Top | AnchorStyles.Left, Margin = Padding.Empty
+            };
+            calendario.DateSelected += (s, e) => filtroFecha.Value = e.Start.Date;
+            calendario.DateChanged += (s, e) => { if (filtroFecha.Value.Date != e.Start.Date) filtroFecha.Value = e.Start.Date; };
+            panelCalendario.Controls.Add(encabezado, 0, 0);
+            panelCalendario.Controls.Add(calendario, 0, 1);
+            distribucion.Controls.Add(panelCalendario, 1, 3);
+            distribucion.SetColumnSpan(barra, 2);
+            distribucion.SetColumnSpan(filtros, 2);
+            distribucion.SetColumnSpan(fechaAgenda, 2);
+
+            void AjustarCalendario()
+            {
+                // En ventanas estrechas, el calendario comparte la cabecera y la tabla ocupa todo el ancho.
+                bool agendaAncha = distribucion.ClientSize.Width >= 690 + panelCalendario.PreferredSize.Width + 12;
+                int fila = agendaAncha ? 3 : 0;
+                if (distribucion.GetRow(panelCalendario) == fila) return;
+                distribucion.SuspendLayout();
+                distribucion.SetCellPosition(panelCalendario, new TableLayoutPanelCellPosition(1, fila));
+                distribucion.SetRowSpan(panelCalendario, agendaAncha ? 1 : 3);
+                distribucion.SetColumnSpan(tabla, agendaAncha ? 1 : 2);
+                foreach (Control control in new Control[] { barra, filtros, fechaAgenda })
+                    distribucion.SetColumnSpan(control, agendaAncha ? 2 : 1);
+                distribucion.ResumeLayout(true);
+            }
+            distribucion.Resize += (s, e) => AjustarCalendario();
+            AjustarCalendario();
         }
 
         private async Task MostrarModulo(string modulo)
         {
             Encabezado(modulo, modulo == "Citas" ? "Agenda diaria: consulta, edita y administra tus reservas" : "Consulta y registra información del negocio");
-            var barra = new FlowLayoutPanel { Dock = DockStyle.Top, Height = modulo == "Citas" ? 158 : modulo == "Clientes" ? 112 : 64, AutoScroll = true };
-            barra.Controls.Add(Boton("↻ Actualizar", async (s, e) => await CargarTabla()));
-            if (modulo != "Citas")
+            bool esAgenda = modulo == "Citas";
+            var distribucion = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = esAgenda ? 2 : 1, RowCount = esAgenda ? 4 : 2 };
+            distribucion.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+            if (esAgenda) distribucion.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+            distribucion.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+            var barra = BarraFlexible();
+            FlowLayoutPanel filtros = null;
+            distribucion.Controls.Add(barra, 0, 0);
+            EventHandler actualizar = async (s, e) => await CargarTabla();
+            barra.Controls.Add(BotonBarra("↻ Actualizar", actualizar));
+            if (!esAgenda)
             {
-                barra.Controls.Add(Boton("+ Nuevo registro", async (s, e) => await NuevoRegistro(), true));
-                barra.Controls.Add(Boton("Editar registro", async (s, e) =>
+                barra.Controls.Add(BotonBarra("+ Nuevo registro", async (s, e) => await NuevoRegistro(), true));
+                barra.Controls.Add(BotonBarra("Editar registro", async (s, e) =>
                 {
                     var registro = RegistroSeleccionado();
                     if (registro != null) await NuevoRegistro(registro);
                 }));
                 if (modulo == "Clientes") AgregarBusqueda(barra);
-                else barra.Controls.Add(Boton("Activar/desactivar", async (s, e) => await CambiarEstadoCatalogo()));
+                else barra.Controls.Add(BotonBarra("Activar/desactivar", async (s, e) => await CambiarEstadoCatalogo()));
             }
             else
             {
-                barra.Controls.Add(Boton("+ Nueva cita", async (s, e) => await AbrirCita(), true));
-                barra.Controls.Add(Boton("Editar cita", async (s, e) => await EditarCita()));
-                barra.Controls.Add(Boton("Cancelar cita", async (s, e) => await CancelarCita()));
-                var filtros = new FlowLayoutPanel { Width = 1000, Height = 48, WrapContents = false, AutoScroll = true };
-                var anterior = Boton("◀ Anterior", (s, e) => CambiarDia(-1));
-                anterior.Width = 120;
-                filtros.Controls.Add(anterior);
-                var hoy = Boton("Hoy", (s, e) => filtroFecha.Value = DateTime.Today);
-                hoy.Width = 75;
-                filtros.Controls.Add(hoy);
-                filtroFecha = new DateTimePicker { Width = 140, Format = DateTimePickerFormat.Short, Value = DateTime.Today, CalendarMonthBackground = panel, CalendarForeColor = texto };
-                filtroFecha.ValueChanged += async (s, e) => await CargarTabla();
-                filtroProfesional = new ComboBox { Width = 190, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = panel, ForeColor = texto, FlatStyle = FlatStyle.Flat };
-                filtroProfesional.Items.Add(new OpcionProfesional(0, "Todos los profesionales"));
-                filtroProfesional.SelectedIndex = 0;
-                filtros.Controls.Add(filtroFecha);
-                filtros.Controls.Add(filtroProfesional);
-                var siguiente = Boton("Siguiente ▶", (s, e) => CambiarDia(1));
-                siguiente.Width = 125;
-                filtros.Controls.Add(siguiente);
-                filtroProfesional.SelectedIndexChanged += async (s, e) => await CargarTabla();
-                fechaAgenda = new Label { Dock = DockStyle.Bottom, Height = 29, ForeColor = dorado, Font = new Font("Segoe UI", 12, FontStyle.Bold), TextAlign = ContentAlignment.MiddleLeft };
-                barra.Controls.Add(fechaAgenda);
-                barra.Controls.Add(filtros);
+                barra.Controls.Add(BotonBarra("+ Nueva cita", async (s, e) => await AbrirCita(), true));
+                barra.Controls.Add(BotonBarra("Editar cita", async (s, e) => await EditarCita()));
+                barra.Controls.Add(BotonBarra("Cancelar cita", async (s, e) => await CancelarCita()));
+                filtros = BarraFlexible();
+                PrepararFiltrosAgenda(filtros);
+                fechaAgenda = Etiqueta("", 12, dorado, true);
+                fechaAgenda.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+                fechaAgenda.Margin = new Padding(0, 4, 0, 8);
+                distribucion.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+                distribucion.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+                distribucion.Controls.Add(filtros, 0, 1);
+                distribucion.Controls.Add(fechaAgenda, 0, 2);
             }
+            distribucion.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             tabla = new DataGridView
             {
-                Dock = DockStyle.Fill, BackgroundColor = panel, BorderStyle = BorderStyle.None,
+                Dock = DockStyle.Fill, Margin = Padding.Empty, BackgroundColor = panel, BorderStyle = BorderStyle.None,
+                ScrollBars = ScrollBars.Both,
                 AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None,
                 ReadOnly = true, AllowUserToAddRows = false, AllowUserToDeleteRows = false,
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect, MultiSelect = false,
@@ -240,21 +349,10 @@ namespace SistemaAgendamiento.Forms
                 e.CellStyle.Font = new Font("Segoe UI", 9, FontStyle.Bold);
                 e.CellStyle.ForeColor = valor == "Programada" ? Color.FromArgb(114, 220, 175) : valor == "Cancelada" ? Color.FromArgb(246, 150, 150) : dorado;
             };
-            contenido.Controls.Add(tabla);
-            if (modulo == "Citas")
-            {
-                var panelCalendario = new Panel { Dock = DockStyle.Right, Width = 245, BackColor = panel, Padding = new Padding(8, 14, 8, 8) };
-                var encabezadoCalendario = new Label { Dock = DockStyle.Top, Height = 33, Text = "SELECCIONAR FECHA", ForeColor = dorado, Font = new Font("Segoe UI", 10, FontStyle.Bold) };
-                calendario = new MonthCalendar { MaxSelectionCount = 1, ShowTodayCircle = true, CalendarDimensions = new Size(1, 1), BackColor = panel, ForeColor = texto, TitleBackColor = fondo, TitleForeColor = dorado, SelectionStart = filtroFecha.Value.Date };
-                calendario.DateSelected += (s, e) => filtroFecha.Value = e.Start.Date;
-                calendario.DateChanged += (s, e) => { if (filtroFecha.Value.Date != e.Start.Date) filtroFecha.Value = e.Start.Date; };
-                calendario.Location = new Point(8, 55);
-                panelCalendario.Controls.Add(calendario);
-                panelCalendario.Controls.Add(encabezadoCalendario);
-                contenido.Controls.Add(panelCalendario);
-            }
-            contenido.Controls.Add(barra);
-            if (modulo == "Citas")
+            distribucion.Controls.Add(tabla, 0, esAgenda ? 3 : 1);
+            if (esAgenda) AgregarCalendario(distribucion, barra, filtros);
+            contenido.Controls.Add(distribucion);
+            if (esAgenda)
                 await Task.WhenAll(CargarTabla(), CargarFiltroProfesionales(filtroProfesional));
             else
                 await CargarTabla();
@@ -391,28 +489,42 @@ namespace SistemaAgendamiento.Forms
             }
             if (moduloActual == "Citas")
             {
-                AjustarColumna("IdCita", "Nº", 55);
-                AjustarColumna("Inicio", "Inicio", 90);
-                AjustarColumna("Fin", "Fin", 90);
-                AjustarColumna("Estado", "Estado", 115);
-                AjustarColumna("Cliente", "Cliente", 185);
-                AjustarColumna("Profesional", "Profesional", 185);
-                AjustarColumna("Servicio", "Servicio", 165);
-                AjustarColumna("Observacion", "Observaciones", 220);
+                AjustarColumna("IdCita", "Nº", 44);
+                AjustarColumna("Inicio", "Inicio", 59);
+                AjustarColumna("Fin", "Fin", 59);
+                AjustarColumna("Estado", "Estado", 93);
+                AjustarColumna("Cliente", "Cliente", 96, 1);
+                AjustarColumna("Profesional", "Profesional", 100, 1);
+                AjustarColumna("Servicio", "Servicio", 92, 1);
+                AjustarColumna("Observacion", "Observaciones", 115, 1.35f);
             }
             else
             {
-                foreach (DataGridViewColumn columna in tabla.Columns)
-                    columna.Width = columna.Name == "Nombre" ? 230 : 170;
+                AjustarColumna("IdCliente", "Nº", 50);
+                AjustarColumna("IdProfesional", "Nº", 50);
+                AjustarColumna("IdServicio", "Nº", 50);
+                AjustarColumna("Nombre", "Nombre", 140, 1.25f);
+                AjustarColumna("Telefono", "Teléfono", 115);
+                AjustarColumna("Email", "Correo", 150, 1);
+                AjustarColumna("Especialidad", "Especialidad", 140, 1);
+                AjustarColumna("DuracionMinutos", "Duración (min)", 110);
+                AjustarColumna("Precio", "Precio", 90);
+                AjustarColumna("Activo", "Activo", 70);
             }
         }
 
-        private void AjustarColumna(string nombre, string tituloColumna, int ancho)
+        private void AjustarColumna(string nombre, string tituloColumna, int anchoMinimo, float peso = 0)
         {
             if (!tabla.Columns.Contains(nombre)) return;
-            tabla.Columns[nombre].HeaderText = tituloColumna;
-            tabla.Columns[nombre].Width = ancho;
-            tabla.Columns[nombre].MinimumWidth = Math.Min(75, ancho);
+            var columna = tabla.Columns[nombre];
+            columna.HeaderText = tituloColumna;
+            columna.MinimumWidth = Math.Max(anchoMinimo, TextRenderer.MeasureText(tituloColumna, tabla.ColumnHeadersDefaultCellStyle.Font).Width + 24);
+            if (peso > 0)
+            {
+                columna.FillWeight = peso;
+                columna.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            }
+            else columna.Width = columna.MinimumWidth;
         }
 
         private DataRow RegistroSeleccionado()
