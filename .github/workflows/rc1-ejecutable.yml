@@ -30,15 +30,15 @@ jobs:
         run: |
           $source = "sistema/codigo/SistemaAgendamiento/bin/Release"
           if (-not (Test-Path "$source/SistemaAgendamiento.exe")) { throw "No se generó el ejecutable." }
-          New-Item -ItemType Directory -Force "Paquete_BARBER_BEAUTY_RC1" | Out-Null
-          Copy-Item "$source/*" "Paquete_BARBER_BEAUTY_RC1/" -Recurse -Force
-          Copy-Item "sistema/base-datos" "Paquete_BARBER_BEAUTY_RC1/SQL" -Recurse
-          Copy-Item "MISION_02_QA" "Paquete_BARBER_BEAUTY_RC1/INSTRUCCIONES" -Recurse
-          if (-not (Test-Path "Paquete_BARBER_BEAUTY_RC1/SistemaAgendamiento.exe.config")) { throw "Falta configuración .exe.config." }
+          New-Item -ItemType Directory -Force "EJECUTABLE_BARBER_BEAUTY_RC1" | Out-Null
+          Copy-Item "$source/*" "EJECUTABLE_BARBER_BEAUTY_RC1/" -Recurse -Force
+          Copy-Item "sistema/base-datos" "EJECUTABLE_BARBER_BEAUTY_RC1/SQL" -Recurse
+          Copy-Item "MISION_02_QA" "EJECUTABLE_BARBER_BEAUTY_RC1/INSTRUCCIONES" -Recurse
+          if (-not (Test-Path "EJECUTABLE_BARBER_BEAUTY_RC1/SistemaAgendamiento.exe.config")) { throw "Falta configuración .exe.config." }
       - name: Publicar paquete descargable de QA
         uses: actions/upload-artifact@v4
         with:
-          name: BARBER-BEAUTY-RC1-WINDOWS
-          path: Paquete_BARBER_BEAUTY_RC1/
+          name: EJECUTABLE_BARBER_BEAUTY_RC1
+          path: EJECUTABLE_BARBER_BEAUTY_RC1/
           if-no-files-found: error
           retention-days: 30

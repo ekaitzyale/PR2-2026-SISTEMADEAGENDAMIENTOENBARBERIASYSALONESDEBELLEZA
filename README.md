@@ -1,4 +1,4 @@
-> **SOFTWARE ENGINEERING BOOTCAMP 2026 · RC1** — [MISIÓN 02: INSTRUCCIONES PARA EVALUADORES QA](MISION_02_QA/README.md). Incluye instalación y configuración SQL Server, **descarga del ejecutable**, procedimiento de compilación, datos ficticios, funcionalidades y limitaciones. Para descargar el paquete compilado, consultar [GitHub Actions](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions) y el flujo **RC1 - Ejecutable Windows Framework 4.8** (cuando finalice correctamente).
+> **SOFTWARE ENGINEERING BOOTCAMP 2026 · RC1** — [MISIÓN 02: INSTRUCCIONES PARA EVALUADORES QA](MISION_02_QA/README.md). Incluye instalación y configuración SQL Server, **descarga del ejecutable**, procedimiento de compilación, datos ficticios, funcionalidades y limitaciones. Para descargar el paquete compilado, consultar [GitHub Actions](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions) y el flujo **RC1 - Ejecutable Windows Framework 4.8**. Descarga el ZIP llamado **`EJECUTABLE_BARBER_BEAUTY_RC1.zip`** desde **Artifacts**.
 
 # Sistema de Agendamiento y Gestión para Barberías y Salones de Belleza
 

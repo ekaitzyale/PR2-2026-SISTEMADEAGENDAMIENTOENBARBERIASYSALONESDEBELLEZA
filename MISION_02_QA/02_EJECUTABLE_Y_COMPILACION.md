@@ -6,8 +6,8 @@ La consigna admite cualquiera de estos dos medios. Para facilitar QA, preparamos
 
 1. Abre [GitHub Actions del repositorio](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions).
 2. Busca el flujo **"RC1 - Ejecutable Windows Framework 4.8"** y elige una ejecución con estado **Success**.
-3. En **Artifacts**, descarga **`BARBER-BEAUTY-RC1-WINDOWS`**.
-4. Extrae el ZIP. Debes encontrar `SistemaAgendamiento.exe`, `SistemaAgendamiento.exe.config`, los scripts SQL y estas instrucciones.
+3. En **Artifacts**, descarga **`EJECUTABLE_BARBER_BEAUTY_RC1`**.
+4. El archivo descargado se llamará **`EJECUTABLE_BARBER_BEAUTY_RC1.zip`**. Extráelo en la carpeta **`EJECUTABLE_BARBER_BEAUTY_RC1`**. Dentro debes encontrar `SistemaAgendamiento.exe`, `SistemaAgendamiento.exe.config`, los scripts SQL y estas instrucciones.
 5. **Antes de ejecutarlo**, configura SQL Server siguiendo [01_INSTALACION_CONFIGURACION_EJECUCION.md](01_INSTALACION_CONFIGURACION_EJECUCION.md). Modifica `SistemaAgendamiento.exe.config` junto al EXE.
 6. Haz doble clic sobre `SistemaAgendamiento.exe`.
 

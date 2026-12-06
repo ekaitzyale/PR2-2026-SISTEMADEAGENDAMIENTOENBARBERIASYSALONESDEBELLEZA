@@ -18,6 +18,8 @@ Esta carpeta reúne los **cinco entregables de preparación de pruebas externas*
 | Errores y limitaciones conocidas | [05_LIMITACIONES.md](05_LIMITACIONES.md) |
 | Cómo comprobar que otra persona puede utilizarlo | [06_LISTA_DE_PRUEBAS_QA.md](06_LISTA_DE_PRUEBAS_QA.md) |
 
+**Descarga del ejecutable:** en [GitHub Actions](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions), abre la ejecución correcta del flujo **RC1 - Ejecutable Windows Framework 4.8** y descarga el artefacto **`EJECUTABLE_BARBER_BEAUTY_RC1`**. El ZIP descargado se llama **`EJECUTABLE_BARBER_BEAUTY_RC1.zip`**. Extrae la carpeta del mismo nombre y abre **`SistemaAgendamiento.exe`** después de configurar SQL Server.
+
 ## Prueba corta en cinco pasos
 
 1. Preparar SQL Server y ejecutar scripts **01 y 02**, en ese orden.
