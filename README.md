@@ -20,11 +20,11 @@ El proyecto propone una aplicación de escritorio para apoyar la organización d
 
 ## 3. Alcance funcional propuesto
 
-El MVP contempla mantenimiento de clientes, profesionales y servicios; registro y consulta de citas; modificación y cancelación; validación para evitar solapamientos; y persistencia en SQL Server.
+El MVP contempla la gestión de clientes, profesionales y servicios y una agenda para registrar, consultar, modificar y cancelar citas, con validación de solapamientos y persistencia en SQL Server. La tabla de estado distingue las operaciones implementadas de las pendientes.
 
 Las reservas públicas, notificaciones automáticas, pagos en línea, facturación fiscal, inventario, múltiples sucursales y reportes avanzados se consideran fuera del MVP inicial, salvo indicación distinta del docente.
 
-**Decisión técnica pendiente:** el esquema SQL actual contiene cuatro tablas y no relaciona SERVICIO con CITA. El equipo debe acordar cómo representar esa relación antes de implementar esa función. Seguimiento: [Issue #13](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/issues/13).
+Cada cita nueva se registra con un servicio. El script 02 añade la relación al esquema base y conserva las citas anteriores sin servicio asignado.
 
 ## 4. Tecnologías y entorno
 
@@ -45,16 +45,16 @@ Este estado describe los archivos versionados; no certifica que la aplicación s
 | Componente | Estado comprobable |
 |---|---|
 | Solución y proyecto | Existen `.sln` y `.csproj` para .NET Framework 4.8. |
-| Inicio | `Program.cs` configura Windows Forms y abre `Forms.FrmMenu`. |
-| Interfaz | Existe un menú inicial con botones de Clientes, Profesionales, Servicios y Citas; actualmente están deshabilitados. |
+| Inicio | `Program.cs` muestra `FrmBienvenida` y luego abre `FrmMenu`. |
+| Interfaz | Panel principal, navegación a los catálogos y agenda con calendario y filtros por fecha y profesional. |
 | Acceso a datos | Existe `Datos/ConexionBD.cs` con creación y prueba de conexión ADO.NET. |
 | Configuración | Existe `App.config`; cada integrante debe adaptar `Data Source` a su instancia local. |
-| Base de datos | El script SQL versionado crea cuatro tablas: CLIENTE, PROFESIONAL, SERVICIO y CITA, además de índices. |
-| Funcionalidades | Los módulos CRUD, la agenda y la validación de solapamientos todavía no están implementados en el código revisado. |
-| Relación servicio-cita | No existe en el esquema actual; debe resolverse antes de persistir el servicio elegido en una cita. |
+| Base de datos | El script 01 crea las cuatro tablas e índices. El script 02 agrega `CITA.IdServicio` y su clave foránea. |
+| Funcionalidades | Alta y consulta de clientes, profesionales y servicios. Registro, consulta, edición y cancelación de citas con validación de solapamientos. |
+| Alcance pendiente | Búsqueda y edición de clientes y otras operaciones de catálogos según los requisitos acordados. La facturación y las citas con varios servicios quedan fuera del alcance actual. |
 | Pruebas | Hay casos diseñados; los resultados deben ejecutarse y registrarse antes de marcarlos como aprobados. |
 
-La guía del cuestionario conserva capturas aportadas por el equipo sobre una prueba anterior de conexión. El menú actualmente versionado no contiene el botón “Probar” que aparece en la captura; por ello se debe repetir la comprobación sobre la versión actual. La captura de SQL muestra cuatro tablas y coincide con el esquema vigente, pero también debe actualizarse si el equipo cambia el modelo.
+Las [evidencias](pruebas/evidencias/README.md) distinguen las capturas históricas de conexión e interfaz de los resultados funcionales que todavía deben registrarse.
 
 ## 6. Estructura del repositorio
 
@@ -82,7 +82,7 @@ Se conserva `documentacion/` como carpeta principal de documentación para evita
 | Jairo Damian Rodríguez Huanca | Pruebas, evidencias y documentación |
 | Todo el equipo | Integración, revisión y decisiones de alcance |
 
-Ver [equipo/README.md](equipo/README.md) y [acuerdos de trabajo](documentacion/equipo/acuerdos-de-trabajo.md).
+Ver [responsabilidades](equipo/README.md), [contribuciones individuales](documentacion/equipo/CONTRIBUCIONES_INDIVIDUALES_Y_ESTADO.md) y [acuerdos de trabajo](documentacion/equipo/acuerdos-de-trabajo.md).
 
 ## 8. Requisitos previos
 
@@ -97,13 +97,13 @@ Ver [equipo/README.md](equipo/README.md) y [acuerdos de trabajo](documentacion/e
 
 1. Clonar el repositorio.
 2. Abrir `sistema/codigo/SistemaAgendamiento.sln` en Visual Studio.
-3. Ejecutar `sistema/base-datos/01_Crear_Base_Datos.sql` en SSMS.
+3. Preparar SQL Server siguiendo [la guía del sistema](sistema/README.md). En una instalación limpia, ejecutar primero `01_Crear_Base_Datos.sql` y después `02_Agregar_Servicio_A_Citas.sql`.
 4. Revisar `sistema/codigo/SistemaAgendamiento/App.config` y adaptar `Data Source` al nombre de la instancia local.
 5. Compilar y ejecutar desde Visual Studio.
 
 La cadena incluida usa autenticación integrada como configuración de ejemplo. Cada integrante debe adaptarla a su entorno. No subir contraseñas ni credenciales privadas.
 
-Abrir el menú no significa que los módulos de gestión estén terminados. La aplicación está en etapa inicial.
+Registrar la compilación y los resultados con SQL Server siguiendo el [plan de pruebas](pruebas/casos-prueba/PLAN_DE_PRUEBAS.md).
 
 ## 10. Documentación y pruebas
 
@@ -118,6 +118,7 @@ Abrir el menú no significa que los módulos de gestión estén terminados. La a
 - [Checklist de entrega](documentacion/CHECKLIST_ENTREGA.md)
 - [Plan de pruebas](pruebas/casos-prueba/PLAN_DE_PRUEBAS.md)
 - [Presentación](presentacion/Presentacion_Proyecto.md)
+- [Engineering Review de la Jornada 01](BOOTCAMP_2026_JORNADA_01/ENGINEERING_REVIEW.md)
 
 No declarar una función o prueba como terminada sin ejecutarla y registrar evidencia.
 

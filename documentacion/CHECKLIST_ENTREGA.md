@@ -15,7 +15,7 @@ Este checklist organiza los elementos que el equipo debe revisar según la consi
 | `pruebas/` | Preparada | Plan presente; faltan resultados ejecutados. |
 | `scripts/` | Reservada | No hay automatizaciones auxiliares todavía. |
 | `sistema/` | Presente | Solución C# y script SQL versionados. |
-| `.github/ISSUE_TEMPLATE/` | Presente | Plantillas de error y solicitud de mejora. |
+| `.github/ISSUE_TEMPLATE/` | Presente | Formularios de error y tarea, y plantilla de propuesta de mejora. |
 | `.github/pull_request_template.md` | Presente | Lista de comprobación para revisiones. |
 | `.github/CODEOWNERS` | Presente | Responsable de revisión configurado. |
 | `.github/workflows/` | Preparada | Flujo de compilación automatizada añadido en esta rama. |
@@ -25,7 +25,7 @@ Este checklist organiza los elementos que el equipo debe revisar según la consi
 
 - [ ] Confirmar requisitos y alcance con el docente.
 - [ ] Incorporar evidencia primaria y anonimizada de entrevistas/observación.
-- [ ] Resolver cómo se relaciona SERVICIO con CITA ([Issue #13](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/issues/13)).
+- [ ] Verificar el modelo de un servicio por cita con la migración 02.
 - [ ] Mantener arquitectura y modelo de datos alineados con el script SQL.
 - [ ] Actualizar cronograma con fechas reales y responsables.
 - [ ] Completar manual de usuario/técnico si lo solicita la consigna.
@@ -34,12 +34,12 @@ Este checklist organiza los elementos que el equipo debe revisar según la consi
 ## 3. Aplicación y base de datos
 
 - [ ] Abrir y compilar la solución en Visual Studio 2022 con .NET Framework 4.8.
-- [ ] Ejecutar el script SQL en una instancia de prueba.
+- [ ] Ejecutar 01 y 02 en una base limpia y comprobar 02 sobre una base anterior.
 - [ ] Confirmar las cuatro tablas: CLIENTE, PROFESIONAL, SERVICIO y CITA.
 - [ ] Verificar la conexión desde la versión actual de la aplicación.
-- [ ] Implementar y probar los módulos de clientes, profesionales y servicios.
-- [ ] Implementar y probar agenda, modificación, cancelación y regla de solapamiento.
-- [ ] Resolver y probar la asociación de servicios a las citas, si forma parte del alcance.
+- [ ] Probar las altas y consultas de clientes, profesionales y servicios.
+- [ ] Probar agenda, modificación, cancelación y regla de solapamiento.
+- [ ] Probar guardado y consulta del servicio y edición de citas heredadas.
 - [ ] Confirmar que las consultas usan parámetros.
 - [ ] Revisar manejo de errores y configuración local.
 
@@ -64,4 +64,4 @@ Este checklist organiza los elementos que el equipo debe revisar según la consi
 
 ## 6. Estado de la entrega
 
-La estructura documental y de colaboración está preparada. La aplicación sigue siendo un esqueleto inicial: los módulos funcionales, la validación de citas y la ejecución completa de pruebas continúan pendientes. También está pendiente resolver la relación entre SERVICIO y CITA. La entrega no debe considerarse terminada hasta completar y evidenciar esos puntos.
+La aplicación incorpora catálogos y gestión de citas. La entrega requiere ejecutar las pruebas funcionales, registrar los resultados y confirmar el alcance pendiente con el docente.

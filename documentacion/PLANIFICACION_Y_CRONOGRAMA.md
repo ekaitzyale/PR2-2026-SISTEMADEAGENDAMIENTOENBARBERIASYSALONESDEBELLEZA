@@ -14,12 +14,12 @@
 | Área | Estado según el repositorio |
 |---|---|
 | Análisis, problema y objetivos | Documentados como propuesta; falta incorporar evidencia primaria de validación con usuarios. |
-| Requisitos y alcance | Documentados; falta confirmar alcance con el docente y resolver la relación SERVICIO–CITA. |
-| Base de datos | Script SQL de cuatro tablas e índices versionado; ejecución y validación en el entorno actual deben registrarse. |
+| Requisitos y alcance | Un servicio por cita implementado. Falta confirmar con el docente el alcance de las operaciones de clientes. |
+| Base de datos | Script 01 de cuatro tablas e índices y migración 02 para la relación entre cita y servicio. Falta registrar la instalación y la actualización. |
 | Aplicación C# | Solución y proyecto .NET Framework 4.8 versionados. |
-| Interfaz | Menú inicial creado; botones deshabilitados. |
-| Acceso a datos | Clase de conexión y cadena de configuración presentes; faltan operaciones CRUD verificadas. |
-| Lógica de negocio | No se observan clases implementadas para reglas de citas o disponibilidad. |
+| Interfaz | Pantalla de bienvenida, panel profesional, catálogos y agenda con calendario y filtros. |
+| Acceso a datos | ADO.NET con altas y consultas de catálogos y gestión de citas. Queda por verificar el comportamiento en SQL Server. |
+| Lógica de negocio | Cálculo de fin, validación de solapamiento y guardado transaccional en `FrmCita`. |
 | Pruebas | Casos diseñados; resultados de ejecución pendientes de registrar. |
 | Documentación y presentación | Archivos presentes; deben actualizarse conforme avance la implementación. |
 
@@ -30,7 +30,7 @@
 | 1. Confirmar alcance | Revisar consigna/rúbrica, MVP, reglas y versiones | Todo el equipo | Acuerdos registrados |
 | 2. Validar problema | Entrevistar u observar usuarios con autorización y resumir resultados | Jairo, con apoyo del equipo | Evidencia anonimizada |
 | 3. Modelo de datos | Revisar entidades, claves, estados y relación SERVICIO–CITA | Ekaitz | Modelo y SQL coherentes |
-| 4. Verificar entorno | Ejecutar script, probar conexión y persistencia | Ekaitz | Evidencia reproducible |
+| 4. Verificar entorno | Ejecutar scripts 01 y 02, probar conexión y persistencia | Ekaitz | Evidencia reproducible |
 | 5. Formularios | Diseñar y habilitar formularios de mantenimiento | Leonor | Formularios navegables |
 | 6. CRUD básicos | Implementar registro, consulta y modificación | Ekaitz y Leonor | Operaciones probadas |
 | 7. Gestión de citas | Registrar, consultar, modificar, cancelar y validar cruces | Ekaitz y Leonor | Regla de disponibilidad probada |
@@ -51,9 +51,9 @@ Actualizar las fechas y el estado de cada tarea según el avance real del equipo
 ## 5. Dependencias y tareas bloqueantes
 
 1. Confirmar alcance y reglas antes de cerrar el modelo de datos.
-2. Resolver la relación SERVICIO–CITA antes de implementar el registro completo de citas con servicio.
-3. Ejecutar y verificar el script antes de integrar los formularios.
-4. Definir duración, inicio, fin, profesional y estado antes de programar solapamientos.
+2. Aplicar la migración 02 antes de probar el registro con servicio.
+3. Ejecutar y verificar los scripts 01 y 02 antes de probar la persistencia.
+4. Probar las reglas de duración, intervalo, profesional y estado, incluidos los casos concurrentes.
 5. Integrar los módulos antes de ejecutar pruebas completas.
 6. Corregir los fallos antes de preparar la entrega.
 7. La documentación final debe describir la versión realmente implementada.
@@ -76,7 +76,7 @@ Actualizar las fechas y el estado de cada tarea según el avance real del equipo
 | Crecimiento del alcance | Alta | Alto | Mantener el MVP y posponer extras | Se agregan módulos antes de terminar citas |
 | Error de integración SQL Server | Media | Alto | Probar conexión y consultas al inicio | No se puede guardar/consultar |
 | Solapamiento mal validado | Media | Alto | Probar intervalos cruzados, consecutivos y cancelados | Se acepta una cita incompatible |
-| Relación servicio-cita sin definir | Alta | Alto | Resolver cardinalidad y actualizar SQL antes de programar esa parte | No se puede recuperar qué servicio corresponde a una cita |
+| Base sin migración 02 | Media | Alto | Verificar la columna y su FK antes de probar WinForms | La agenda no puede leer el servicio de las citas |
 | Integrante no disponible | Media | Alto | Documentar avances y reasignar tareas | Tarea crítica sin respaldo |
 | Conflictos de versiones | Media | Medio | Commits frecuentes y revisión antes de integrar | Cambios sobrescritos |
 | Falta de evidencia | Media | Alto | Registrar resultado y captura al ejecutar cada prueba | Función marcada como lista sin prueba |

@@ -8,7 +8,7 @@ El presente documento describe la participación y los aportes realizados por ca
 - Realizó aportes en el área técnica del proyecto, incluyendo actividades relacionadas con el código y el desarrollo del sistema.
 - Colaboró en la elaboración de la parte teórica y en la organización del contenido técnico del proyecto.
 - Proporcionó capturas y evidencias del funcionamiento del programa, especialmente de las pruebas realizadas con Windows Forms.
-- **Observación sobre las evidencias:** las imágenes de las pruebas fueron incorporadas inicialmente en una carpeta cuya ubicación o estructura dentro del repositorio no quedó correctamente organizada. Debido a ello, algunos enlaces a esos recursos presentan el mensaje **“404: Page not found”**, por lo que las evidencias no se pueden visualizar desde esas rutas. Esto corresponde a un problema de ubicación o referencia de los archivos y no necesariamente a un fallo del funcionamiento del programa. Se requiere reorganizar la carpeta y actualizar los enlaces para que las evidencias puedan consultarse correctamente.
+- **Evidencias:** el registro original documenta enlaces históricos con problemas de ubicación. Las capturas recuperadas y comprobadas se reúnen en el [índice de evidencias](../../pruebas/evidencias/README.md).
 
 ### Leonor Alejandra Almanza Arroyo
 - Participó en el diseño y desarrollo de la interfaz gráfica mediante Windows Forms.
@@ -26,18 +26,18 @@ El presente documento describe la participación y los aportes realizados por ca
 
 | Integrante | Área principal de aporte | Estado y observaciones |
 |---|---|---|
-| Ekaitz Yale Yauli | Código, contenido teórico y evidencias de funcionamiento | Aportó código, contenido teórico y capturas de pruebas. Está pendiente reorganizar la ubicación de las evidencias y corregir los enlaces que muestran el error 404. |
+| Ekaitz Yale Yauli | Código, contenido teórico y evidencias de funcionamiento | Aportó código, contenido teórico y capturas de pruebas. Las capturas históricas ya se reúnen en el índice común. |
 | Leonor Alejandra Almanza Arroyo | Windows Forms, interfaz y documentación técnica | Participó en el desarrollo de formularios, elementos visuales, validaciones y organización de la documentación. |
 | Jairo Damian Rodríguez Huanca | Documentación y apoyo colaborativo | Debido a dificultades de acceso a GitHub, realizó sus aportes mediante la coordinación con los demás integrantes y contribuyó en la documentación. |
 | Todo el equipo | Integración, revisión y presentación | Los integrantes colaboraron en la integración de los avances, revisión del proyecto y preparación de los entregables. |
 
 ## 3. Observaciones para el seguimiento
 
-- Se debe revisar la estructura de carpetas destinada a las capturas de pantalla y evidencias de Windows Forms.
-- Una vez organizada la ubicación de las imágenes, se deben actualizar las rutas o enlaces correspondientes para evitar el error **404: Page not found**.
-- Se recomienda conservar las evidencias junto a la documentación del proyecto, con nombres claros y una ubicación estable dentro del repositorio.
+- Registrar fecha, commit probado y responsable cuando se incorporen capturas nuevas.
 - La participación de cada integrante debe valorarse considerando tanto los aportes realizados directamente en GitHub como el trabajo colaborativo y documental.
 
 ## 4. Consideración final
+
+[Registro original de las contribuciones](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/commit/649a63c).
 
 Las contribuciones descritas reflejan las distintas formas de participación de los integrantes durante el desarrollo del proyecto. Las dificultades técnicas o de acceso a las herramientas se registran como observaciones del proceso de trabajo y no invalidan los aportes realizados por medio de la colaboración del equipo.

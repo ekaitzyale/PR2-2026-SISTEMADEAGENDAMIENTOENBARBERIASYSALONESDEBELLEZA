@@ -23,7 +23,7 @@ El sistema de escritorio busca centralizar la información de clientes, profesio
 | RF-05 | Consultar profesional | Mostrar profesionales activos disponibles para citas. |
 | RF-06 | Registrar servicio | Guardar nombre, duración estimada y precio. |
 | RF-07 | Consultar servicio | Mostrar servicios activos con duración y precio. |
-| RF-08 | Registrar cita | Seleccionar cliente, profesional, fecha y hora; asociar el servicio seleccionado cuando el modelo de datos permita persistir esa relación. |
+| RF-08 | Registrar cita | Seleccionar cliente, profesional, un servicio, fecha y hora. |
 | RF-09 | Consultar agenda | Mostrar citas por fecha y profesional, con hora y estado. |
 | RF-10 | Evitar solapamientos | Rechazar una cita que se cruce con otra cita no cancelada del mismo profesional. |
 | RF-11 | Modificar cita | Volver a validar disponibilidad antes de guardar los cambios. |
@@ -47,7 +47,7 @@ El sistema de escritorio busca centralizar la información de clientes, profesio
 | CA-10 | Al cancelar, el estado cambia y el registro permanece consultable. |
 | CA-11 | Un error de conexión se informa sin cierre inesperado ni exposición de credenciales. |
 | CA-12 | Las consultas usan parámetros y no concatenan directamente entradas del usuario en SQL. |
-| CA-13 | El servicio elegido queda asociado a la cita y se recupera correctamente; este criterio requiere resolver primero el vínculo SERVICIO–CITA en el modelo SQL. |
+| CA-13 | El servicio elegido queda asociado a la cita y se recupera en la agenda después de aplicar la migración 02. |
 
 ## 4. Regla de disponibilidad
 
@@ -57,7 +57,7 @@ Cada cita reserva un intervalo de inicio y fin. Para una nueva cita existe solap
 
 La comparación se realiza para el mismo profesional y citas no canceladas. Al modificar una cita, se excluye su propio identificador. Dos citas consecutivas (por ejemplo, 10:00–10:30 y 10:30–11:00) no se solapan con esta regla.
 
-El script SQL guarda `FechaHoraInicio` y `FechaHoraFin` en CITA. La duración del servicio debe determinar el fin, pero el servicio no está relacionado actualmente con CITA; resolver esta relación es una dependencia para completar RF-08.
+El código calcula el fin a partir de la duración del servicio y guarda el intervalo en CITA. La comprobación y el guardado se realizan en una transacción.
 
 ## 5. Alcance del MVP
 
@@ -72,7 +72,7 @@ La primera versión propuesta contempla:
 8. Guardar y recuperar datos desde SQL Server.
 9. Mostrar mensajes claros ante datos inválidos y errores de operación.
 
-La asociación del servicio a una cita queda condicionada a la decisión y actualización del modelo de datos. No declarar esta parte terminada hasta que el script, el código y las pruebas la soporten.
+**Estado en código:** RF-02 incluye el listado de clientes; la búsqueda por nombre o teléfono y RF-03 (modificación de clientes) quedan pendientes. Para profesionales y servicios hay listados generales y selección de activos al agendar. La aplicación permite las altas de catálogo y registrar, consultar, modificar o cancelar citas programadas. La comprobación funcional se registra en el [plan de pruebas](../../pruebas/casos-prueba/PLAN_DE_PRUEBAS.md).
 
 **Definición de terminado:** los módulos incluidos se ejecutan; los datos persisten; las operaciones válidas e inválidas se comportan según los criterios; las pruebas tienen resultados reales registrados; y otro integrante puede preparar el entorno siguiendo las instrucciones.
 
@@ -92,12 +92,12 @@ Relaciones existentes:
 - CLIENTE 1:N CITA.
 - PROFESIONAL 1:N CITA.
 
-SERVICIO funciona actualmente como catálogo independiente. No hay una clave foránea ni una tabla intermedia que conecte SERVICIO con CITA. El equipo debe decidir si una cita tendrá un único servicio o varios y actualizar el modelo/SQL en consecuencia, con aprobación del equipo y del docente cuando corresponda.
+El script 02 añade la relación SERVICIO 1:N CITA a través de `CITA.IdServicio`. El formulario registra un servicio por cita. Consultar el [modelo](../modelo-de-datos.md) para los registros anteriores a la migración.
 
 ## 8. Decisiones pendientes
 
 - Confirmar el alcance con el docente y contrastarlo con la consigna/rúbrica.
-- Definir cómo se relaciona SERVICIO con CITA.
+- Confirmar si la búsqueda y modificación de clientes son exigibles en la entrega. Los servicios múltiples y la facturación se reservan para una evolución del producto.
 - Definir horarios laborales, pausas y días no laborables.
 - Definir si los profesionales tendrán cuentas propias.
 - Confirmar versiones exactas de SQL Server y herramientas.

@@ -17,7 +17,7 @@ Desarrollar un sistema de escritorio que centralice los datos principales del es
 ## Alcance actual
 El esquema SQL versionado comprende cuatro tablas: CLIENTE, PROFESIONAL, SERVICIO y CITA. La aplicación se desarrolla con C#, Windows Forms, .NET Framework 4.8, ADO.NET y SQL Server. El alcance funcional previsto comprende mantenimiento de clientes, profesionales y servicios, registro y consulta de citas y validación de disponibilidad.
 
-**Decisión pendiente:** el esquema actual no relaciona SERVICIO con CITA. Si el sistema debe guardar el servicio seleccionado en cada reserva, se debe definir y aprobar cómo representar esa relación antes de implementar esa parte.
+El alcance implementado admite un servicio por cita mediante la migración 02. El [documento de requisitos](requisitos/REQUISITOS_Y_ALCANCE.md) detalla las operaciones disponibles y pendientes.
 
 ## Fuera del alcance inicial
 No se consideran incluidas en el MVP las reservas web o móviles, notificaciones automáticas, pagos en línea, facturación fiscal, inventario ni múltiples sucursales. Dashboard avanzado y reportes complejos se consideran mejoras posteriores, salvo indicación distinta del docente.

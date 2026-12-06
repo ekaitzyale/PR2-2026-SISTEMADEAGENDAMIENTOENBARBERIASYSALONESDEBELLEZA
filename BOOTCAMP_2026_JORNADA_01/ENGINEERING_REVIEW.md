@@ -1,99 +1,188 @@
-# ENGINEERING REVIEW — BARBER & BEAUTY
+# Engineering Review — Jornada 01
 
-**ABC: Software Engineering Bootcamp 2026 — Jornada 01**  
-**Fecha:** 30/11/2026 | **Modalidad:** presencial  
-**Producto:** Sistema de agendamiento en barberías y salones de belleza.  
-**Elaboración:** Equipo de desarrollo del proyecto semestral.
+- **Fecha y modalidad:** 30/11/2026, presencial y grupal.
+- **Proyecto:** Sistema de Agendamiento para Barberías y Salones de Belleza.
+- **Equipo Virus:** Ekaitz Yale Yauli, Leonor Alejandra Almanza Arroyo y Jairo Damian Rodríguez Huanca.
+- **Asignatura:** Programación II, Universidad Privada Franz Tamayo.
 
----
-
-## Resumen ejecutivo
-
-Como equipo, realizamos una revisión técnica de nuestro sistema de agendamiento con el propósito de identificar los conocimientos aplicados, evaluar la persistencia de datos y definir los recursos necesarios para una futura implementación. Confirmamos la ejecución de la aplicación profesional en Visual Studio. Presentamos los resultados y las mejoras prioritarias para avanzar hacia un entorno de pruebas externas.
-
-## Alcance y evidencia
-
-Revisamos la versión profesional del ZIP de main, con interfaz oscura y dorada, correspondiente a [SistemaAgendamiento.sln](../sistema/codigo/SistemaAgendamiento.sln). No se evaluó la interfaz básica de prueba. La captura aportada muestra el panel principal en ejecución, con clientes y citas en cero e indicadores de profesionales y servicios sin cifra. Confirmamos la ejecución de la aplicación según la validación comunicada por el integrante del equipo. La revisión de las operaciones SQL se fundamenta en el código; no contamos con resultados individuales de todas las pruebas CRUD.
+**Alcance de la revisión:** rama main, [commit 2bb03a1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/commit/2bb03a10894b418218bcfd9db88933242e072cb5). Se revisaron código fuente, scripts SQL y documentación. El informe original registra una compilación histórica. El equipo comunicó la apertura de la interfaz profesional oscura y dorada desde el ZIP de main. La captura descrita en el informe grupal mostraba clientes y citas en cero e indicadores de profesionales y servicios sin cifra. Quedan por registrar los resultados individuales con SQL Server.
 
 ## MISIÓN 01 — Technical Assessment
 
-### 1. Lógica de programación
-**Ubicación:** [FrmCita.cs, línea 157](../sistema/codigo/SistemaAgendamiento/Forms/FrmCita.cs#L157).
-```csharp
-if (duracion <= 0) { MessageBox.Show("La duración del servicio no es válida."); return; }
-```
-La condición impide guardar una cita con duración inválida. Es importante para mantener horarios coherentes.
+El producto es una aplicación de escritorio C# con Windows Forms y .NET Framework 4.8 para administrar clientes, profesionales, servicios y citas. Los siguientes cinco fragmentos corresponden al código real versionado.
 
-### 2. Arreglos o colecciones
-**Ubicación:** [FrmMenu.cs, líneas 120–121](../sistema/codigo/SistemaAgendamiento/Forms/FrmMenu.cs#L120-L121).
+### 1. Lógica de programación
+
+**Ubicación:** [sistema/codigo/SistemaAgendamiento/Forms/FrmCita.cs, líneas 152–163](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/codigo/SistemaAgendamiento/Forms/FrmCita.cs#L152-L163)
+
 ```csharp
-string[] entidades = { "CLIENTE", "PROFESIONAL", "SERVICIO", "CITA" };
-string[] nombres = { "Clientes registrados", "Profesionales activos", "Servicios activos", "Citas programadas" };
+        private void Guardar()
+        {
+            if (clientes.SelectedIndex < 0 || profesionales.SelectedIndex < 0 || servicios.SelectedIndex < 0)
+            { MessageBox.Show("Registra y selecciona un cliente, un profesional y un servicio."); return; }
+            int duracion = Duracion();
+            if (duracion <= 0) { MessageBox.Show("La duración del servicio no es válida."); return; }
+            DateTime inicio = Inicio();
+            if (!idCita.HasValue && inicio < DateTime.Now)
+            { MessageBox.Show("La nueva cita debe tener una fecha y hora futuras."); return; }
+            DateTime fin;
+            try { fin = inicio.AddMinutes(duracion); }
+            catch (ArgumentOutOfRangeException) { MessageBox.Show("La fecha o duración no es válida."); return; }
 ```
-Los arreglos agrupan las entidades y etiquetas de los indicadores del panel, evitando repetir su definición.
+
+**Explicación e importancia:** Valida la selección, duración y fecha de una reserva nueva antes de calcular su hora final. Evita registrar datos incompletos o fechas pasadas.
+
+### 2. Arreglos y colecciones
+
+**Ubicación:** [sistema/codigo/SistemaAgendamiento/Forms/FrmMenu.cs, líneas 340–368](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/codigo/SistemaAgendamiento/Forms/FrmMenu.cs#L340-L368)
+
+```csharp
+        private void NuevoRegistro()
+        {
+            string[] campos;
+            if (moduloActual == "Clientes") campos = new[] { "Nombre", "Teléfono", "Email (opcional)" };
+            else if (moduloActual == "Profesionales") campos = new[] { "Nombre", "Especialidad" };
+            else if (moduloActual == "Servicios") campos = new[] { "Nombre", "Duración (minutos)", "Precio" };
+            else return;
+
+            using (var dialogo = new Form())
+            {
+                dialogo.Text = "Nuevo registro · " + moduloActual;
+                dialogo.Size = new Size(470, 180 + campos.Length * 62);
+                dialogo.MinimumSize = dialogo.Size;
+                dialogo.MaximumSize = dialogo.Size;
+                dialogo.StartPosition = FormStartPosition.CenterParent;
+                dialogo.BackColor = fondo;
+                dialogo.ForeColor = texto;
+                dialogo.FormBorderStyle = FormBorderStyle.FixedDialog;
+                dialogo.MaximizeBox = false;
+                dialogo.MinimizeBox = false;
+                var entradas = new List<TextBox>();
+                for (int i = 0; i < campos.Length; i++)
+                {
+                    var etiqueta = new Label { Text = campos[i], Location = new Point(26, 22 + i * 62), AutoSize = true, ForeColor = texto };
+                    var entrada = new TextBox { Location = new Point(26, 45 + i * 62), Width = 405, MaxLength = 120 };
+                    entradas.Add(entrada);
+                    dialogo.Controls.Add(etiqueta);
+                    dialogo.Controls.Add(entrada);
+                }
+```
+
+**Explicación e importancia:** Utiliza un arreglo de nombres de campos y una lista de TextBox; el ciclo construye dinámicamente los controles según el módulo. Reduce la duplicación.
 
 ### 3. Programación orientada a objetos
-**Ubicación:** [ConexionBD.cs, líneas 8–12](../sistema/codigo/SistemaAgendamiento/Datos/ConexionBD.cs#L8-L12).
-```csharp
-public static SqlConnection ObtenerConexion()
-{
-    string cadena = ConfigurationManager.ConnectionStrings["SistemaAgendamiento"].ConnectionString;
-    return new SqlConnection(cadena);
-}
-```
-Este método de la clase estática ConexionBD encapsula la creación de conexiones y permite reutilizarla desde distintos formularios.
 
-### 4. Formularios y eventos en Windows Forms
-**Ubicación:** [FrmCita.cs, línea 48](../sistema/codigo/SistemaAgendamiento/Forms/FrmCita.cs#L48).
-```csharp
-guardar.Click += (s, e) => Guardar();
-```
-Asocia el evento Click del botón con el método Guardar. Permite que el usuario inicie el registro o edición de una cita desde la interfaz.
+**Ubicación:** [sistema/codigo/SistemaAgendamiento/Forms/FrmMenu.cs, líneas 477–482](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/codigo/SistemaAgendamiento/Forms/FrmMenu.cs#L477-L482)
 
-### 5. Integración de C# con SQL Server
-**Ubicación:** [FrmMenu.cs, líneas 459–465](../sistema/codigo/SistemaAgendamiento/Forms/FrmMenu.cs#L459-L465).
 ```csharp
-using (var cmd = new SqlCommand("UPDATE dbo.CITA SET Estado = N'Cancelada' WHERE IdCita = @id AND Estado = N'Programada'", conexion))
-{
-    cmd.Parameters.Add("@id", SqlDbType.Int).Value = id;
-    conexion.Open();
-    int afectados = cmd.ExecuteNonQuery();
-    MessageBox.Show(afectados == 1 ? "Cita cancelada correctamente." : "Solo se pueden cancelar citas programadas.");
-}
+        private sealed class OpcionProfesional
+        {
+            public int Id { get; private set; }
+            private readonly string nombre;
+            public OpcionProfesional(int id, string nombreProfesional) { Id = id; nombre = nombreProfesional; }
+            public override string ToString() { return nombre; }
 ```
-Ejecuta una actualización parametrizada para cancelar una cita programada, conservando su historial. El resultado informa al usuario si se modificó un registro.
+
+**Explicación e importancia:** La clase anidada encapsula el identificador y nombre del profesional. Su propiedad tiene modificación privada y sobrescribe ToString para representar el objeto en la interfaz.
+
+### 4. Windows Forms y eventos
+
+**Ubicación:** [sistema/codigo/SistemaAgendamiento/Forms/FrmCita.cs, líneas 44–50](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/codigo/SistemaAgendamiento/Forms/FrmCita.cs#L44-L50)
+
+```csharp
+            var guardar = new Button { Text = cita.HasValue ? "Guardar cambios" : "Confirmar cita", BackColor = oro, ForeColor = fondo, FlatStyle = FlatStyle.Flat, Font = new Font("Segoe UI", 10, FontStyle.Bold) };
+            guardar.FlatAppearance.BorderSize = 0;
+            guardar.SetBounds(24, y + 60, 460, 45);
+            guardar.Cursor = Cursors.Hand;
+            guardar.Click += (s, e) => Guardar();
+            Controls.Add(guardar);
+            AcceptButton = guardar;
+```
+
+**Explicación e importancia:** Crea el botón de confirmación y vincula su evento Click al método Guardar. AcceptButton permite activar la acción con Enter.
+
+### 5. Integración C# con SQL Server
+
+**Ubicación:** [sistema/codigo/SistemaAgendamiento/Forms/FrmMenu.cs, líneas 457–466](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/codigo/SistemaAgendamiento/Forms/FrmMenu.cs#L457-L466)
+
+```csharp
+            {
+                using (var conexion = ConexionBD.ObtenerConexion())
+                using (var cmd = new SqlCommand("UPDATE dbo.CITA SET Estado = N'Cancelada' WHERE IdCita = @id AND Estado = N'Programada'", conexion))
+                {
+                    cmd.Parameters.Add("@id", SqlDbType.Int).Value = id;
+                    conexion.Open();
+                    int afectados = cmd.ExecuteNonQuery();
+                    MessageBox.Show(afectados == 1 ? "Cita cancelada correctamente." : "Solo se pueden cancelar citas programadas.");
+                }
+                CargarTabla();
+```
+
+**Explicación e importancia:** Abre una conexión ADO.NET y ejecuta un UPDATE parametrizado para cancelar una cita programada, conservando el registro y actualizando la tabla visual.
+
+**Balance técnico:** los cinco conocimientos están presentes. Como mejora, separar progresivamente la lógica de negocio y el acceso a datos de los formularios, completar el mantenimiento de catálogos y ejecutar pruebas de integración.
+
+### Ejemplos complementarios del informe grupal
+
+- Los arreglos [`entidades` y `nombres`](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/codigo/SistemaAgendamiento/Forms/FrmMenu.cs#L120-L121) asocian las tablas con las etiquetas de indicadores del panel.
+- [`ConexionBD.ObtenerConexion()`](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/codigo/SistemaAgendamiento/Datos/ConexionBD.cs#L8-L12) encapsula la creación de conexiones SQL y permite reutilizarla desde los formularios.
 
 ## MISIÓN 02 — Database Assessment
 
-La base de datos SistemaAgendamiento contiene cuatro tablas, definidas en [01_Crear_Base_Datos.sql](../sistema/base-datos/01_Crear_Base_Datos.sql). La migración [02_Agregar_Servicio_A_Citas.sql](../sistema/base-datos/02_Agregar_Servicio_A_Citas.sql) incorpora la relación con el servicio.
+### Motor y tablas
+
+Se utiliza Microsoft SQL Server mediante ADO.NET (System.Data.SqlClient). La versión exacta de la instancia instalada no está registrada. La base se denomina SistemaAgendamiento.
+
+- [01_Crear_Base_Datos.sql](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/base-datos/01_Crear_Base_Datos.sql): crea CLIENTE, PROFESIONAL, SERVICIO y CITA, claves, restricciones e índices.
+- [02_Agregar_Servicio_A_Citas.sql](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/base-datos/02_Agregar_Servicio_A_Citas.sql): añade IdServicio y su clave foránea a CITA. Debe ejecutarse después del script 01.
+
+### Matriz CRUD
+
+Sí* = operación implementada en el código, pendiente de comprobación funcional en SQL Server; Pendiente = operación no encontrada; N/A = no necesaria en el alcance propuesto.
 
 | Tabla | Create | Read | Update | Delete |
 |---|---|---|---|---|
-| CLIENTE | Sí* | Sí* | Pendiente | Pendiente |
-| PROFESIONAL | Sí* | Sí* | Pendiente | N/A: se propone desactivación |
-| SERVICIO | Sí* | Sí* | Pendiente | N/A: se propone desactivación |
-| CITA | Sí* | Sí* | Sí* | N/A: cancelación lógica |
+| CLIENTE | Sí* | Sí* | Pendiente | Pendiente (definir baja segura) |
+| PROFESIONAL | Sí* | Sí* | Pendiente | Pendiente (preferir desactivación) |
+| SERVICIO | Sí* | Sí* | Pendiente | Pendiente (preferir desactivación) |
+| CITA | Sí* | Sí* | Sí* | N/A (se cancela sin borrar) |
 
-*Sí significa implementado en código; la aplicación ejecuta correctamente según la confirmación del equipo; queda por documentar la prueba individual de cada operación. N/A representa una decisión propuesta para conservar el historial, no una prueba de funcionamiento.
+El cambio de estado a Cancelada es una operación UPDATE, no DELETE. La base admite el estado Atendida, pero no se identificó una acción de interfaz para marcarlo. Las operaciones de alta y consulta de catálogos están en FrmMenu.cs; el alta y edición de citas están en FrmCita.cs. Las citas se guardan con parámetros SQL, transacción Serializable y bloqueo por profesional para evitar solapamientos; las canceladas no bloquean horarios.
 
-**Evidencia técnica:** FrmMenu.cs contiene consultas SELECT (253–257), INSERT (389–391) y cancelación (459). FrmCita.cs contiene la actualización e inserción de citas (196–198), además de validación de conflictos con transacciones y sp_getapplock (174–180).
+### Mejoras pendientes y comprobación
 
-**Mejoras pendientes:** implementar edición de clientes, profesionales y servicios; evaluar desactivación de catálogos; verificar indicadores sin cifra, conexión y migraciones; probar registro, consulta, edición, cancelación y reservas simultáneas; establecer copias de seguridad y permisos mínimos.
+- Completar edición y baja lógica de catálogos según los requisitos acordados, conservando la integridad referencial.
+- Verificar la preparación de la base siguiendo la [guía de instalación](../sistema/README.md) y documentar los casos de migración y concurrencia.
+- Investigar los indicadores sin cifra observados en la captura del panel.
+- Confirmar versión de SQL Server mediante `SELECT @@VERSION;` y comprobar conexión desde la aplicación.
+- Ejecutar el [plan de pruebas vigente](../pruebas/casos-prueba/PLAN_DE_PRUEBAS.md), especialmente alta, edición, cancelación, solapamiento, citas consecutivas y persistencia al cerrar y abrir el sistema.
+- Registrar resultados observados, responsable, fecha y capturas; definir copias de seguridad y restauración.
+- Revisar si IdServicio debe ser obligatorio para todas las citas después de migrar registros antiguos.
 
 ## MISIÓN 03 — Infrastructure Request
 
-Solicitud preliminar para un piloto académico en Proxmox, sujeta a aprobación docente.
+**Solicitud preliminar:** una máquina virtual en Proxmox para centralizar la base de datos del proyecto. Los clientes Windows Forms se ejecutarán en los equipos Windows de los usuarios; no se requiere servidor web ni publicar la interfaz como aplicación web.
 
-| Pregunta | Propuesta |
+| Recurso | Propuesta inicial |
 |---|---|
-| Componentes en servidor | SQL Server y base SistemaAgendamiento. La aplicación Windows Forms permanece en equipos cliente. |
-| Sistema operativo y software | Windows Server 2022, SQL Server 2022 Express y SSMS para administración. Clientes Windows con .NET Framework 4.8. |
-| Recursos | 2 vCPU, 8 GB RAM, 80 GB SSD. |
-| Motor y versión | Microsoft SQL Server; se propone 2022 Express. La versión instalada actualmente no se puede determinar del código. |
-| Conexión | Red privada, puerto TCP configurado y restringido por firewall; modificar App.config para apuntar al servidor. |
-| Justificación | Recursos iniciales para el sistema operativo, motor, consultas concurrentes de agenda, datos y logs de un piloto pequeño. Ajustar según mediciones de carga. |
+| Máquinas virtuales | 1 |
+| vCPU | 2 |
+| RAM | 8 GB |
+| Almacenamiento | 80 GB SSD virtual |
+| Sistema operativo | Windows Server 2022 (64 bits), sujeto a licencia y disponibilidad institucional |
+| Motor de base de datos | Microsoft SQL Server 2022 Express, versión propuesta; confirmar compatibilidad y versión actual instalada |
+| Software adicional | Herramientas de administración SQL Server (SSMS en equipo administrativo), firewall y mecanismo de respaldo |
+| Red | IP privada estable o DNS interno, TCP/IP habilitado en SQL Server y puerto fijo autorizado (por ejemplo 1433) |
 
-La configuración actual usa localhost, autenticación integrada y TrustServerCertificate=True. Para el despliegue se debe configurar una identidad autorizada, cifrado con certificado válido y acceso restringido; no exponer SQL Server directamente a Internet.
+### Componentes y conexión
+
+En el servidor se instalará SQL Server y se ejecutarán los scripts 01 y 02. La aplicación C#/.NET Framework 4.8 se instalará en los equipos Windows de recepción o pruebas. Se adaptará Data Source de App.config al servidor y puerto autorizados. La conexión actual utiliza autenticación integrada; si no existe un dominio compatible, el equipo deberá acordar con el administrador una autenticación SQL de privilegios mínimos y almacenamiento seguro de credenciales. No se expondrá SQL Server a Internet. El acceso será por red institucional o VPN autorizada, con cifrado TLS y certificado confiable; no se mantendrá TrustServerCertificate=True como configuración de producción.
+
+### Justificación
+
+Dos vCPU y 8 GB de RAM permiten una instalación inicial de Windows Server y SQL Server Express para pruebas académicas con pocos usuarios concurrentes. Los 80 GB incluyen sistema operativo, motor, archivos de datos, registros y margen de crecimiento. Los respaldos deben conservarse también fuera de la VM. SQL Server Express 2022 tiene un límite de 10 GB por base de datos; se revisará el dimensionamiento si aumenta la carga. No se solicita GPU ni servidor de aplicaciones adicional.
+
+La versión del motor, licencias, recursos, red y permisos definitivos quedan sujetos a revisión y autorización del docente. La propuesta no implica que la infraestructura ya esté desplegada.
 
 ### Proyección del producto: acceso mediante enlace web
 
@@ -103,8 +192,20 @@ Para esta segunda etapa proponemos desarrollar una interfaz web adaptable y un b
 
 Como ampliación preliminar de infraestructura, solicitamos evaluar una VM adicional para el servidor web con 2 vCPU, 4 GB de RAM y 40 GB SSD, con Linux y ASP.NET Core detrás de un proxy inverso HTTPS. Estos recursos son estimaciones para un piloto y deberán ajustarse mediante pruebas de carga. La VM de base de datos solicitada anteriormente se mantendría separada. El acceso externo, dominio, certificados y reglas de firewall dependerán de la autorización docente y de la infraestructura disponible.
 
-Esta propuesta constituye una mejora futura: actualmente contamos con la aplicación Windows Forms en ejecución, no con una versión web publicada. Antes de habilitar el enlace realizaremos pruebas funcionales, de seguridad y de concurrencia para evitar reservas duplicadas y proteger los datos personales.
+Esta propuesta constituye una mejora futura: la versión de escritorio es la base del proyecto y la versión web permanece como propuesta. Antes de habilitar el enlace realizaremos pruebas funcionales, de seguridad y de concurrencia para evitar reservas duplicadas y proteger los datos personales.
 
-## Evidencias y conclusión
+## Evidencias
 
-La solución, los cinco fragmentos enlazados y los scripts SQL constituyen evidencias reproducibles de la implementación. La captura del panel profesional aportada por el estudiante demuestra la apertura de la interfaz; puede adjuntarse al repositorio como evidencia visual. Queda pendiente documentar los resultados individuales de las pruebas CRUD y confirmar la versión instalada de SQL Server. Como equipo, concluimos que nuestro producto dispone de una base técnica para avanzar hacia un piloto, sujeto a las validaciones restantes y a la autorización de infraestructura por parte del docente. Nos comprometemos a priorizar la integridad de los datos, la seguridad de las conexiones y la estabilidad del sistema.
+- [Compilación automatizada exitosa de main, 30/11/2026](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions/runs/46447557200): referencia histórica consignada en el informe original.
+- [Índice vigente de evidencias](../pruebas/evidencias/README.md).
+- [Capturas históricas de Windows Forms](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/pruebas/Windows%20Forms%20Evidencias.md): evidencias históricas aportadas por el equipo, no certifican el estado actual.
+- [Código fuente y solución Visual Studio](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/tree/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/codigo).
+- [Scripts de base de datos](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/tree/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/base-datos).
+- [Plan de pruebas](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/pruebas/casos-prueba/PLAN_DE_PRUEBAS.md): resultados pendientes de ejecución.
+
+**Conclusión:** el proyecto cuenta con una base técnica compilable y funcionalidades de agendamiento implementadas. Antes de realizar pruebas externas se deben completar las operaciones pendientes, verificar la integración real con SQL Server y registrar evidencias actuales. La infraestructura solicitada es una propuesta inicial para un entorno académico controlado.
+
+## Versiones de origen
+
+- [Revisión técnica con referencias al código](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/0ccf939/ENGINEERING_REVIEW.md).
+- [Informe grupal de la Jornada 01](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/cf9cb393c83e5a708faf734a3f72263bebee1bbd/BOOTCAMP_2026_JORNADA_01/ENGINEERING_REVIEW.md).

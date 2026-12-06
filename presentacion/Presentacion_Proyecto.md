@@ -1,162 +1,42 @@
-<PARSED TEXT FOR PAGE: 1 / 6>
-Sistema de
-Agendamiento
-y Gestión para
-Barberías y
-Salones de Belleza
-Universidad Privada Franz Tamayo
-Facultad de Ingeniería
-Programación 2
-Integrantes
-Ekaitz Yale Yauli
-Leonor Alejandra Almanza Arroyo
-Jairo Damian Rodríguez Huanca
-Docente
-Ing. Diego Patrick Cardenas Sejas
-<PARSED TEXT FOR PAGE: 2 / 6>
-Problema, Solución
-y Objetivos
-EL PROBLEMA
-La gestión manual con agendas físicas y
-WhatsApp genera errores, dobles
-reservas y pérdidas de tiempo.
-LA SOLUCIÓN
-Un sistema centralizado y automatizado
-para agendamiento y gestión de citas.
-Base de datos SQL Server para clientes, servicios y citas
-Interfaz gráfica en C# Windows Forms con operaciones CRUD
-Validación automática para evitar citas solapadas
-Dashboard avanzado como mejora posterior
-Consulta de agenda; reportes avanzados como mejora posterior
-OBJETIVOS CLAVE
-<PARSED TEXT FOR PAGE: 3 / 6>
-Funcionamiento y
-Algoritmo Principal
-Funcionamiento y
-Algoritmo Principal
-“GestionarCita”
-01
-Seleccionar
-cliente, servicio,
-profesional y
-fecha
-02
-Consultar
-horarios
-disponibles del
-profesional
-03 04
-Registrar cita
-omostrar error
-según validación
-05
-Modificar o
-cancelar citas
-según necesidad
-¿Profesional
-atiende ese día?
-¿Hay horarios libres?
-¿Datos correctos?
-¿Sin solapamientos?
-04A
-Registrar cita
-con éxito
-04B
-Mostrarmensaje
-de error
-Validar
-<PARSED TEXT FOR PAGE: 4 / 6>
-Arquitectura Tecnológica
-y Modelo de Datos Relacional
-TECNOLOGÍA
-C# + Windows Forms + SQL Server
-Visual Studio y ADO.NET
-para integración nativa y rendimiento
-MODELO RELACIONAL
-CLIENTE, PROFESIONAL, SERVICIO y CITA
-Claves primarias y foráneas para evitar
-duplicación y ordenar información
-BENEFICIOS
-Modularidad
-Facilidad de mantenimiento
-Escalabilidad
-CLIENTE
-IdCliente (PK)
-Nombre
-Teléfono
-Email
-PROFESIONAL
-IdProfesional (PK)
-Nombre
-Especialidad
-CITA
-IdCita (PK)
-FechaHora
-IdCliente (FK)
-IdProfesional (FK)
-Estado
-SERVICIO
-IdServicio (PK)
-Nombre
-Duración
-Precio
+# Sistema de Agendamiento y Gestión para Barberías y Salones de Belleza
 
-Nota: el esquema actual mantiene SERVICIO como catálogo independiente; la relación con CITA está pendiente de decisión.
-<PARSED TEXT FOR PAGE: 5 / 6>
-BENEFICIOS,
-COSTOS
-Y
-VIABILIDAD
-Administradores
-Mejor organización de la agenda
-y menos trabajo manual esperado
-Personal operativo
-Mayor claridad de horarios y
-menor riesgo de empalmes
-Clientes
-Mejor consulta de disponibilidad
-y posible reducción de esperas
-<PARSED TEXT FOR PAGE: 6 / 6>
-Estado Actual y
-Próximos Pasos
-Estado Actual y
-Próximos Pasos
-El repositorio contiene una solución inicial en C# Windows Forms, el menú principal, un helper de conexión y el script SQL de cuatro tablas.
-Los módulos CRUD, la agenda, la validación de solapamientos y las pruebas funcionales siguen pendientes.
-OCT-NOV 2026 (fechas tentativas)
-Diseño BD
-e interfaces
-Diseño BD
-e interfaces
-Diseño de base de datos y
-diseño de interfaces
-de usuario
-Diseño de base de datos y
-diseño de interfaces
-de usuario
-NOV 2026
-Implementación
-y módulos
-Implementación
-y módulos
-Desarrollo de funcionalidades
-e integración de módulos
-Desarrollo de funcionalidades
-e integración de módulos
-DIC 2026
-Pruebas y
-documentación
-Pruebas y
-documentación
-Pruebas del sistema
-y documentación final
-Pruebas del sistema
-y documentación final
-EQUIPO RESPONSABLE
-Ekaitz
-backend/BD
-Leonor
-UI/UX frontend
-Jairo
-QA documentación
-Gracias por su atención. ¿Preguntas?
+## Diapositiva 1. Portada
+
+- Universidad Privada Franz Tamayo · Facultad de Ingeniería · Programación II
+- Equipo Virus · Ekaitz Yale Yauli, Leonor Alejandra Almanza Arroyo y Jairo Damian Rodríguez Huanca
+- Docente · Ing. Diego Patrick Cárdenas Sejas
+
+## Diapositiva 2. Problema y objetivo
+
+- Los cuadernos y mensajes dispersos dificultan consultar la agenda y pueden ocasionar reservas superpuestas.
+- La aplicación de escritorio centraliza clientes, profesionales, servicios y citas.
+- El personal puede dar de alta y consultar catálogos, consultar la agenda y gestionar citas programadas.
+
+## Diapositiva 3. Flujo de una cita
+
+1. Seleccionar cliente, profesional, un servicio, fecha y hora.
+2. Calcular el fin con la duración del servicio.
+3. Comprobar el intervalo contra las citas no canceladas del mismo profesional.
+4. Guardar la cita y mostrarla en la agenda, o informar por qué se rechazó.
+5. Editar o cancelar una cita programada cuando corresponda. La cancelación conserva el registro y libera el intervalo.
+
+## Diapositiva 4. Arquitectura y datos
+
+- C#, Windows Forms y .NET Framework 4.8 para la aplicación de escritorio. ADO.NET comunica los formularios con SQL Server.
+- El script 01 crea CLIENTE, PROFESIONAL, SERVICIO y CITA. El script 02 agrega la clave foránea del servicio en CITA.
+- Cada cita nueva selecciona un servicio. Una cita anterior a la migración puede conservar ese campo vacío.
+- La comprobación de solapamientos y el guardado se ejecutan en una transacción con bloqueo por profesional.
+
+## Diapositiva 5. Beneficios y viabilidad
+
+- Administración: consulta centralizada y menor trabajo manual esperado.
+- Personal operativo: mejor visibilidad de turnos y menor riesgo de cruces.
+- Clientes: confirmación más clara y potencial reducción de esperas.
+- El piloto requiere equipos Windows y una instancia SQL Server. El dimensionamiento y los costos dependen de la infraestructura acordada y de las pruebas.
+
+## Diapositiva 6. Estado y próximos pasos
+
+- El código incluye panel, catálogos, agenda con filtros y gestión de citas. Falta registrar los resultados funcionales con la instalación y la migración actuales.
+- Confirmar el alcance de búsqueda y edición de clientes. Reservas web, facturación y reportes avanzados quedan para etapas posteriores.
+- El [cronograma](../documentacion/PLANIFICACION_Y_CRONOGRAMA.md) conserva los hitos de referencia del proyecto. Ekaitz coordina backend y base de datos, Leonor interfaz y experiencia de usuario, y Jairo pruebas y documentación.
+- [Plan de pruebas](../pruebas/casos-prueba/PLAN_DE_PRUEBAS.md) · [Evidencias](../pruebas/evidencias/README.md) · [Modelo de datos](../documentacion/modelo-de-datos.md)

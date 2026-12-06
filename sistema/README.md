@@ -1,32 +1,26 @@
 # Sistema
 
-Esta carpeta contiene los archivos versionados para preparar y desarrollar la aplicación.
+La aplicación de escritorio usa C#, Windows Forms, .NET Framework 4.8 y SQL Server mediante ADO.NET.
 
-## Estructura
-- `codigo/`: solución de Visual Studio, proyecto C# y código fuente.
-- `base-datos/`: scripts SQL para crear la base de datos.
-- `recursos/`: imágenes, iconos y otros recursos de la interfaz.
+- [Solución de Visual Studio](codigo/SistemaAgendamiento.sln)
+- [Proyecto y código](codigo/SistemaAgendamiento/)
+- [Modelo de datos](../documentacion/modelo-de-datos.md)
+- [Plan de pruebas](../pruebas/casos-prueba/PLAN_DE_PRUEBAS.md)
 
-## Archivos disponibles
-- `codigo/SistemaAgendamiento.sln`: solución para Visual Studio.
-- `codigo/SistemaAgendamiento/SistemaAgendamiento.csproj`: proyecto Windows Forms para .NET Framework 4.8.
-- `codigo/SistemaAgendamiento/Program.cs`: punto de entrada.
-- `codigo/SistemaAgendamiento/Forms/FrmMenu.cs`: menú inicial; sus botones están deshabilitados.
-- `codigo/SistemaAgendamiento/Datos/ConexionBD.cs`: helper de conexión ADO.NET.
-- `codigo/SistemaAgendamiento/App.config`: cadena de conexión de ejemplo/local.
-- `base-datos/01_Crear_Base_Datos.sql`: script de creación de la base y sus cuatro tablas.
+## Preparar la base de datos
 
-## Preparación
-1. Abrir la solución en Visual Studio 2022.
-2. Ejecutar el script SQL en SQL Server Management Studio.
-3. Adaptar `Data Source` en `App.config` a la instancia local.
-4. Compilar y ejecutar desde Visual Studio.
+En una instalación limpia, ejecutar en SQL Server Management Studio, en la misma instancia y en este orden:
 
-La ejecución debe comprobarse en cada entorno. La presencia del script y de la clase de conexión no demuestra por sí sola que la base de datos esté creada ni que la persistencia de los módulos funcione.
+1. [01_Crear_Base_Datos.sql](base-datos/01_Crear_Base_Datos.sql) crea la base `SistemaAgendamiento`, las cuatro tablas y sus índices.
+2. [02_Agregar_Servicio_A_Citas.sql](base-datos/02_Agregar_Servicio_A_Citas.sql) añade la columna anulable `dbo.CITA.IdServicio` y la clave foránea hacia SERVICIO.
 
-## Estado de implementación
-La solución contiene un menú inicial y un helper de conexión. Los formularios CRUD, las consultas de negocio, la agenda y la validación de solapamientos siguen pendientes.
+Para actualizar una base existente creada con el script 01, hacer un respaldo de la base y ejecutar el script 02. La migración conserva las citas anteriores y deja sin asignar el servicio de los registros que carecían de él. Comprobar que el resultado del script muestra la columna y que existe `FK_CITA_SERVICIO`.
 
-**Decisión pendiente del modelo:** el esquema actual no relaciona SERVICIO con CITA. Si el requisito exige guardar el servicio elegido para cada cita, el equipo debe acordar una modificación del modelo y del script SQL antes de implementar esa operación.
+## Configurar y ejecutar
 
-No guardar aquí carpetas generadas como `.vs`, `bin` u `obj`.
+1. Abrir la solución en Visual Studio 2022 con el entorno de desarrollo de escritorio y el paquete de destino de .NET Framework 4.8.
+2. Ajustar `Data Source` en [App.config](codigo/SistemaAgendamiento/App.config) al nombre de la instancia. La configuración de ejemplo usa autenticación integrada. Utilizar una cuenta autorizada en la base.
+3. Compilar y ejecutar. La aplicación muestra una pantalla de bienvenida y abre el panel de gestión.
+4. Verificar conexión, alta y consulta de catálogos y operaciones de agenda. Registrar los resultados con el SHA probado en [pruebas](../pruebas/README.md).
+
+La agenda usa `CITA.IdServicio` tanto al consultar como al guardar citas. Las citas heredadas se conservan y para guardar una edición el formulario requiere seleccionar un servicio. El código incorpora alta y consulta de los catálogos, agenda por fecha y profesional y registro, modificación y cancelación de citas. Consultar [requisitos](../documentacion/requisitos/REQUISITOS_Y_ALCANCE.md) para el alcance pendiente.

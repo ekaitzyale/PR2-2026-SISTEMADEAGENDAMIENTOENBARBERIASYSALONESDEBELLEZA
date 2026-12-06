@@ -50,7 +50,7 @@ Sí. Administrador: gestiona registros del sistema y supervisa la agenda; Profes
 Las funciones propuestas responden al problema descrito: registrar clientes y profesionales evita repetir datos; definir servicios identifica lo que se realizará; gestionar citas centraliza la información; y validar horarios busca evitar cruces. La confirmación con usuarios todavía debe respaldarse con evidencia documentada.
 
 **13. ¿Las funciones están descritas para que otro integrante las desarrolle?**  
-Sí. Cada módulo cuenta con su propósito, campos principales y comportamiento esperado en el documento de requisitos: Clientes (nombre, teléfono), Profesionales (nombre, especialidad), Servicios (nombre, precio, duración), Citas (cliente, profesional, fecha y hora); la asociación del servicio está pendiente de resolverse en el modelo SQL. También se define la validación de disponibilidad antes de guardar.
+Los [requisitos](requisitos/REQUISITOS_Y_ALCANCE.md) definen campos y criterios. El formulario de citas requiere cliente, profesional, un servicio y fecha y hora; valida disponibilidad antes de guardar.
 
 **14. ¿Cada función tiene criterios verificables?**  
 Sí. Por ejemplo: "al intentar guardar una cita con el mismo profesional en un horario ya ocupado, el sistema muestra un mensaje explicativo y no guarda el registro"; "al registrar una cita válida, esta se persiste en la base de datos y aparece en la lista de citas del día". Los criterios detallados se encuentran en el documento de casos de prueba.
@@ -83,7 +83,7 @@ Sí, como propuesta: aplicación de escritorio conectada a SQL Server para admin
 Como solución propuesta, centraliza la agenda y busca evitar reservas incompatibles del mismo profesional. Su efectividad deberá comprobarse con pruebas funcionales y validación con usuarios.
 
 **23. ¿Puede terminarse a tiempo?**  
-Parcialmente. El repositorio contiene el script SQL, la solución C# y un helper de conexión, además de capturas aportadas por el equipo sobre una prueba anterior. Sin embargo, el menú actual tiene sus botones deshabilitados y los módulos funcionales no están implementados. La fecha de entrega y la viabilidad del cronograma deben confirmarse con el docente y el equipo.
+La solución incorpora catálogos y agenda de citas con validación de disponibilidad. Falta completar la verificación funcional con SQL Server y confirmar el alcance de la entrega con el docente.
 
 **24. ¿Las funciones posteriores están separadas?**  
 Sí: reservas públicas, notificaciones, dashboard avanzado, reportes complejos, facturación, productos e inventario se proponen como mejoras posteriores.
@@ -97,7 +97,7 @@ La propuesta usa C#, Windows Forms, SQL Server y ADO.NET, previstas en el docume
 Sí: conexión a SQL Server, relaciones de datos, validación de intervalos horarios, modificación de citas y manejo de errores.
 
 **27. ¿Validaron las integraciones críticas?**  
-El cuestionario conserva capturas aportadas por el equipo que reportan una conexión exitosa en una prueba anterior. En el código actualmente versionado el menú no contiene el botón de prueba mostrado en la captura; solo existe el método ConexionBD.ProbarConexion(). Se debe repetir la prueba con la versión actual y guardar evidencia asociada al commit probado. La lectura y escritura de registros sigue pendiente.
+El [índice de evidencias](../pruebas/evidencias/README.md#conexión-y-base-de-datos) conserva una prueba anterior de conexión. El código actual consulta y escribe en SQL Server; queda por registrar la ejecución de esas operaciones con el commit probado.
 
 **28. ¿Las decisiones tecnológicas están justificadas?**  
 C# y Windows Forms para la aplicación de escritorio; SQL Server para datos relacionales; ADO.NET para la conexión desde C#. La elección coincide con el entorno planteado para la materia.
@@ -106,7 +106,7 @@ C# y Windows Forms para la aplicación de escritorio; SQL Server para datos rela
 El sistema requiere Windows, Visual Studio con soporte para C# y .NET Framework 4.8, y una instancia accesible de SQL Server. El equipo indicó que sus integrantes cuentan con el entorno instalado, pero el repositorio no contiene un registro reproducible de esa verificación; cada integrante debe confirmar que puede abrir y compilar la solución y conectarse a su instancia local.
 
 **30. ¿La estructura técnica es clara?**  
-La arquitectura objetivo se describe en tres capas: presentación, lógica de negocio y acceso a datos. En el código revisado sí existen Program.cs, FrmMenu.cs y Datos/ConexionBD.cs; no se observan todavía clases de lógica de negocio ni formularios CRUD. Por tanto, las tres capas son el diseño previsto y no una implementación completa.
+La [arquitectura](diagramas/ARQUITECTURA_Y_DATOS.md) distingue el diseño en capas del código actual. Los formularios concentran la interfaz, las validaciones y las consultas ADO.NET; `ConexionBD` proporciona las conexiones.
 
 ## 7. Datos, seguridad y calidad
 
@@ -114,7 +114,7 @@ La arquitectura objetivo se describe en tres capas: presentación, lógica de ne
 Datos introducidos por el personal: clientes, profesionales, servicios y citas. Para pruebas se usarán datos ficticios. No se cargarán datos reales sin autorización.
 
 **32. ¿Hay restricciones de privacidad y seguridad?**  
-Sí. Se manejan datos personales básicos como nombres y teléfonos; no se solicitarán datos sensibles. La cadena de conexión no se almacenará en código visible ni en el repositorio público. Los datos de prueba que se usen durante el desarrollo serán ficticios. No se compartirá información de los usuarios reales con terceros.
+El sistema maneja nombres y teléfonos. El repositorio contiene una configuración de ejemplo con autenticación integrada. Las pruebas y capturas deben usar datos ficticios y excluir credenciales.
  
 **33. ¿Cómo comprobarán las funciones?**  
 Mediante los casos diseñados en pruebas/casos-prueba/PLAN_DE_PRUEBAS.md. Actualmente el plan contiene resultados esperados y estados iniciales pendientes; cada caso debe ejecutarse y registrarse antes de afirmar que fue aprobado.
@@ -162,19 +162,19 @@ Revisar el repositorio para ver el último trabajo realizado, leer los comentari
 ## 10. Preparación para desarrollar
 
 **46. ¿Hay decisiones fundamentales pendientes?**  
-Sí, pero ya están identificadas y se resolverán antes de implementar los módulos correspondientes: confirmar con el docente que el alcance propuesto cumple con los requisitos de la asignatura; definir la duración estándar de cada tipo de servicio; establecer el horario de atención; y acordar si se podrán modificar o eliminar citas una vez registradas.
+Falta confirmar el alcance de la entrega y las reglas de atención del establecimiento. El código usa la duración del servicio y permite modificar o cancelar las citas programadas, conservando el historial.
 
 **47. ¿Hay requisitos que aún no comprenden?**  
-Los casos límite de solapamiento horario ya fueron analizados: se validará que la hora de inicio de la nueva cita no quede entre la hora de inicio y fin de otra cita existente del mismo profesional. Quedan por definir detalles de interfaz y reportes secundarios que no afectan el funcionamiento del MVP.
+La implementación compara ambos extremos del intervalo para el mismo profesional, excluye la cita en edición y considera libres los intervalos cancelados o consecutivos. Falta registrar las pruebas de esos casos y de concurrencia.
 
 **48. ¿Falta una dependencia o recurso?**  
-El repositorio está creado y contiene la solución C#, el script SQL y la documentación. La instalación del entorno en cada equipo y la conexión local deben volver a comprobarse y registrarse. Los módulos de la aplicación aún requieren desarrollo e integración.
+El repositorio contiene la solución y los scripts SQL 01 y 02. Falta reproducir la preparación del entorno y registrar la conexión y las operaciones con la versión vigente.
 
 **49. ¿Cada integrante sabría qué construir primero?**  
 Sí. Integrante 1: diseñar y crear las tablas en SQL Server; Integrante 2: diseñar los formularios de Clientes y Profesionales; Integrante 3: preparar los casos de prueba que se usarán para verificar cada función. Antes de integrar todo, se acuerda el nombre y tipo de cada campo para que todo funcione correctamente.
 
 **50. ¿Un nuevo integrante entendería el proyecto solo con el repositorio?**  
-El repositorio ya contiene README, solución de Visual Studio, proyecto C#, código inicial, script SQL, requisitos, arquitectura, planificación, presentación y plan de pruebas. Aún falta completar los módulos funcionales, registrar resultados de pruebas actuales, actualizar evidencias y añadir instrucciones finales de usuario/ejecución cuando la aplicación esté integrada.
+Los índices enlazan la [instalación](../sistema/README.md), los requisitos, la arquitectura, la planificación, la presentación y las pruebas. Un nuevo integrante debe verificar el entorno y registrar sus resultados.
 
 ## 11. Prueba de fracaso
 
@@ -191,27 +191,4 @@ Sí: mantener el alcance simple y definido; repetir y registrar la prueba de con
 
 ## Evidencias de conexión aplicación–base de datos
 
-Las siguientes capturas fueron aportadas por el equipo como evidencia de una prueba anterior. Deben repetirse sobre la versión actualmente versionada: el menú actual no muestra el botón “Probar” de la captura. La captura de SSMS muestra cuatro tablas, lo que coincide con el script SQL vigente, pero debe volver a generarse al ejecutar el script actual y registrar la versión probada. Estas imágenes no demuestran que los módulos CRUD o la persistencia estén terminados.
-**Evidencia 1-Clase ConexionBD y cadena de conexion 
-
-<img width="1292" height="612" alt="image" src="https://github.com/user-attachments/assets/277eecb8-047e-44bf-a565-fc2a59841bb7" />
-
-
-Se muestra la clase responsable de gestionar la conexión con SQL Server. La variable  cadenaConexion  especifica el nombre del servidor, la base de datos  SistemaAgendamiento  y el tipo de autenticación utilizada. El método  ProbarConexion()  intenta abrir la conexión y devuelve  true  si es exitosa.
-
-
-**Figura 2 — Prueba de conexión exitosa
-
-<img width="804" height="490" alt="image" src="https://github.com/user-attachments/assets/eea01cb5-9f5c-43d2-822e-90b444cb6341" />
-
-
-La captura aportada muestra un intento anterior de conexión desde Windows Forms y un mensaje de conexión exitosa. El formulario actual del repositorio no incluye ese botón; repetir la comprobación con la versión vigente y asociar la evidencia a su commit.
-
-
-**Figura 3 — Base de datos SistemaAgendamiento en SQL Server Management Studio
-
-<img width="229" height="215" alt="image" src="https://github.com/user-attachments/assets/14b52a71-5a4d-46cf-871e-e61d60ea1b80" />
-
-
-Se observa la base de datos  SistemaAgendamiento  dentro de la instancia del servidor, con su estructura de tablas ya creada:  Cliente ,  Profesional ,  Servicio  y  Cita . Esto confirma que el almacenamiento de datos está listo y accesible desde el motor de base de datos.
-
+Consultar las [tres capturas históricas](../pruebas/evidencias/README.md#conexión-y-base-de-datos): configuración de la conexión, mensaje de conexión exitosa en la interfaz anterior y esquema visible en SSMS.
