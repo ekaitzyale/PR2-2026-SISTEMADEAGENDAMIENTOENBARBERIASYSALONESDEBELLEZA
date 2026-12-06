@@ -4,9 +4,9 @@ La consigna admite cualquiera de estos dos medios. Para facilitar QA, preparamos
 
 ## Opción 1 — Ejecutable para abrir con doble clic
 
-1. Abre [GitHub Actions del repositorio](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions).
-2. Busca el flujo **"RC1 - Ejecutable Windows Framework 4.8"** y elige una ejecución con estado **Success**.
-3. En **Artifacts**, descarga **`EJECUTABLE_BARBER_BEAUTY_RC1`**.
+1. Abre la [**Release oficial RC1**](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1) y descarga desde **Assets** el archivo **[EJECUTABLE_BARBER_BEAUTY_RC1.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/EJECUTABLE_BARBER_BEAUTY_RC1.zip)**. También existe una compilación de respaldo en [GitHub Actions del repositorio](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions).
+2. Si utilizas Actions como respaldo, busca el flujo **"RC1 - Ejecutable Windows Framework 4.8"** y elige una ejecución con estado **Success**.
+3. Si utilizas Actions, en **Artifacts** descarga **`EJECUTABLE_BARBER_BEAUTY_RC1`**.
 4. El archivo descargado se llamará **`EJECUTABLE_BARBER_BEAUTY_RC1.zip`**. Extráelo en la carpeta **`EJECUTABLE_BARBER_BEAUTY_RC1`**. Dentro debes encontrar `SistemaAgendamiento.exe`, `SistemaAgendamiento.exe.config`, los scripts SQL y estas instrucciones.
 5. **Antes de ejecutarlo**, configura SQL Server siguiendo [01_INSTALACION_CONFIGURACION_EJECUCION.md](01_INSTALACION_CONFIGURACION_EJECUCION.md). Modifica `SistemaAgendamiento.exe.config` junto al EXE.
 6. Haz doble clic sobre `SistemaAgendamiento.exe`.
