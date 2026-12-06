@@ -50,8 +50,8 @@ Este estado describe los archivos versionados; no certifica que la aplicación s
 | Acceso a datos | Existe `Datos/ConexionBD.cs` con creación y prueba de conexión ADO.NET. |
 | Configuración | Existe `App.config`; cada integrante debe adaptar `Data Source` a su instancia local. |
 | Base de datos | El script 01 crea las cuatro tablas e índices. El script 02 agrega `CITA.IdServicio` y su clave foránea. |
-| Funcionalidades | Alta y consulta de clientes, profesionales y servicios. Registro, consulta, edición y cancelación de citas con validación de solapamientos. |
-| Alcance pendiente | Búsqueda y edición de clientes y otras operaciones de catálogos según los requisitos acordados. La facturación y las citas con varios servicios quedan fuera del alcance actual. |
+| Funcionalidades | Alta, consulta, búsqueda y edición de clientes. Alta, consulta, edición y cambio de estado de profesionales y servicios. Registro, consulta, edición y cancelación de citas con validación de solapamientos. |
+| Alcance pendiente | La baja de clientes requiere una política acordada. La facturación y las citas con varios servicios quedan fuera del alcance actual. |
 | Pruebas | Hay casos diseñados; los resultados deben ejecutarse y registrarse antes de marcarlos como aprobados. |
 
 Las [evidencias](pruebas/evidencias/README.md) distinguen las capturas históricas de conexión e interfaz de los resultados funcionales que todavía deben registrarse.

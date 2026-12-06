@@ -1,4 +1,6 @@
 using System.Configuration;
+using System.Data;
+using System.Threading.Tasks;
 using System.Data.SqlClient;
 
 namespace SistemaAgendamiento.Datos
@@ -9,6 +11,23 @@ namespace SistemaAgendamiento.Datos
         {
             string cadena = ConfigurationManager.ConnectionStrings["SistemaAgendamiento"].ConnectionString;
             return new SqlConnection(cadena);
+        }
+
+        public static Task<DataTable> ConsultarAsync(string consulta, params SqlParameter[] parametros)
+        {
+            // SqlDataAdapter.Fill es síncrono en .NET Framework.
+            return Task.Run(() =>
+            {
+                using (var conexion = ObtenerConexion())
+                using (var comando = new SqlCommand(consulta, conexion))
+                using (var adaptador = new SqlDataAdapter(comando))
+                {
+                    comando.Parameters.AddRange(parametros);
+                    var datos = new DataTable();
+                    adaptador.Fill(datos);
+                    return datos;
+                }
+            });
         }
 
         public static bool ProbarConexion(out string mensaje)

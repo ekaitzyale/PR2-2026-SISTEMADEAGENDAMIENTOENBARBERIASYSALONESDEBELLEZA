@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Drawing;
+using System.Diagnostics;
+using System.Text.RegularExpressions;
+using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using SistemaAgendamiento.Datos;
 
@@ -16,16 +20,23 @@ namespace SistemaAgendamiento.Forms
         private readonly Color dorado = Color.FromArgb(214, 179, 113);
         private readonly Color texto = Color.FromArgb(238, 241, 245);
         private readonly Color secundario = Color.FromArgb(158, 171, 186);
+        private const int LimiteNombre = 100, LimiteTelefono = 20, LimiteCorreo = 120, LimiteEspecialidad = 80;
+        private static readonly Regex FormatoTelefono = new Regex(@"^\+?(?:[0-9]|\([0-9]+\))(?:[ .-]*(?:[0-9]|\([0-9]+\)))*$");
+        private const string TelefonoSinSeparadoresSql = "REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(Telefono, N' ', N''), N'-', N''), N'.', N''), N'(', N''), N')', N'')";
+        private const string CoincidenciaClienteSql = "UPPER(LTRIM(RTRIM(Nombre))) = UPPER(@nombre) AND " + TelefonoSinSeparadoresSql + " = @comparable";
         private Panel contenido;
         private FlowLayoutPanel navegacion;
         private Label titulo, subtitulo, estado;
         private string moduloActual = "Inicio";
         private DataGridView tabla;
+        private TextBox buscarCliente;
         private DateTimePicker filtroFecha;
         private ComboBox filtroProfesional;
         private Label fechaAgenda;
         private MonthCalendar calendario;
         private FlowLayoutPanel tarjetasInicio;
+        private int versionConsulta;
+        private bool cancelando, cambiandoEstado;
 
         public FrmMenu()
         {
@@ -36,7 +47,7 @@ namespace SistemaAgendamiento.Forms
             BackColor = fondo;
             Font = new Font("Segoe UI", 10);
             ConstruirInterfaz();
-            MostrarInicio();
+            Shown += async (s, e) => await MostrarInicio();
         }
 
         private Label Etiqueta(string valor, int tamano, Color color, bool negrita = false)
@@ -63,12 +74,12 @@ namespace SistemaAgendamiento.Forms
             var lateral = new Panel { Dock = DockStyle.Left, Width = 220, BackColor = panel, Padding = new Padding(18, 24, 18, 15) };
             var marca = new Label { Text = "✦  BARBER & BEAUTY", Dock = DockStyle.Top, Height = 70, ForeColor = dorado, Font = new Font("Segoe UI", 13, FontStyle.Bold) };
             navegacion = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true };
-            navegacion.Controls.Add(Boton("⌂   Panel principal", (s, e) => MostrarInicio()));
-            navegacion.Controls.Add(Boton("◉   Clientes", (s, e) => MostrarModulo("Clientes")));
-            navegacion.Controls.Add(Boton("◈   Profesionales", (s, e) => MostrarModulo("Profesionales")));
-            navegacion.Controls.Add(Boton("◇   Servicios", (s, e) => MostrarModulo("Servicios")));
-            navegacion.Controls.Add(Boton("▦   Citas y agenda", (s, e) => MostrarModulo("Citas")));
-            navegacion.Controls.Add(Boton("↻   Actualizar", (s, e) => Actualizar()));
+            navegacion.Controls.Add(Boton("⌂   Panel principal", async (s, e) => await MostrarInicio()));
+            navegacion.Controls.Add(Boton("◉   Clientes", async (s, e) => await MostrarModulo("Clientes")));
+            navegacion.Controls.Add(Boton("◈   Profesionales", async (s, e) => await MostrarModulo("Profesionales")));
+            navegacion.Controls.Add(Boton("◇   Servicios", async (s, e) => await MostrarModulo("Servicios")));
+            navegacion.Controls.Add(Boton("▦   Citas y agenda", async (s, e) => await MostrarModulo("Citas")));
+            navegacion.Controls.Add(Boton("↻   Actualizar", async (s, e) => await Actualizar()));
             navegacion.Controls.Add(Boton("⏻   Salir", (s, e) => Close()));
             lateral.Controls.Add(navegacion);
             lateral.Controls.Add(marca);
@@ -81,6 +92,7 @@ namespace SistemaAgendamiento.Forms
             encabezado.Controls.Add(titulo);
             estado = new Label { Dock = DockStyle.Bottom, Height = 32, ForeColor = secundario, Font = new Font("Segoe UI", 9) };
             contenido = new Panel { Dock = DockStyle.Fill, AutoScroll = true };
+            contenido.Resize += AjustarTarjetas;
             principal.Controls.Add(contenido);
             principal.Controls.Add(estado);
             principal.Controls.Add(encabezado);
@@ -93,46 +105,63 @@ namespace SistemaAgendamiento.Forms
             moduloActual = nombre;
             titulo.Text = nombre == "Inicio" ? "Panel principal" : nombre;
             subtitulo.Text = descripcion;
-            contenido.Controls.Clear();
+            while (contenido.Controls.Count > 0) contenido.Controls[0].Dispose();
+            tarjetasInicio = null;
             tabla = null;
+            buscarCliente = null;
             estado.Text = "Sistema de agendamiento  •  " + DateTime.Now.ToString("dd/MM/yyyy");
         }
 
-        private Panel Tarjeta(string encabezado, string detalle)
+        private Panel Tarjeta(string encabezado, out Label numero)
         {
             var tarjeta = new Panel { Width = 235, Height = 130, BackColor = panel, Margin = new Padding(0, 0, 16, 16), Padding = new Padding(18) };
             var etiqueta = Etiqueta(encabezado, 11, secundario);
             etiqueta.Dock = DockStyle.Top;
-            var numero = Etiqueta(detalle, 25, dorado, true);
+            numero = Etiqueta("—", 25, dorado, true);
             numero.Dock = DockStyle.Bottom;
             tarjeta.Controls.Add(numero);
             tarjeta.Controls.Add(etiqueta);
             return tarjeta;
         }
 
-        private void MostrarInicio()
+        private async Task MostrarInicio()
         {
             Encabezado("Inicio", "Resumen de tu negocio y acceso rápido a las operaciones");
             var disposicion = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true };
             var tarjetas = new FlowLayoutPanel { Width = 1050, Height = 155, AutoSize = false, WrapContents = true };
             tarjetasInicio = tarjetas;
-            contenido.Resize += AjustarTarjetas;
-            string[] entidades = { "CLIENTE", "PROFESIONAL", "SERVICIO", "CITA" };
             string[] nombres = { "Clientes registrados", "Profesionales activos", "Servicios activos", "Citas programadas" };
-            for (int i = 0; i < entidades.Length; i++)
-            {
-                string condicion = i == 1 || i == 2 ? " WHERE Activo = 1" : i == 3 ? " WHERE Estado = N'Programada'" : "";
-                tarjetas.Controls.Add(Tarjeta(nombres[i], Contar(entidades[i], condicion)));
-            }
+            var indicadores = new Label[nombres.Length];
+            for (int i = 0; i < nombres.Length; i++)
+                tarjetas.Controls.Add(Tarjeta(nombres[i], out indicadores[i]));
             disposicion.Controls.Add(tarjetas);
             disposicion.Controls.Add(Etiqueta("ACCESOS RÁPIDOS", 12, dorado, true));
             var accesos = new FlowLayoutPanel { Width = 1050, Height = 65 };
-            accesos.Controls.Add(Boton("Ver clientes", (s, e) => MostrarModulo("Clientes"), true));
-            accesos.Controls.Add(Boton("Ver agenda", (s, e) => MostrarModulo("Citas"), true));
+            accesos.Controls.Add(Boton("Ver clientes", async (s, e) => await MostrarModulo("Clientes"), true));
+            accesos.Controls.Add(Boton("Ver agenda", async (s, e) => await MostrarModulo("Citas"), true));
             disposicion.Controls.Add(accesos);
             disposicion.Controls.Add(Etiqueta("Gestiona tus clientes, servicios y reservas en tiempo real. Las citas incluyen validación de horarios para evitar conflictos.", 10, secundario));
             contenido.Controls.Add(disposicion);
             AjustarTarjetas(this, EventArgs.Empty);
+            estado.Text = "Consultando indicadores…";
+            try
+            {
+                var datos = await ConexionBD.ConsultarAsync(@"SELECT
+                    (SELECT COUNT(*) FROM dbo.CLIENTE),
+                    (SELECT COUNT(*) FROM dbo.PROFESIONAL WHERE Activo = 1),
+                    (SELECT COUNT(*) FROM dbo.SERVICIO WHERE Activo = 1),
+                    (SELECT COUNT(*) FROM dbo.CITA WHERE Estado = N'Programada')");
+                if (IsDisposed || tarjetas != tarjetasInicio) return;
+                for (int i = 0; i < indicadores.Length; i++)
+                    indicadores[i].Text = Convert.ToString(datos.Rows[0][i]);
+                estado.Text = "Indicadores actualizados.";
+            }
+            catch (Exception ex)
+            {
+                Trace.TraceError("Error al cargar indicadores: {0}", ex);
+                if (!IsDisposed && tarjetas == tarjetasInicio)
+                    estado.Text = "No se pudieron consultar los indicadores. Comprueba la conexión.";
+            }
         }
 
         private void AjustarTarjetas(object sender, EventArgs e)
@@ -146,61 +175,45 @@ namespace SistemaAgendamiento.Forms
             tarjetasInicio.Height = (int)Math.Ceiling(tarjetasInicio.Controls.Count / (double)columnas) * 150;
         }
 
-        private string Contar(string entidad, string condicion)
-        {
-            try
-            {
-                using (var conexion = ConexionBD.ObtenerConexion())
-                using (var comando = new SqlCommand("SELECT COUNT(*) FROM dbo." + entidad + condicion, conexion))
-                {
-                    conexion.Open();
-                    return Convert.ToString(comando.ExecuteScalar());
-                }
-            }
-            catch (Exception) { return "—"; }
-        }
-
-        private void MostrarModulo(string modulo)
+        private async Task MostrarModulo(string modulo)
         {
             Encabezado(modulo, modulo == "Citas" ? "Agenda diaria: consulta, edita y administra tus reservas" : "Consulta y registra información del negocio");
-            var barra = new FlowLayoutPanel { Dock = DockStyle.Top, Height = modulo == "Citas" ? 158 : 64, AutoScroll = true };
-            barra.Controls.Add(Boton("↻ Actualizar", (s, e) => CargarTabla()));
+            var barra = new FlowLayoutPanel { Dock = DockStyle.Top, Height = modulo == "Citas" ? 158 : modulo == "Clientes" ? 112 : 64, AutoScroll = true };
+            barra.Controls.Add(Boton("↻ Actualizar", async (s, e) => await CargarTabla()));
             if (modulo != "Citas")
-                barra.Controls.Add(Boton("+ Nuevo registro", (s, e) => NuevoRegistro(), true));
+            {
+                barra.Controls.Add(Boton("+ Nuevo registro", async (s, e) => await NuevoRegistro(), true));
+                barra.Controls.Add(Boton("Editar registro", async (s, e) =>
+                {
+                    var registro = RegistroSeleccionado();
+                    if (registro != null) await NuevoRegistro(registro);
+                }));
+                if (modulo == "Clientes") AgregarBusqueda(barra);
+                else barra.Controls.Add(Boton("Activar/desactivar", async (s, e) => await CambiarEstadoCatalogo()));
+            }
             else
             {
-                barra.Controls.Add(Boton("+ Nueva cita", (s, e) => AbrirCita(), true));
-                barra.Controls.Add(Boton("Editar cita", (s, e) => EditarCita()));
-                barra.Controls.Add(Boton("Cancelar cita", (s, e) => CancelarCita()));
+                barra.Controls.Add(Boton("+ Nueva cita", async (s, e) => await AbrirCita(), true));
+                barra.Controls.Add(Boton("Editar cita", async (s, e) => await EditarCita()));
+                barra.Controls.Add(Boton("Cancelar cita", async (s, e) => await CancelarCita()));
                 var filtros = new FlowLayoutPanel { Width = 1000, Height = 48, WrapContents = false, AutoScroll = true };
                 var anterior = Boton("◀ Anterior", (s, e) => CambiarDia(-1));
                 anterior.Width = 120;
                 filtros.Controls.Add(anterior);
-                var hoy = Boton("Hoy", (s, e) => { filtroFecha.Value = DateTime.Today; CargarTabla(); });
+                var hoy = Boton("Hoy", (s, e) => filtroFecha.Value = DateTime.Today);
                 hoy.Width = 75;
                 filtros.Controls.Add(hoy);
                 filtroFecha = new DateTimePicker { Width = 140, Format = DateTimePickerFormat.Short, Value = DateTime.Today, CalendarMonthBackground = panel, CalendarForeColor = texto };
-                filtroFecha.ValueChanged += (s, e) => CargarTabla();
+                filtroFecha.ValueChanged += async (s, e) => await CargarTabla();
                 filtroProfesional = new ComboBox { Width = 190, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = panel, ForeColor = texto, FlatStyle = FlatStyle.Flat };
                 filtroProfesional.Items.Add(new OpcionProfesional(0, "Todos los profesionales"));
-                try
-                {
-                    using (var conexion = ConexionBD.ObtenerConexion())
-                    using (var cmd = new SqlCommand("SELECT IdProfesional, Nombre FROM dbo.PROFESIONAL ORDER BY Nombre", conexion))
-                    {
-                        conexion.Open();
-                        using (var lector = cmd.ExecuteReader())
-                            while (lector.Read()) filtroProfesional.Items.Add(new OpcionProfesional(lector.GetInt32(0), lector.GetString(1)));
-                    }
-                }
-                catch (Exception ex) { estado.Text = "No se pudieron cargar profesionales: " + ex.Message; }
                 filtroProfesional.SelectedIndex = 0;
                 filtros.Controls.Add(filtroFecha);
                 filtros.Controls.Add(filtroProfesional);
                 var siguiente = Boton("Siguiente ▶", (s, e) => CambiarDia(1));
                 siguiente.Width = 125;
                 filtros.Controls.Add(siguiente);
-                filtroProfesional.SelectedIndexChanged += (s, e) => CargarTabla();
+                filtroProfesional.SelectedIndexChanged += async (s, e) => await CargarTabla();
                 fechaAgenda = new Label { Dock = DockStyle.Bottom, Height = 29, ForeColor = dorado, Font = new Font("Segoe UI", 12, FontStyle.Bold), TextAlign = ContentAlignment.MiddleLeft };
                 barra.Controls.Add(fechaAgenda);
                 barra.Controls.Add(filtros);
@@ -221,7 +234,7 @@ namespace SistemaAgendamiento.Forms
             };
             tabla.CellFormatting += (s, e) =>
             {
-                if (moduloActual != "Citas" || e.RowIndex < 0 || e.ColumnIndex < 0) return;
+                if (s != tabla || moduloActual != "Citas" || e.RowIndex < 0 || e.ColumnIndex < 0) return;
                 if (tabla.Columns[e.ColumnIndex].Name != "Estado" || e.Value == null) return;
                 string valor = Convert.ToString(e.Value);
                 e.CellStyle.Font = new Font("Segoe UI", 9, FontStyle.Bold);
@@ -241,16 +254,71 @@ namespace SistemaAgendamiento.Forms
                 contenido.Controls.Add(panelCalendario);
             }
             contenido.Controls.Add(barra);
-            CargarTabla();
+            if (modulo == "Citas")
+                await Task.WhenAll(CargarTabla(), CargarFiltroProfesionales(filtroProfesional));
+            else
+                await CargarTabla();
         }
 
-        private void CargarTabla()
+        private void AgregarBusqueda(FlowLayoutPanel barra)
         {
-            if (tabla == null) return;
+            var grupo = new FlowLayoutPanel { Width = 302, Height = 49, WrapContents = false };
+            var campo = new Panel { Width = 190, Height = 48, Margin = new Padding(0, 0, 6, 0) };
+            var etiqueta = Etiqueta("Nombre o teléfono", 9, secundario);
+            etiqueta.Location = new Point(0, 1);
+            buscarCliente = new EntradaConLimite
+            {
+                Width = 184, MaxLength = LimiteNombre, BackColor = panel, ForeColor = texto,
+                AccessibleName = "Buscar cliente por nombre o teléfono", Location = new Point(0, 20)
+            };
+            campo.Controls.Add(etiqueta);
+            campo.Controls.Add(buscarCliente);
+            buscarCliente.KeyDown += async (s, e) =>
+            {
+                if (e.KeyCode != Keys.Enter) return;
+                e.SuppressKeyPress = true;
+                await CargarTabla();
+            };
+            var buscar = Boton("Buscar", async (s, e) => await CargarTabla());
+            buscar.Width = 96;
+            grupo.Controls.Add(campo);
+            grupo.Controls.Add(buscar);
+            barra.Controls.Add(grupo);
+        }
+
+        private async Task CargarFiltroProfesionales(ComboBox filtro)
+        {
+            try
+            {
+                var datos = await ConexionBD.ConsultarAsync("SELECT IdProfesional, Nombre FROM dbo.PROFESIONAL ORDER BY Nombre");
+                if (filtro.IsDisposed) return;
+                foreach (DataRow fila in datos.Rows)
+                    filtro.Items.Add(new OpcionProfesional((int)fila["IdProfesional"], (string)fila["Nombre"]));
+            }
+            catch (Exception ex)
+            {
+                Trace.TraceError("Error al cargar el filtro de profesionales: {0}", ex);
+                if (!filtro.IsDisposed) estado.Text = "No se pudo cargar el filtro de profesionales.";
+            }
+        }
+
+        private async Task CargarTabla()
+        {
+            var destino = tabla;
+            if (destino == null) return;
+            int version = ++versionConsulta;
+            bool esAgenda = moduloActual == "Citas", sonClientes = moduloActual == "Clientes";
+            string termino = sonClientes ? buscarCliente.Text.Trim() : "";
+            DateTime dia = esAgenda ? filtroFecha.Value.Date : DateTime.MinValue;
             string consulta;
             switch (moduloActual)
             {
-                case "Clientes": consulta = "SELECT IdCliente, Nombre, Telefono, Email FROM dbo.CLIENTE ORDER BY Nombre"; break;
+                case "Clientes":
+                    consulta = @"SELECT IdCliente, Nombre, Telefono, Email FROM dbo.CLIENTE
+                        WHERE @termino = N'' OR CHARINDEX(@termino, Nombre) > 0
+                           OR (@telefono <> N'' AND CHARINDEX(@telefono, " + TelefonoSinSeparadoresSql + @") > 0)
+                        ORDER BY Nombre, IdCliente";
+                    break;
                 case "Profesionales": consulta = "SELECT IdProfesional, Nombre, Especialidad, Activo FROM dbo.PROFESIONAL ORDER BY Nombre"; break;
                 case "Servicios": consulta = "SELECT IdServicio, Nombre, DuracionMinutos, Precio, Activo FROM dbo.SERVICIO ORDER BY Nombre"; break;
                 case "Citas":
@@ -260,38 +328,48 @@ namespace SistemaAgendamiento.Forms
                         FROM dbo.CITA c INNER JOIN dbo.CLIENTE cl ON cl.IdCliente = c.IdCliente
                         INNER JOIN dbo.PROFESIONAL p ON p.IdProfesional = c.IdProfesional
                         LEFT JOIN dbo.SERVICIO sv ON sv.IdServicio = c.IdServicio
-                        WHERE c.FechaHoraInicio >= @dia AND c.FechaHoraInicio < DATEADD(day, 1, @dia)
+                        WHERE c.FechaHoraInicio < DATEADD(day, 1, @dia) AND c.FechaHoraFin > @dia
                         AND (@profesional = 0 OR c.IdProfesional = @profesional)
                         ORDER BY c.FechaHoraInicio"; break;
                 default: return;
             }
+            estado.Text = "Consultando datos…";
             try
             {
-                using (var conexion = ConexionBD.ObtenerConexion())
-                using (var comando = new SqlCommand(consulta, conexion))
-                using (var adaptador = new SqlDataAdapter(comando))
-                {
-                    if (moduloActual == "Citas")
+                SqlParameter[] parametros;
+                if (esAgenda)
+                    parametros = new[]
                     {
-                        comando.Parameters.Add("@dia", SqlDbType.Date).Value = filtroFecha.Value.Date;
-                        comando.Parameters.Add("@profesional", SqlDbType.Int).Value = ((OpcionProfesional)filtroProfesional.SelectedItem).Id;
-                    }
-                    var datos = new DataTable();
-                    adaptador.Fill(datos);
-                    tabla.DataSource = datos;
-                    ConfigurarColumnas();
-                    if (moduloActual == "Citas" && calendario != null && calendario.SelectionStart.Date != filtroFecha.Value.Date)
-                        calendario.SetDate(filtroFecha.Value.Date);
-                    if (moduloActual == "Citas" && fechaAgenda != null)
-                        fechaAgenda.Text = "AGENDA DEL " + filtroFecha.Value.ToString("dddd, dd MMMM yyyy").ToUpperInvariant();
-                    estado.Text = datos.Rows.Count + (moduloActual == "Citas" ? " cita(s) para la fecha seleccionada." : " registro(s) encontrados.");
+                        new SqlParameter("@dia", SqlDbType.Date) { Value = dia },
+                        new SqlParameter("@profesional", SqlDbType.Int) { Value = ((OpcionProfesional)filtroProfesional.SelectedItem).Id }
+                    };
+                else if (sonClientes)
+                {
+                    string telefono = Regex.IsMatch(termino, @"^[+0-9 .()-]+$") ? DigitosTelefono(termino) : "";
+                    parametros = new[]
+                    {
+                        new SqlParameter("@termino", SqlDbType.NVarChar, LimiteNombre) { Value = termino },
+                        new SqlParameter("@telefono", SqlDbType.NVarChar, LimiteNombre) { Value = telefono }
+                    };
                 }
+                else parametros = new SqlParameter[0];
+                var datos = await ConexionBD.ConsultarAsync(consulta, parametros);
+                if (IsDisposed || destino != tabla || version != versionConsulta) return;
+                destino.DataSource = datos;
+                ConfigurarColumnas();
+                if (esAgenda)
+                {
+                    if (calendario.SelectionStart.Date != dia) calendario.SetDate(dia);
+                    fechaAgenda.Text = "AGENDA DEL " + dia.ToString("dddd, dd MMMM yyyy").ToUpperInvariant();
+                }
+                estado.Text = datos.Rows.Count + (esAgenda ? " cita(s) para la fecha seleccionada." : " registro(s) encontrados.");
             }
             catch (Exception ex)
             {
-                tabla.DataSource = null;
-                estado.Text = "Error al consultar SQL Server.";
-                MessageBox.Show("No fue posible consultar los datos. Comprueba SQL Server y App.config.\n\nDetalle: " + ex.Message, "Conexión", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Trace.TraceError("Error al consultar listado: {0}", ex);
+                if (IsDisposed || destino != tabla || version != versionConsulta) return;
+                destino.DataSource = null;
+                estado.Text = "No se pudieron consultar los datos. Comprueba la conexión con SQL Server.";
             }
         }
 
@@ -337,17 +415,42 @@ namespace SistemaAgendamiento.Forms
             tabla.Columns[nombre].MinimumWidth = Math.Min(75, ancho);
         }
 
-        private void NuevoRegistro()
+        private DataRow RegistroSeleccionado()
         {
-            string[] campos;
-            if (moduloActual == "Clientes") campos = new[] { "Nombre", "Teléfono", "Email (opcional)" };
-            else if (moduloActual == "Profesionales") campos = new[] { "Nombre", "Especialidad" };
-            else if (moduloActual == "Servicios") campos = new[] { "Nombre", "Duración (minutos)", "Precio" };
-            else return;
+            if (tabla != null && tabla.SelectedRows.Count == 1 &&
+                tabla.SelectedRows[0].DataBoundItem is DataRowView fila) return fila.Row;
+            MessageBox.Show(this, "Selecciona un registro en el listado.");
+            return null;
+        }
+
+        private async Task NuevoRegistro(DataRow original = null)
+        {
+            string modulo = moduloActual;
+            string[] campos, columnas;
+            int[] limites;
+            switch (modulo)
+            {
+                case "Clientes":
+                    campos = new[] { "Nombre", "Teléfono", "Email (opcional)" };
+                    columnas = new[] { "Nombre", "Telefono", "Email" };
+                    limites = new[] { LimiteNombre, LimiteTelefono, LimiteCorreo };
+                    break;
+                case "Profesionales":
+                    campos = new[] { "Nombre", "Especialidad" };
+                    columnas = new[] { "Nombre", "Especialidad" };
+                    limites = new[] { LimiteNombre, LimiteEspecialidad };
+                    break;
+                case "Servicios":
+                    campos = new[] { "Nombre", "Duración (minutos)", "Precio" };
+                    columnas = new[] { "Nombre", "DuracionMinutos", "Precio" };
+                    limites = new[] { LimiteNombre, 10, 14 };
+                    break;
+                default: return;
+            }
 
             using (var dialogo = new Form())
             {
-                dialogo.Text = "Nuevo registro · " + moduloActual;
+                dialogo.Text = (original == null ? "Nuevo registro" : "Editar registro") + " · " + modulo;
                 dialogo.Size = new Size(470, 180 + campos.Length * 62);
                 dialogo.MinimumSize = dialogo.Size;
                 dialogo.MaximumSize = dialogo.Size;
@@ -361,81 +464,247 @@ namespace SistemaAgendamiento.Forms
                 for (int i = 0; i < campos.Length; i++)
                 {
                     var etiqueta = new Label { Text = campos[i], Location = new Point(26, 22 + i * 62), AutoSize = true, ForeColor = texto };
-                    var entrada = new TextBox { Location = new Point(26, 45 + i * 62), Width = 405, MaxLength = 120 };
+                    var entrada = new EntradaConLimite { Location = new Point(26, 45 + i * 62), Width = 405, MaxLength = limites[i] };
+                    if (original != null) entrada.Text = Convert.ToString(original[columnas[i]]);
                     entradas.Add(entrada);
                     dialogo.Controls.Add(etiqueta);
                     dialogo.Controls.Add(entrada);
                 }
                 var guardar = Boton("Guardar registro", (s, e) => { }, true);
                 guardar.Location = new Point(26, 55 + campos.Length * 62);
-                guardar.Click += (s, e) =>
+                bool guardando = false;
+                dialogo.FormClosing += (s, e) => { if (guardando) e.Cancel = true; };
+                guardar.Click += async (s, e) =>
                 {
-                    if (GuardarRegistro(entradas)) { dialogo.DialogResult = DialogResult.OK; dialogo.Close(); }
+                    if (guardando) return;
+                    guardando = true;
+                    guardar.Enabled = false;
+                    guardar.Text = "Guardando…";
+                    foreach (var entrada in entradas) entrada.Enabled = false;
+                    bool guardado;
+                    try { guardado = original == null ? await GuardarRegistro(entradas) : await GuardarCatalogo(entradas, modulo, original); }
+                    finally
+                    {
+                        guardando = false;
+                        guardar.Enabled = true;
+                        guardar.Text = "Guardar registro";
+                        foreach (var entrada in entradas) entrada.Enabled = true;
+                    }
+                    if (guardado) dialogo.DialogResult = DialogResult.OK;
                 };
                 dialogo.Controls.Add(guardar);
                 dialogo.AcceptButton = guardar;
-                if (dialogo.ShowDialog(this) == DialogResult.OK) CargarTabla();
+                if (dialogo.ShowDialog(this) == DialogResult.OK) await CargarTabla();
             }
         }
 
-        private bool GuardarRegistro(List<TextBox> campos)
+        private Task<bool> GuardarRegistro(List<TextBox> campos)
         {
+            return GuardarCatalogo(campos, moduloActual, null);
+        }
+
+        private static string DigitosTelefono(string numero) { return Regex.Replace(numero, "[^0-9]", ""); }
+
+        private static string TelefonoComparable(string numero)
+        {
+            return (numero.StartsWith("+", StringComparison.Ordinal) ? "+" : "") + DigitosTelefono(numero);
+        }
+
+        private async Task<bool> GuardarCatalogo(List<TextBox> campos, string modulo, DataRow original)
+        {
+            bool editar = original != null;
             string nombre = campos[0].Text.Trim();
-            if (string.IsNullOrWhiteSpace(nombre))
+            if (nombre.Length == 0 || nombre.Length > LimiteNombre)
             {
-                MessageBox.Show("El nombre es obligatorio."); return false;
+                MessageBox.Show("El nombre es obligatorio y admite hasta 100 caracteres.");
+                return false;
             }
-            string sql;
-            if (moduloActual == "Clientes") sql = "INSERT INTO dbo.CLIENTE (Nombre, Telefono, Email) VALUES (@nombre, @telefono, @email)";
-            else if (moduloActual == "Profesionales") sql = "INSERT INTO dbo.PROFESIONAL (Nombre, Especialidad) VALUES (@nombre, @especialidad)";
-            else sql = "INSERT INTO dbo.SERVICIO (Nombre, DuracionMinutos, Precio) VALUES (@nombre, @duracion, @precio)";
+
             try
             {
                 using (var conexion = ConexionBD.ObtenerConexion())
-                using (var cmd = new SqlCommand(sql, conexion))
+                using (var cmd = conexion.CreateCommand())
                 {
-                    cmd.Parameters.Add("@nombre", SqlDbType.NVarChar, 100).Value = nombre;
-                    if (moduloActual == "Clientes")
+                    cmd.Parameters.Add("@nombre", SqlDbType.NVarChar, LimiteNombre).Value = nombre;
+                    if (editar) cmd.Parameters.Add("@nombreOriginal", SqlDbType.NVarChar, LimiteNombre).Value = original["Nombre"];
+                    switch (modulo)
                     {
-                        string telefono = campos[1].Text.Trim(), email = campos[2].Text.Trim();
-                        if (telefono.Length == 0 || telefono.Length > 20 || email.Length > 120)
-                        { MessageBox.Show("Introduce un teléfono válido (máximo 20 caracteres) y un email de hasta 120 caracteres."); return false; }
-                        if (email.Length > 0 && !System.Text.RegularExpressions.Regex.IsMatch(email, @"^[^\s@]+@[^\s@]+\.[^\s@]+$"))
-                        { MessageBox.Show("Introduce un email válido."); return false; }
-                        cmd.Parameters.Add("@telefono", SqlDbType.NVarChar, 20).Value = telefono;
-                        cmd.Parameters.Add("@email", SqlDbType.NVarChar, 120).Value = email.Length == 0 ? (object)DBNull.Value : email;
+                        case "Clientes":
+                            string telefono = campos[1].Text.Trim(), email = campos[2].Text.Trim();
+                            string digitos = DigitosTelefono(telefono);
+                            if (telefono.Length > LimiteTelefono || digitos.Length < 6 || digitos.Length > 15 || !FormatoTelefono.IsMatch(telefono))
+                            {
+                                MessageBox.Show("Introduce un teléfono de 6 a 15 dígitos (máximo 20 caracteres con prefijo y separadores).");
+                                return false;
+                            }
+                            if (email.Length > LimiteCorreo || (email.Length > 0 && !Regex.IsMatch(email, @"^[^\s@]+@[^\s@]+\.[^\s@]+$")))
+                            {
+                                MessageBox.Show("Introduce un email válido de hasta 120 caracteres.");
+                                return false;
+                            }
+                            if (editar)
+                            {
+                                const string FichaOriginal = @"IdCliente = @id AND Nombre = @nombreOriginal AND Telefono = @telefonoOriginal
+                                    AND (Email = @emailOriginal OR (Email IS NULL AND @emailOriginal IS NULL))";
+                                cmd.Parameters.Add("@id", SqlDbType.Int).Value = original["IdCliente"];
+                                cmd.Parameters.Add("@telefonoOriginal", SqlDbType.NVarChar, LimiteTelefono).Value = original["Telefono"];
+                                cmd.Parameters.Add("@emailOriginal", SqlDbType.NVarChar, LimiteCorreo).Value = original["Email"];
+                                cmd.CommandText = @"UPDATE dbo.CLIENTE SET Nombre = @nombre, Telefono = @telefono, Email = @email
+                                    WHERE " + FichaOriginal + @"
+                                      AND (@identidadSinCambios = 1 OR @confirmado = 1 OR NOT EXISTS (
+                                        SELECT 1 FROM dbo.CLIENTE WITH (UPDLOCK, HOLDLOCK) WHERE IdCliente <> @id AND " + CoincidenciaClienteSql + @"));
+                                    DECLARE @filas int = @@ROWCOUNT;
+                                    SELECT CASE WHEN @filas = 1 THEN 1
+                                        WHEN EXISTS (SELECT 1 FROM dbo.CLIENTE WHERE " + FichaOriginal + @") THEN 0 ELSE -1 END;";
+                                cmd.Parameters.Add("@identidadSinCambios", SqlDbType.Bit).Value =
+                                    string.Equals(nombre, (string)original["Nombre"], StringComparison.OrdinalIgnoreCase) &&
+                                    TelefonoComparable(telefono) == TelefonoComparable((string)original["Telefono"]);
+                            }
+                            else
+                            {
+                                // La comprobación y el alta comparten sentencia para serializar coincidencias simultáneas.
+                                cmd.CommandText = @"INSERT INTO dbo.CLIENTE (Nombre, Telefono, Email)
+                                    SELECT @nombre, @telefono, @email
+                                    WHERE @confirmado = 1 OR NOT EXISTS (
+                                        SELECT 1 FROM dbo.CLIENTE WITH (UPDLOCK, HOLDLOCK) WHERE " + CoincidenciaClienteSql + ")";
+                            }
+                            cmd.Parameters.Add("@telefono", SqlDbType.NVarChar, LimiteTelefono).Value = telefono;
+                            cmd.Parameters.Add("@comparable", SqlDbType.NVarChar, LimiteTelefono).Value = TelefonoComparable(telefono);
+                            cmd.Parameters.Add("@email", SqlDbType.NVarChar, LimiteCorreo).Value = email.Length == 0 ? (object)DBNull.Value : email;
+                            cmd.Parameters.Add("@confirmado", SqlDbType.Bit).Value = false;
+                            break;
+                        case "Profesionales":
+                            string especialidad = campos[1].Text.Trim();
+                            if (especialidad.Length == 0 || especialidad.Length > LimiteEspecialidad)
+                            {
+                                MessageBox.Show("La especialidad es obligatoria (máximo 80 caracteres).");
+                                return false;
+                            }
+                            if (editar)
+                            {
+                                cmd.CommandText = @"UPDATE dbo.PROFESIONAL SET Nombre = @nombre, Especialidad = @especialidad
+                                    WHERE IdProfesional = @id AND Nombre = @nombreOriginal AND Especialidad = @especialidadOriginal";
+                                cmd.Parameters.Add("@id", SqlDbType.Int).Value = original["IdProfesional"];
+                                cmd.Parameters.Add("@especialidadOriginal", SqlDbType.NVarChar, LimiteEspecialidad).Value = original["Especialidad"];
+                            }
+                            else cmd.CommandText = "INSERT INTO dbo.PROFESIONAL (Nombre, Especialidad) VALUES (@nombre, @especialidad)";
+                            cmd.Parameters.Add("@especialidad", SqlDbType.NVarChar, LimiteEspecialidad).Value = especialidad;
+                            break;
+                        case "Servicios":
+                            int duracion;
+                            decimal precio;
+                            if (!int.TryParse(campos[1].Text, out duracion) || duracion <= 0 ||
+                                !decimal.TryParse(campos[2].Text, out precio) || precio < 0 ||
+                                precio > 99999999.99m || decimal.Round(precio, 2) != precio)
+                            {
+                                MessageBox.Show("Introduce una duración entera positiva y un precio no negativo con hasta dos decimales.");
+                                return false;
+                            }
+                            if (editar)
+                            {
+                                cmd.CommandText = @"UPDATE dbo.SERVICIO SET Nombre = @nombre, DuracionMinutos = @duracion, Precio = @precio
+                                    WHERE IdServicio = @id AND Nombre = @nombreOriginal AND DuracionMinutos = @duracionOriginal AND Precio = @precioOriginal";
+                                cmd.Parameters.Add("@id", SqlDbType.Int).Value = original["IdServicio"];
+                                cmd.Parameters.Add("@duracionOriginal", SqlDbType.Int).Value = original["DuracionMinutos"];
+                                AgregarPrecio(cmd, "@precioOriginal", (decimal)original["Precio"]);
+                            }
+                            else cmd.CommandText = "INSERT INTO dbo.SERVICIO (Nombre, DuracionMinutos, Precio) VALUES (@nombre, @duracion, @precio)";
+                            cmd.Parameters.Add("@duracion", SqlDbType.Int).Value = duracion;
+                            AgregarPrecio(cmd, "@precio", precio);
+                            break;
+                        default: return false;
                     }
-                    else if (moduloActual == "Profesionales")
+
+                    await conexion.OpenAsync();
+                    bool devuelveEstado = editar && modulo == "Clientes";
+                    int filas = devuelveEstado ? (int)await cmd.ExecuteScalarAsync() : await cmd.ExecuteNonQueryAsync();
+                    if (filas == 0 && cmd.Parameters.Contains("@confirmado"))
                     {
-                        string especialidad = campos[1].Text.Trim();
-                        if (especialidad.Length == 0 || especialidad.Length > 80) { MessageBox.Show("La especialidad es obligatoria (máximo 80 caracteres)."); return false; }
-                        cmd.Parameters.Add("@especialidad", SqlDbType.NVarChar, 80).Value = especialidad;
+                        if (MessageBox.Show(Form.ActiveForm ?? this,
+                            "Ya existe otra ficha con este nombre y teléfono. ¿Quieres continuar?",
+                            "Posible cliente duplicado", MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                            MessageBoxDefaultButton.Button2) != DialogResult.Yes) return false;
+
+                        cmd.Parameters["@confirmado"].Value = true;
+                        filas = devuelveEstado ? (int)await cmd.ExecuteScalarAsync() : await cmd.ExecuteNonQueryAsync();
                     }
-                    else
+                    if (filas != 1)
                     {
-                        int duracion; decimal precio;
-                        if (!int.TryParse(campos[1].Text, out duracion) || duracion <= 0 || !decimal.TryParse(campos[2].Text, out precio) || precio < 0 || precio > 99999999.99m)
-                        { MessageBox.Show("La duración debe ser un entero positivo y el precio un número no negativo."); return false; }
-                        cmd.Parameters.Add("@duracion", SqlDbType.Int).Value = duracion;
-                        var parametroPrecio = cmd.Parameters.Add("@precio", SqlDbType.Decimal);
-                        parametroPrecio.Precision = 10; parametroPrecio.Scale = 2; parametroPrecio.Value = precio;
+                        MessageBox.Show(editar
+                            ? "El registro cambió o ya no está disponible. Actualiza el listado antes de editarlo."
+                            : "No se pudo confirmar el guardado del registro.");
+                        return false;
                     }
-                    conexion.Open();
-                    cmd.ExecuteNonQuery();
                 }
-                MessageBox.Show("Registro guardado correctamente.", "Guardado", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(editar ? "Cambios guardados correctamente." : "Registro guardado correctamente.", "Guardado", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return true;
             }
-            catch (Exception ex) { MessageBox.Show("No se pudo guardar el registro:\n" + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); return false; }
+            catch (Exception ex)
+            {
+                Trace.TraceError("Error al guardar registro: {0}", ex);
+                MessageBox.Show("No se pudo guardar el registro. Comprueba la conexión e inténtalo nuevamente.",
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
         }
 
-        private void AbrirCita()
+        private static void AgregarPrecio(SqlCommand cmd, string nombre, decimal valor)
+        {
+            var precio = cmd.Parameters.Add(nombre, SqlDbType.Decimal);
+            precio.Precision = 10;
+            precio.Scale = 2;
+            precio.Value = valor;
+        }
+
+        private async Task CambiarEstadoCatalogo()
+        {
+            if (cambiandoEstado || (moduloActual != "Profesionales" && moduloActual != "Servicios")) return;
+            var fila = RegistroSeleccionado();
+            if (fila == null) return;
+            var vista = tabla;
+            bool profesional = moduloActual == "Profesionales";
+            bool activo = (bool)fila["Activo"];
+            string accion = activo ? "Desactivar" : "Activar";
+            string tipo = profesional ? "profesional" : "servicio";
+            cambiandoEstado = true;
+            try
+            {
+                if (MessageBox.Show(this, "¿" + accion + " este " + tipo + "? Las citas existentes se conservarán.",
+                    "Confirmar cambio de estado", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                    MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+
+                estado.Text = "Actualizando estado…";
+                string sql = profesional
+                    ? "UPDATE dbo.PROFESIONAL SET Activo = @nuevo WHERE IdProfesional = @id AND Activo = @anterior"
+                    : "UPDATE dbo.SERVICIO SET Activo = @nuevo WHERE IdServicio = @id AND Activo = @anterior";
+                using (var conexion = ConexionBD.ObtenerConexion())
+                using (var cmd = new SqlCommand(sql, conexion))
+                {
+                    cmd.Parameters.Add("@id", SqlDbType.Int).Value = fila[profesional ? "IdProfesional" : "IdServicio"];
+                    cmd.Parameters.Add("@anterior", SqlDbType.Bit).Value = activo;
+                    cmd.Parameters.Add("@nuevo", SqlDbType.Bit).Value = !activo;
+                    await conexion.OpenAsync();
+                    int filas = await cmd.ExecuteNonQueryAsync();
+                    if (IsDisposed) return;
+                    if (filas != 1) MessageBox.Show(this, "El estado ya cambió. Actualiza el listado para consultarlo.");
+                    if (vista == tabla) await CargarTabla();
+                }
+            }
+            catch (Exception ex)
+            {
+                Trace.TraceError("Error al cambiar estado de catálogo: {0}", ex);
+                if (!IsDisposed && vista == tabla) estado.Text = "No se pudo actualizar el estado. Comprueba la conexión.";
+            }
+            finally { cambiandoEstado = false; }
+        }
+
+        private async Task AbrirCita()
         {
             using (var formulario = new FrmCita())
-                if (formulario.ShowDialog(this) == DialogResult.OK) CargarTabla();
+                if (formulario.ShowDialog(this) == DialogResult.OK) await CargarTabla();
         }
 
-        private void EditarCita()
+        private async Task EditarCita()
         {
             if (tabla == null || tabla.SelectedRows.Count == 0)
             {
@@ -444,34 +713,43 @@ namespace SistemaAgendamiento.Forms
             }
             int id = Convert.ToInt32(tabla.SelectedRows[0].Cells["IdCita"].Value);
             using (var formulario = new FrmCita(id))
-                if (formulario.ShowDialog(this) == DialogResult.OK) CargarTabla();
+                if (formulario.ShowDialog(this) == DialogResult.OK) await CargarTabla();
         }
 
-        private void CancelarCita()
+        private async Task CancelarCita()
         {
+            if (cancelando) return;
             if (tabla == null || tabla.SelectedRows.Count == 0) { MessageBox.Show("Selecciona una cita de la tabla."); return; }
             var fila = tabla.SelectedRows[0];
             int id = Convert.ToInt32(fila.Cells["IdCita"].Value);
             if (MessageBox.Show("¿Cancelar la cita #" + id + "? El registro se conservará.", "Confirmar cancelación", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            cancelando = true;
+            estado.Text = "Cancelando cita…";
             try
             {
                 using (var conexion = ConexionBD.ObtenerConexion())
                 using (var cmd = new SqlCommand("UPDATE dbo.CITA SET Estado = N'Cancelada' WHERE IdCita = @id AND Estado = N'Programada'", conexion))
                 {
                     cmd.Parameters.Add("@id", SqlDbType.Int).Value = id;
-                    conexion.Open();
-                    int afectados = cmd.ExecuteNonQuery();
+                    await conexion.OpenAsync();
+                    int afectados = await cmd.ExecuteNonQueryAsync();
+                    if (IsDisposed) return;
                     MessageBox.Show(afectados == 1 ? "Cita cancelada correctamente." : "Solo se pueden cancelar citas programadas.");
                 }
-                CargarTabla();
+                await CargarTabla();
             }
-            catch (Exception ex) { MessageBox.Show("No se pudo cancelar la cita:\n" + ex.Message); }
+            catch (Exception ex)
+            {
+                Trace.TraceError("Error al cancelar cita: {0}", ex);
+                if (!IsDisposed) estado.Text = "No se pudo cancelar la cita. Comprueba la conexión y vuelve a intentarlo.";
+            }
+            finally { cancelando = false; }
         }
 
-        private void Actualizar()
+        private async Task Actualizar()
         {
-            if (moduloActual == "Inicio") MostrarInicio();
-            else MostrarModulo(moduloActual);
+            if (moduloActual == "Inicio") await MostrarInicio();
+            else await CargarTabla();
         }
 
         private sealed class OpcionProfesional
@@ -480,6 +758,32 @@ namespace SistemaAgendamiento.Forms
             private readonly string nombre;
             public OpcionProfesional(int id, string nombreProfesional) { Id = id; nombre = nombreProfesional; }
             public override string ToString() { return nombre; }
+        }
+    }
+
+    internal sealed class EntradaConLimite : TextBox
+    {
+        protected override void WndProc(ref Message mensaje)
+        {
+            const int Pegar = 0x0302;
+            if (mensaje.Msg == Pegar && MaxLength > 0)
+            {
+                try
+                {
+                    string texto = Clipboard.GetText();
+                    if (texto.Length > MaxLength - (TextLength - SelectionLength))
+                    {
+                        MessageBox.Show(FindForm(), "El texto supera el límite de " + MaxLength + " caracteres. Acórtalo antes de pegarlo.");
+                        return;
+                    }
+                }
+                catch (ExternalException)
+                {
+                    MessageBox.Show(FindForm(), "No se pudo leer el portapapeles. Vuelve a intentar pegar el texto.");
+                    return;
+                }
+            }
+            base.WndProc(ref mensaje);
         }
     }
 }

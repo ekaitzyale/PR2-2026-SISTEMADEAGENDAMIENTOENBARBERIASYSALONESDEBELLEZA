@@ -72,7 +72,7 @@ La primera versión propuesta contempla:
 8. Guardar y recuperar datos desde SQL Server.
 9. Mostrar mensajes claros ante datos inválidos y errores de operación.
 
-**Estado en código:** RF-02 incluye el listado de clientes; la búsqueda por nombre o teléfono y RF-03 (modificación de clientes) quedan pendientes. Para profesionales y servicios hay listados generales y selección de activos al agendar. La aplicación permite las altas de catálogo y registrar, consultar, modificar o cancelar citas programadas. La comprobación funcional se registra en el [plan de pruebas](../../pruebas/casos-prueba/PLAN_DE_PRUEBAS.md).
+**Estado en código:** los clientes se pueden dar de alta, buscar por nombre o teléfono y modificar. Los profesionales y servicios se pueden dar de alta, consultar, editar, desactivar y reactivar. Las citas existentes mantienen sus referencias y horarios. Los catálogos inactivos quedan fuera de nuevas selecciones. La aplicación permite registrar, consultar, modificar o cancelar citas programadas. La comprobación funcional se registra en el [plan de pruebas](../../pruebas/casos-prueba/PLAN_DE_PRUEBAS.md).
 
 **Definición de terminado:** los módulos incluidos se ejecutan; los datos persisten; las operaciones válidas e inválidas se comportan según los criterios; las pruebas tienen resultados reales registrados; y otro integrante puede preparar el entorno siguiendo las instrucciones.
 
@@ -97,7 +97,7 @@ El script 02 añade la relación SERVICIO 1:N CITA a través de `CITA.IdServicio
 ## 8. Decisiones pendientes
 
 - Confirmar el alcance con el docente y contrastarlo con la consigna/rúbrica.
-- Confirmar si la búsqueda y modificación de clientes son exigibles en la entrega. Los servicios múltiples y la facturación se reservan para una evolución del producto.
+- Definir una política de baja de clientes si se incorpora al alcance. Los servicios múltiples y la facturación se reservan para una evolución del producto.
 - Definir horarios laborales, pausas y días no laborables.
 - Definir si los profesionales tendrán cuentas propias.
 - Confirmar versiones exactas de SQL Server y herramientas.
