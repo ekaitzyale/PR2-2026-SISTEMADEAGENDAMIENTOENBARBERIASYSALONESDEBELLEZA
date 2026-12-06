@@ -9,12 +9,15 @@ Esta carpeta reúne los documentos de análisis, requisitos, diseño, planificac
 | [Visión y alcance](vision-y-alcance.md) | Visión del producto, problema, usuarios y límites generales. |
 | [Requisitos y alcance del MVP](requisitos/REQUISITOS_Y_ALCANCE.md) | Requisitos funcionales/no funcionales, criterios de aceptación y funciones dentro/fuera del MVP. |
 | [Arquitectura técnica](diagramas/ARQUITECTURA_Y_DATOS.md) | Arquitectura prevista, componentes existentes y estado de implementación. |
-| [Modelo de datos](modelo-de-datos.md) | Cuatro tablas vigentes, relaciones y brecha SERVICIO–CITA. |
+| [Modelo de datos](modelo-de-datos.md) | Cuatro tablas, relaciones y migración del servicio asociado a cada cita. |
 | [Planificación y cronograma](PLANIFICACION_Y_CRONOGRAMA.md) | Responsables, etapas, Gantt, dependencias y riesgos. |
 | [Informe del proyecto](informe/PROBLEMA_OBJETIVOS_Y_VALIDACION.md) | Problema, objetivos, usuarios, valor esperado y validación. |
 | [Cuestionario de madurez](GUIA_CUESTIONARIO_MADUREZ_52_PREGUNTAS.md) | Respuestas de trabajo a las 52 preguntas y pendientes de evidencia. |
 | [Checklist de entrega](CHECKLIST_ENTREGA.md) | Lista de comprobación de repositorio, documentación, aplicación y entrega. |
 | [Acuerdos de trabajo](equipo/acuerdos-de-trabajo.md) | Reglas de coordinación y colaboración. |
+| [Contribuciones](equipo/CONTRIBUCIONES_INDIVIDUALES_Y_ESTADO.md) | Aportes de Ekaitz, Leonor y Jairo. |
+| [Engineering Review](../BOOTCAMP_2026_JORNADA_01/ENGINEERING_REVIEW.md) | Revisión técnica, datos y propuesta de infraestructura. |
+| [Evidencias](../pruebas/evidencias/README.md) | Capturas históricas de interfaz y conexión y pautas para nuevas ejecuciones. |
 
 ## Criterio de actualización
 
