@@ -66,5 +66,20 @@ namespace SistemaAgendamiento.Forms
             if (disposing) temporizador.Dispose();
             base.Dispose(disposing);
         }
+
+        // Métodos auxiliares del diseñador incluidos en la copia del equipo.
+        // La interfaz de bienvenida se construye desde el constructor.
+        private void InitializeComponent()
+        {
+            this.SuspendLayout();
+            this.ClientSize = new System.Drawing.Size(282, 253);
+            this.Name = "FrmBienvenida";
+            this.Load += new System.EventHandler(this.FrmBienvenida_Load);
+            this.ResumeLayout(false);
+        }
+
+        private void FrmBienvenida_Load(object sender, EventArgs e)
+        {
+        }
     }
 }
