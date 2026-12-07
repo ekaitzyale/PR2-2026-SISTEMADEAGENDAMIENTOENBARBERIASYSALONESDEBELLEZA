@@ -1,40 +1,15 @@
-# BARBER & BEAUTY — Ejecutable para Windows con almacenamiento local
+# BARBER & BEAUTY — Sistema de agendamiento
 
-## Descargar el programa
+Aplicación académica para gestionar clientes, profesionales, servicios y citas de barberías y salones de belleza. Equipo Virus · UNIFRANZ.
 
-**[DESCARGAR BARBER_BEAUTY_RC1_WINDOWS.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_WINDOWS.zip)**
+| Edición | Uso |
+|---|---|
+| **SQL Server, principal** | C#, Windows Forms, .NET Framework 4.8, ADO.NET y SQL Server. Demuestra la integración SQL del proyecto. Abre `SistemaAgendamiento.exe`. |
+| **JSON, alternativa portátil** | WinForms con almacenamiento por usuario de Windows. Abre `BarberBeauty.exe`. Facilita las pruebas en equipos sin SQL Server y su uso para la evaluación está sujeto a aceptación del docente. |
 
-**[Ver la única Release publicada: v1.0.0-rc.1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1)**
+Los dos programas conservan sus datos por separado. Consulta el [informe RC1](RELEASE_RC1.md) para conocer qué archivo está publicado y qué paquetes esperan autorización.
 
-### Cómo usarlo
-1. Descarga el archivo `BARBER_BEAUTY_RC1_WINDOWS.zip`.
-2. Extrae el ZIP en Windows.
-3. Abre **`BarberBeauty.exe`**. Se necesita .NET Framework 4.8, pero **no SQL Server ni SSMS**.
-4. Registra un cliente, un profesional y un servicio; luego programa una cita.
-5. Cierra y vuelve a abrir el programa para verificar que los datos siguen guardados.
-
-**Este programa sí dispone de almacenamiento persistente en una base de datos local de tipo JSON (no en SQL Server).** El sistema local guarda la información en `%LOCALAPPDATA%\BarberBeautyRC2\datos.json`. Puedes abrir esa ubicación pegando la ruta en la barra de direcciones del Explorador de archivos.
-
-## Qué incluye esta entrega
-- Gestión local de clientes, profesionales y servicios.
-- Citas con cliente, profesional, servicio, hora y duración.
-- Edición, desactivación de profesionales y servicios, cancelación de citas y validación de horarios superpuestos.
-- Almacenamiento persistente en JSON, sin conexión a SQL Server.
-
-**Aclaración académica importante:** el ejecutable conserva el diseño de bienvenida, menú y citas del sistema original y adapta la persistencia a JSON local para facilitar las pruebas. Se conserva en `sistema/codigo/` el código original del equipo que usa SQL Server y ADO.NET, y la versión portátil reutiliza sus formularios visuales; **las consultas SQL Server no se ejecutan en el modo portátil y deben demostrarse por separado**. Los registros de ambos sistemas no se sincronizan. Si el docente exige demostrar ADO.NET/SQL Server, esa demostración sigue siendo independiente.
-
-## Código y documentación
-- [Código del ejecutable con almacenamiento local](sistema/portatil/)
-- [Manual del ejecutable con almacenamiento local](sistema/portatil/README.md)
-- [Guía de QA y datos ficticios](MISION_02_QA/README.md)
-- [Código original de equipo, conservado como fuente](sistema/codigo/SistemaAgendamiento.sln)
-- [Modelo de datos SQL original](documentacion/modelo-de-datos.md)
-- [Plan de pruebas interno SQL](pruebas/casos-prueba/PLAN_DE_PRUEBAS.md)
-- [Lista de comprobación de pruebas](MISION_02_QA/06_LISTA_DE_PRUEBAS_QA.md)
-- [Limitaciones](MISION_02_QA/05_LIMITACIONES.md)
-- [Issues pendientes](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/issues)
-
-## Verificación
-La compilación del ejecutable local en GitHub Actions fue satisfactoria. **La prueba manual de guardar, cerrar y volver a abrir en otra computadora aún no está documentada**; no debe marcarse aprobada antes de ejecutarla.
-
-**Equipo:** Virus · Sistema de Agendamiento para Barberías y Salones de Belleza · UNIFRANZ.
+- [Instalación SQL Server](MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md) y [uso del modo portátil](sistema/portatil/README.md)
+- [Compilación de ambos proyectos](MISION_02_QA/02_EJECUTABLE_Y_COMPILACION.md)
+- [Guía de QA](MISION_02_QA/README.md) y [plan de pruebas de SQL Server](pruebas/casos-prueba/PLAN_DE_PRUEBAS.md)
+- [Modelo de datos](documentacion/modelo-de-datos.md) y [requisitos](documentacion/requisitos/REQUISITOS_Y_ALCANCE.md)

@@ -1,6 +1,6 @@
-# 06 — Lista de pruebas independientes del ejecutable sin SQL
+# 06 — Lista de pruebas QA por edición
 
-**Aplicación:** `BarberBeauty.exe` · [descarga](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_WINDOWS.zip)
+**Edición y archivo probado:** SQL Server / JSON __________________
 
 **Evaluador:** __________________  **Fecha:** __________________
 
@@ -9,7 +9,7 @@
 Marca solo lo que hayas probado realmente:
 
 - [ ] Descargué y extraje el ZIP.
-- [ ] Abrí el EXE sin instalar ni configurar SQL Server.
+- [ ] Abrí el EXE siguiendo las instrucciones de la edición elegida.
 - [ ] Pude registrar y consultar un cliente ficticio.
 - [ ] Registré un profesional y un servicio.
 - [ ] Edité los datos de un cliente, un profesional o un servicio.
@@ -17,7 +17,7 @@ Marca solo lo que hayas probado realmente:
 - [ ] El programa rechazó una cita superpuesta del mismo profesional.
 - [ ] Cancelé una cita y comprobé que liberó el horario.
 - [ ] Cerré y volví a abrir la aplicación; los registros seguían guardados.
-- [ ] Comprobé la carpeta local de datos y el archivo `datos.json`.
+- [ ] Verifiqué la persistencia en SQL Server o en el archivo `datos.json`, según la edición.
 - [ ] Seguí las instrucciones sin recibir ayuda adicional.
 
 **Resultado:** Aprobado / Fallido / Bloqueado

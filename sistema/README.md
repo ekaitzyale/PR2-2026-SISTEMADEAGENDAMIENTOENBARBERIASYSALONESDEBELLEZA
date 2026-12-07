@@ -1,13 +1,5 @@
 # Sistema BARBER & BEAUTY
 
-## Ejecutable publicado: modo local sin SQL
-[**Descargar BARBER_BEAUTY_RC1_WINDOWS.zip**](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_WINDOWS.zip) · [Release única RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1)
-
-Abre `BarberBeauty.exe` en Windows con .NET Framework 4.8. Guarda en JSON local, **sin instalar SQL Server**.
-
-Código y guía: [portatil/](portatil/).
-
-## Código académico original conservado
-El sistema desarrollado inicialmente por el equipo sigue en [codigo/](codigo/) y utiliza **SQL Server y ADO.NET** con [scripts SQL](base-datos/). Esta aplicación **no es la que se descarga** en la Release sin SQL; se conserva como referencia de desarrollo y para las evidencias académicas que requieran SQL Server.
-
-Las dos aplicaciones no comparten sus datos. No se ha probado aún el modo local en todas las computadoras de QA.
+- [Solución principal SQL Server](codigo/SistemaAgendamiento.sln) y [scripts 01 y 02](base-datos/).
+- [Proyecto portátil JSON](portatil/BarberBeautyLocal.csproj) y [manual de uso](portatil/README.md).
+- [Instalación y configuración](../MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md), [compilación](../MISION_02_QA/02_EJECUTABLE_Y_COMPILACION.md) y [estado de RC1](../RELEASE_RC1.md).

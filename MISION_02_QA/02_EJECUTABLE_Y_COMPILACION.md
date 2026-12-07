@@ -1,22 +1,17 @@
-# 02 — Ejecutable y procedimiento de compilación (sin SQL)
+# Ejecutables y compilación
 
-## Descargar el ejecutable
-**[Descargar BARBER_BEAUTY_RC1_WINDOWS.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_WINDOWS.zip)** · [Release RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1)
+| Edición | Proyecto | Ejecutable | ZIP |
+|---|---|---|---|
+| SQL Server, principal | `sistema/codigo/SistemaAgendamiento.sln` | `SistemaAgendamiento.exe` | `BARBER_BEAUTY_RC1_SQL_SERVER.zip` |
+| JSON, portátil | `sistema/portatil/BarberBeautyLocal.csproj` | `BarberBeauty.exe` | `BARBER_BEAUTY_RC1_WINDOWS.zip` |
 
-Extrae el ZIP y haz doble clic en **`BarberBeauty.exe`**. No necesita SQL Server ni Visual Studio en la computadora de evaluación. Requiere Windows y .NET Framework 4.8.
+En Windows, con MSBuild y el paquete de destino de .NET Framework 4.8:
 
-## Compilar desde el código fuente
-1. Descarga el repositorio con **Code → Download ZIP**.
-2. En Windows abre `sistema/portatil/BarberBeautyLocal.csproj` con Visual Studio 2022 y las herramientas de .NET Framework 4.8.
-3. Selecciona configuración **Release / Any CPU**.
-4. Ejecuta **Compilar solución**.
-5. El EXE aparecerá en `sistema/portatil/bin/Release/BarberBeauty.exe`.
-
-Desde la consola para desarrolladores:
 ```bat
-msbuild "sistema\portatil\BarberBeautyLocal.csproj" /p:Configuration=Release /verbosity:minimal
+msbuild "sistema\codigo\SistemaAgendamiento.sln" /p:Configuration=Release
+msbuild "sistema\portatil\BarberBeautyLocal.csproj" /p:Configuration=Release
 ```
 
-También hay un flujo de GitHub Actions llamado **BARBER BEAUTY - Portatil con almacenamiento local** que compila y publica el paquete en la Release.
+Las salidas se generan en el `bin/Release` de cada proyecto. Los workflows propuestos generan artefactos de Actions con nombres distintos y permisos de solo lectura del repositorio. La publicación se autoriza por separado sobre la [Release existente](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1).
 
-**Diferencia:** el proyecto `sistema/codigo/SistemaAgendamiento.sln` es el original SQL Server del equipo y no produce el ejecutable sin SQL. Se conserva en el repositorio, pero no se distribuye como segunda Release.
+[Instrucciones de ejecución](01_INSTALACION_CONFIGURACION_EJECUCION.md)

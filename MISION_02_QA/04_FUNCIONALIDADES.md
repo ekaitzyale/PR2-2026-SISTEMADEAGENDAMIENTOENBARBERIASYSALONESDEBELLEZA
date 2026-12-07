@@ -1,13 +1,5 @@
-# 04 — Funciones del ejecutable sin SQL Server
+# Funciones que debe comprobar QA
 
-La [versión local BARBER & BEAUTY](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_WINDOWS.zip) conserva los formularios WinForms originales, pero usa almacenamiento JSON local y **no requiere SQL Server**.
+Ambas ediciones presentan el flujo WinForms de clientes, profesionales, servicios y agenda. Comprueba altas y consultas de catálogos, búsqueda de clientes, ediciones, activación y desactivación de profesionales y servicios, registro y edición de citas, cancelación y prevención de solapamientos.
 
-- **Clientes:** crear, consultar y editar nombre, teléfono y correo.
-- **Profesionales:** crear, consultar, editar, activar y desactivar.
-- **Servicios:** crear, consultar y editar duración y precio; activar/desactivar.
-- **Citas:** crear, consultar, editar y cancelar asociando cliente, profesional y servicio.
-- **Disponibilidad:** rechaza horarios superpuestos de un mismo profesional cuando las citas no están canceladas.
-- **Persistencia:** almacenamiento JSON en `%LOCALAPPDATA%\BarberBeautyRC2\datos.json`.
-- **Interfaz:** pestañas para Clientes, Profesionales, Servicios y Citas, con botones de registro, edición y cambio de estado.
-
-**El ejecutable local no tiene exactamente la misma interfaz ni todas las funcionalidades del sistema SQL original.** El equipo conserva el código SQL/ADO.NET en `sistema/codigo/`, pero sus 47 pruebas internas reportadas corresponden al sistema original, no certifican automáticamente este ejecutable.
+La edición principal usa SQL Server mediante ADO.NET. La alternativa reutiliza la bienvenida y adapta los formularios al almacenamiento JSON. Las ediciones conservan sus datos por separado. Consulta el [informe RC1](../RELEASE_RC1.md) para ver qué pruebas se ejecutaron en cada una.

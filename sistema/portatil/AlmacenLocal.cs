@@ -22,6 +22,7 @@ namespace SistemaAgendamiento.Datos
     public static class AlmacenLocal
     {
         private static readonly object Sync = new object();
+        private static readonly Regex FormatoTelefono = new Regex(@"^\+?(?:[0-9]|\([0-9]+\))(?:[ .-]*(?:[0-9]|\([0-9]+\)))*$");
         private static DataTable Tabla(params object[] campos)
         {
             var t = new DataTable();
@@ -133,7 +134,7 @@ namespace SistemaAgendamiento.Datos
                 {
                     string tel=campos[1].Text.Trim(),correo=campos[2].Text.Trim();
                     int nd=Digitos(tel).Length;
-                    if(nd<6||nd>15||tel.Length>20){MessageBox.Show("Introduce un teléfono de 6 a 15 dígitos.");return false;}
+                    if(nd<6||nd>15||tel.Length>20||!FormatoTelefono.IsMatch(tel)){MessageBox.Show("Introduce un teléfono de 6 a 15 dígitos.");return false;}
                     if(correo.Length>120||(correo.Length>0&&!Regex.IsMatch(correo,@"^[^\s@]+@[^\s@]+\.[^\s@]+$"))){MessageBox.Show("Introduce un correo válido.");return false;}
                     Cliente x=original==null?null:db.Clientes.FirstOrDefault(c=>c.Id==(int)original["IdCliente"]);
                     if(original!=null&&x==null){MessageBox.Show("La ficha ya no existe.");return false;}

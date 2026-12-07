@@ -1,38 +1,34 @@
-name: Publicar version oficial RC1 - BARBER BEAUTY
+name: Crear paquete RC1 principal SQL Server
 on:
   push:
     branches: [main]
     paths:
+      - 'sistema/codigo/**'
+      - 'sistema/base-datos/**'
+      - 'MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md'
       - '.github/workflows/publicar-version-oficial-rc1.yml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  publicar:
-    runs-on: ubuntu-latest
+  paquete-sql:
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Cambiar Release RC2 a RC1 con ZIP sin SQL
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: microsoft/setup-msbuild@v2
+      - name: Compilar y preparar ZIP SQL Server
+        shell: pwsh
         run: |
-          set -euo pipefail
-          repo="$GITHUB_REPOSITORY"
-          zip="BARBER_BEAUTY_PORTATIL_SIN_SQL.zip"
-          gh release download "v1.0.0-rc.2" --repo "$repo" --pattern "$zip" --dir "."
-          test -s "$zip"
-          if gh release view "v1.0.0-rc.1" --repo "$repo" >/dev/null 2>&1; then
-            gh release edit "v1.0.0-rc.1" --repo "$repo" --notes-file "RELEASE_RC1.md" --title "BARBER & BEAUTY — Release Candidate RC1" --prerelease
-            gh release upload "v1.0.0-rc.1" "$zip" --repo "$repo" --clobber
-          else
-            gh release create "v1.0.0-rc.1" "$zip" --repo "$repo" --target "$GITHUB_SHA" --notes-file "RELEASE_RC1.md" --title "BARBER & BEAUTY — Release Candidate RC1" --prerelease
-          fi
-          unwanted=$(gh api "repos/$repo/releases/tags/v1.0.0-rc.1" --jq '.assets[] | select(.name != "BARBER_BEAUTY_PORTATIL_SIN_SQL.zip") | .id')
-          if [ -n "$unwanted" ]; then
-            while IFS= read -r asset; do
-              [ -n "$asset" ] && gh api --method DELETE "repos/$repo/releases/assets/$asset"
-            done <<< "$unwanted"
-          fi
-          gh release delete "v1.0.0-rc.2" --repo "$repo" --yes --cleanup-tag
-          gh api "repos/$repo/releases/tags/v1.0.0-rc.1" --jq '{tag: .tag_name, assets: [.assets[].name]}'
-          test "$(gh api "repos/$repo/releases/tags/v1.0.0-rc.1" --jq '[.assets[]] | length')" -eq 1
+          msbuild sistema/codigo/SistemaAgendamiento.sln /m /p:Configuration=Release /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { throw "Falló la compilación SQL Server." }
+          New-Item -ItemType Directory paquete, paquete/sql | Out-Null
+          $salida = 'sistema/codigo/SistemaAgendamiento/bin/Release'
+          Copy-Item "$salida/SistemaAgendamiento.exe", "$salida/SistemaAgendamiento.exe.config" paquete/
+          Copy-Item sistema/base-datos/01_Crear_Base_Datos.sql, sistema/base-datos/02_Agregar_Servicio_A_Citas.sql paquete/sql/
+          Copy-Item MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md paquete/LEEME_SQL_SERVER.md
+          Compress-Archive -Path paquete/* -DestinationPath BARBER_BEAUTY_RC1_SQL_SERVER.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BARBER_BEAUTY_RC1_SQL_SERVER
+          path: BARBER_BEAUTY_RC1_SQL_SERVER.zip
+          if-no-files-found: error

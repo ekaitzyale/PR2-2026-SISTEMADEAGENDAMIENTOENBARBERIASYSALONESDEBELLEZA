@@ -1,20 +1,10 @@
 # Checklist de entrega — BARBER & BEAUTY
 
-## Publicación y documentación
-- [x] Release única [v1.0.0-rc.1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1) con `BARBER_BEAUTY_RC1_WINDOWS.zip`.
-- [x] Compilación automática exitosa del ejecutable Windows sin SQL Server.
-- [x] README principal con el enlace de descarga.
-- [x] Guía de instalación, uso, compilación, datos de prueba y limitaciones.
-- [x] Código original del equipo SQL Server / ADO.NET conservado en `sistema/codigo/`.
-- [x] Documentación distingue explícitamente la nueva implementación JSON del proyecto SQL original.
+- [x] Mantener SQL Server y ADO.NET como edición principal y JSON como alternativa.
+- [x] Conservar la [Release existente v1.0.0-rc.1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1).
+- [x] Documentar instalación, compilación y evaluación de cada edición.
+- [ ] Autorizar la actualización de los activos y las notas de la Release existente.
+- [ ] Confirmar con el docente la admisión de la alternativa JSON.
+- [ ] Repetir la entrega en otro equipo de evaluación y adjuntar sus evidencias.
 
-## Pruebas y calidad pendientes
-- [ ] Ejecutar el ZIP en otra computadora Windows sin SQL Server.
-- [ ] Crear cliente, profesional, servicio y cita; cerrar y reabrir para comprobar persistencia.
-- [ ] Verificar reglas de horarios solapados y cancelación.
-- [ ] Registrar evidencias reales de esas pruebas en [guía QA](../MISION_02_QA/06_LISTA_DE_PRUEBAS_QA.md).
-- [ ] Confirmar con el docente que **la versión local alternativa** es aceptable para la entrega: **no sustituye** una demostración de SQL Server si esta es obligatoria.
-- [ ] Completar pendientes documentales de la materia que no formen parte de esta entrega RC1.
-
-## Entrega
-Copiar el enlace de [Release RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1) en Moodle si la consigna admite la versión local. El ZIP está en **Assets**. Evitar presentar las pruebas originales de SQL como pruebas de esta versión JSON.
+Consulta el [informe RC1](../RELEASE_RC1.md) para los paquetes y resultados comprobados.
