@@ -1,6 +1,6 @@
 # 04 — Funciones del ejecutable sin SQL Server
 
-La [versión local BARBER & BEAUTY](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip) es una aplicación WinForms alternativa que **no utiliza SQL Server**.
+La [versión local BARBER & BEAUTY](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip) es una aplicación WinForms alternativa que **no utiliza SQL Server**.
 
 - **Clientes:** crear, consultar y editar nombre, teléfono y correo.
 - **Profesionales:** crear, consultar, editar, activar y desactivar.

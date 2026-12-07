@@ -1,10 +1,10 @@
 # 06 — Lista de pruebas independientes del ejecutable sin SQL
 
-**Aplicación:** `BarberBeauty_SIN_SQL.exe` · [descarga](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)
+**Aplicación:** `BarberBeauty_SIN_SQL.exe` · [descarga](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)
 
 **Evaluador:** __________________  **Fecha:** __________________
 
-**Computadora / Windows:** __________________  **Versión:** RC2
+**Computadora / Windows:** __________________  **Versión:** RC1
 
 Marca solo lo que hayas probado realmente:
 

@@ -1,6 +1,6 @@
 # BARBER & BEAUTY — Modo local SIN SQL Server
 
-**[Descargar ZIP de la única Release RC2](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)**
+**[Descargar ZIP de la única Release RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)**
 
 Esta versión adicional independiente reproduce el flujo principal en Windows Forms: clientes, profesionales, servicios y citas; edición, desactivación de catálogos, cancelación de citas, comprobación de solapamientos y guardado JSON local. No necesita abrir SSMS, ejecutar scripts ni configurar servidor.
 

@@ -1,6 +1,6 @@
 # Misión 02 — Evaluación del ejecutable BARBER & BEAUTY sin SQL
 
-La descarga publicada para evaluadores es **[BARBER_BEAUTY_PORTATIL_SIN_SQL.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)** en la [Release RC2](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.2). Solo se distribuye esta modalidad.
+La descarga publicada para evaluadores es **[BARBER_BEAUTY_PORTATIL_SIN_SQL.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)** en la [Release RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1). Solo se distribuye esta modalidad.
 
 **Nombre que debes abrir:** `BarberBeauty_SIN_SQL.exe`. Requiere Windows y .NET Framework 4.8; **no requiere SQL Server ni SSMS**.
 
