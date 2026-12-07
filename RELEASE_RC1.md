@@ -22,7 +22,7 @@ Extrae el ZIP y abre **`BarberBeauty.exe`** en Windows con .NET Framework 4.8. N
 - Compilación automática del paquete Windows en GitHub Actions.
 
 ## Limitaciones conocidas
-- **Este ejecutable es una implementación local alternativa**, con interfaz diferente al programa SQL Server original del equipo. El código original sigue en `sistema/codigo/`, pero el ZIP no demuestra la integración SQL.
+- **Este ejecutable conserva los formularios y el diseño original del equipo**, con las mismas pantallas visuales del sistema original, pero con guardado JSON en lugar de consultas SQL. El código original sigue en `sistema/codigo/`, pero el ZIP no demuestra la integración SQL.
 - Los datos se guardan solo en `%LOCALAPPDATA%\BarberBeautyRC2\datos.json` y no se sincronizan con SQL Server ni entre computadoras.
 - Solo funciona en Windows con .NET Framework 4.8; sin instalador MSI ni aplicación web.
 - Las citas se cancelan sin borrarlas y los clientes no tienen eliminación física.

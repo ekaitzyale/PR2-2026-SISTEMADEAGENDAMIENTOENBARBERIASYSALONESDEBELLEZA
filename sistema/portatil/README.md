@@ -16,3 +16,7 @@ Los datos no se transfieren automáticamente al reinstalar Windows ni a otro usu
 **Importante:** la interfaz es alternativa y sus datos no se sincronizan con el programa SQL original. El código del equipo que usa SQL Server sigue en `sistema/codigo/` para estudio y evaluación del requisito SQL; no se ha borrado.
 
 **Verificación:** GitHub Actions compiló el proyecto. La ejecución en otra computadora y la persistencia deben comprobarse manualmente. No es instalador MSI ni una aplicación multiusuario.
+
+## Fidelidad a las pantallas originales
+
+El proyecto `BarberBeautyLocal.csproj` utiliza la pantalla de bienvenida original `FrmBienvenida.cs` y copias de los formularios originales `FrmMenu.cs` y `FrmCita.cs`, con el mismo diseño y controles. Lo que se adapta son las operaciones de datos para usar `datos.json`. El programa SQL Server original se conserva separado en `sistema/codigo/`.

@@ -4,8 +4,8 @@
 |---|---|
 | SQL Server | No requerido en la versión local; los datos se guardan en JSON. |
 | Almacenamiento | `%LOCALAPPDATA%\BarberBeautyRC2\datos.json` por usuario de Windows. |
-| Sincronización | No comparte datos con el proyecto SQL original ni con otras computadoras. |
-| Interfaz | Alternativa diferente a la del sistema SQL original del equipo. |
+| Sincronización | No comparte datos con el motor SQL Server ni con otras computadoras; conserva las pantallas WinForms originales. |
+| Interfaz | Pantallas originales del proyecto, adaptadas solo en su persistencia. |
 | Plataforma | Solo Windows con .NET Framework 4.8. |
 | Borrar clientes | No hay baja física de clientes para conservar historial. |
 | Profesionales y servicios | Se desactivan; no se borran físicamente. |

@@ -21,7 +21,7 @@
 - Edición, desactivación de profesionales y servicios, cancelación de citas y validación de horarios superpuestos.
 - Almacenamiento persistente en JSON, sin conexión a SQL Server.
 
-**Aclaración académica importante:** este ejecutable es una **aplicación alternativa con interfaz distinta** creada para facilitar las pruebas sin SQL. Se conserva en `sistema/codigo/` el código original del equipo que usa SQL Server y ADO.NET, pero **ese código no es el que ejecuta este ZIP ni queda demostrado por las pruebas del modo local**. Los registros de ambos sistemas no se sincronizan. Si el docente exige demostrar ADO.NET/SQL Server, esa demostración sigue siendo independiente.
+**Aclaración académica importante:** este ejecutable es el **mismo diseño y formularios del sistema original**, compilados con almacenamiento local creada para facilitar las pruebas sin SQL. Se conserva en `sistema/codigo/` el código original del equipo que usa SQL Server y ADO.NET, pero **ese código no es el que ejecuta este ZIP ni queda demostrado por las pruebas del modo local**. Los registros de ambos sistemas no se sincronizan. Si el docente exige demostrar ADO.NET/SQL Server, esa demostración sigue siendo independiente.
 
 ## Código y documentación
 - [Código de la versión sin SQL](sistema/portatil/)
