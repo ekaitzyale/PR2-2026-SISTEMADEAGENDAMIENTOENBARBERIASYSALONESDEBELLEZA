@@ -1,0 +1,39 @@
+name: Unificar Releases - solo BARBER BEAUTY sin SQL
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/unificar-release-local.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dejar la unica Release con el ZIP sin SQL
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v1.0.0-rc.2"
+          repo="$GITHUB_REPOSITORY"
+          gh release view "$tag" --repo "$repo" >/dev/null
+          gh release edit "$tag" --repo "$repo" --title "BARBER & BEAUTY — Ejecutable SIN SQL Server" --notes-file "RELEASE_RC2.md"
+          unwanted=$(gh api "repos/$repo/releases/tags/$tag" --jq '.assets[] | select(.name != "BARBER_BEAUTY_PORTATIL_SIN_SQL.zip") | .id')
+          if [ -n "$unwanted" ]; then
+            while IFS= read -r asset; do
+              [ -n "$asset" ] && gh api --method DELETE "repos/$repo/releases/assets/$asset"
+            done <<< "$unwanted"
+          fi
+          if gh release view "v1.0.0-rc.1" --repo "$repo" >/dev/null 2>&1; then
+            gh release delete "v1.0.0-rc.1" --repo "$repo" --yes --cleanup-tag
+          fi
+          echo "Release resultante:"
+          gh api "repos/$repo/releases/tags/$tag" --jq '{tag: .tag_name, titulo: .name, archivos: [.assets[].name]}'
+          total=$(gh api "repos/$repo/releases/tags/$tag" --jq '[.assets[]] | length')
+          unico=$(gh api "repos/$repo/releases/tags/$tag" --jq '.assets[0].name')
+          test "$total" -eq 1 && test "$unico" = "BARBER_BEAUTY_PORTATIL_SIN_SQL.zip"

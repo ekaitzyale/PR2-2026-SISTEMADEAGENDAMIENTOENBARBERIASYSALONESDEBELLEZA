@@ -1,30 +1,29 @@
-# 06 — Comprobación de instalación y ejecución por otro estudiante
+# 06 — Lista de pruebas independientes del ejecutable sin SQL
 
-**Selecciona cuál ejecutable estás probando:** [ ] Original SQL Server (`SistemaAgendamiento.exe`) / [ ] Alternativo local (`BarberBeauty_SIN_SQL.exe`). **Lleva un registro QA separado por cada modalidad**; que una funcione no comprueba la otra.
+**Aplicación:** `BarberBeauty_SIN_SQL.exe` · [descarga](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)
 
-**Descargas de la [Release RC2](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.2):** [modo local](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip) y [modo SQL](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/EJECUTABLE_BARBER_BEAUTY_RC1.zip).
+**Evaluador:** __________________  **Fecha:** __________________
 
-**Nombre del estudiante QA:** ____________________  
-**Fecha:** ____________________  
-**Equipo / versión de Windows:** ____________________  
-**Versión o commit de GitHub:** ____________________
+**Computadora / Windows:** __________________  **Versión:** RC2
 
-Marca únicamente lo que hayas comprobado realmente.
+Marca solo lo que hayas probado realmente:
 
-- [ ] Pude descargar el paquete o clonar el repositorio.
-- [ ] Pude instalar o habilitar .NET Framework 4.8.
-- [ ] **Solo modo SQL:** ejecuté scripts 01 y 02, configuré el servidor en `SistemaAgendamiento.exe.config` y vi la bienvenida y el panel principal.
-- [ ] **Solo modo local:** abrí `BarberBeauty_SIN_SQL.exe` sin SQL Server y comprobé el archivo JSON en la carpeta de datos.
-- [ ] Registré y consulté un cliente ficticio.
+- [ ] Descargué y extraje el ZIP.
+- [ ] Abrí el EXE sin instalar ni configurar SQL Server.
+- [ ] Pude registrar y consultar un cliente ficticio.
 - [ ] Registré un profesional y un servicio.
-- [ ] Creé una cita en un horario futuro.
-- [ ] Intenté una cita superpuesta del mismo profesional; el sistema la rechazó.
-- [ ] Edité una cita y cancelé otra.
-- [ ] Cerré y volví a abrir: los datos seguían guardados.
-- [ ] Verifiqué las instrucciones sin recibir ayuda adicional de los desarrolladores.
+- [ ] Edité los datos de un cliente, un profesional o un servicio.
+- [ ] Programé una cita futura.
+- [ ] El programa rechazó una cita superpuesta del mismo profesional.
+- [ ] Cancelé una cita y comprobé que liberó el horario.
+- [ ] Cerré y volví a abrir la aplicación; los registros seguían guardados.
+- [ ] Comprobé la carpeta local de datos y el archivo `datos.json`.
+- [ ] Seguí las instrucciones sin recibir ayuda adicional.
 
-**Resultado final:** Aprobado / Fallido / Bloqueado  
-**Errores observados:** ______________________________________________  
-**Capturas o evidencia:** ____________________________________________
+**Resultado:** Aprobado / Fallido / Bloqueado
 
-Para pruebas más completas, el equipo dispone de [PLAN_DE_PRUEBAS.md](../pruebas/casos-prueba/PLAN_DE_PRUEBAS.md), que registra 47 pruebas internas aprobadas.
+**Error y pasos de reproducción:** __________________________
+
+**Evidencias o capturas:** __________________________
+
+No marcar estas pruebas como ejecutadas por la simple compilación de GitHub Actions. El plan de 47 pruebas internas documenta el proyecto **SQL original**, no esta aplicación alternativa.
