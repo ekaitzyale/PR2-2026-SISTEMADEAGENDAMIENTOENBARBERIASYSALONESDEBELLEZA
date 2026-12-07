@@ -1,6 +1,11 @@
 # Sistema
 
-La aplicación de escritorio usa C#, Windows Forms, .NET Framework 4.8 y SQL Server mediante ADO.NET.
+El repositorio contiene **dos aplicaciones WinForms para Windows/.NET Framework 4.8**:
+
+1. **Original del equipo (SQL Server y ADO.NET):** `sistema/codigo/`, ejecutable `SistemaAgendamiento.exe`, scripts en `base-datos/`. [Descargar ZIP original](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/EJECUTABLE_BARBER_BEAUTY_RC1.zip).
+2. **Alternativa local sin SQL Server:** `sistema/portatil/`, ejecutable `BarberBeauty_SIN_SQL.exe` y guardado JSON. [Descargar ZIP local](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip) y [manual](portatil/README.md).
+
+[Release oficial con ambas versiones](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.2). No comparten datos ni pantallas idénticas. Los pasos siguientes corresponden al **sistema original con SQL Server**.
 
 - [Solución de Visual Studio](codigo/SistemaAgendamiento.sln)
 - [Proyecto y código](codigo/SistemaAgendamiento/)

@@ -2,6 +2,16 @@
 
 Este checklist organiza los elementos que el equipo debe revisar según la consigna y los criterios de organización compartidos. No reemplaza la rúbrica oficial ni asigna puntajes; antes de entregar, contrastar cada punto con las instrucciones vigentes del docente.
 
+## Estado de publicaciones RC1/RC2 (6 de diciembre de 2026)
+
+- [x] [Release RC1 — aplicación original SQL](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1) y ZIP `EJECUTABLE_BARBER_BEAUTY_RC1.zip`.
+- [x] [Release RC2 — ejecutable SQL + versión alternativa local](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.2), con dos ZIP visibles.
+- [x] README y guía de QA enlazan ambas modalidades y especifican cuál necesita SQL.
+- [x] Compilación automática correcta de la versión original y del ejecutable local.
+- [ ] Prueba manual en Windows de la versión **local**: crear registros, cerrar/reabrir, validar cruces.
+- [ ] Prueba externa en otro equipo de la versión **SQL**: instalación, permisos, persistencia y capturas.
+- [ ] Confirmar con el docente que el modo alternativo se ofrece como **facilitador de QA**, no como sustituto del SQL Server exigido en el trabajo grupal.
+
 ## 1. Repositorio y organización
 
 | Elemento | Estado | Observación |
@@ -14,7 +24,7 @@ Este checklist organiza los elementos que el equipo debe revisar según la consi
 | `presentacion/` | Presente | Revisar y exportar la versión final solicitada. |
 | `pruebas/` | Preparada | Plan presente; faltan resultados ejecutados. |
 | `scripts/` | Reservada | No hay automatizaciones auxiliares todavía. |
-| `sistema/` | Presente | Solución C# y script SQL versionados. |
+| `sistema/` | Presente | Código original SQL Server, scripts y proyecto local alternativo JSON. |
 | `.github/ISSUE_TEMPLATE/` | Presente | Formularios de error y tarea, y plantilla de propuesta de mejora. |
 | `.github/pull_request_template.md` | Presente | Lista de comprobación para revisiones. |
 | `.github/CODEOWNERS` | Presente | Responsable de revisión configurado. |

@@ -1,5 +1,7 @@
 # 01 — Instalación, configuración y ejecución paso a paso
 
+**Esta guía es SOLO para el ejecutable original `SistemaAgendamiento.exe` que usa SQL Server.** Para la aplicación alternativa que no necesita SQL Server, descarga [BARBER_BEAUTY_PORTATIL_SIN_SQL.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip) y lee [el manual local](../sistema/portatil/README.md). Ambas están en la [Release RC2](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.2).
+
 ## Requisitos
 
 - Computadora con **Windows 10/11** y **.NET Framework 4.8**.

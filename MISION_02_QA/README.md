@@ -5,9 +5,18 @@
 
 Esta carpeta reúne los **cinco entregables de preparación de pruebas externas** exigidos en la consigna. No hay cuentas personales ni contraseñas reales.
 
+## Dos ejecutables disponibles en la Release RC2
+
+| Modalidad | Archivo ZIP | Ejecución y requisitos |
+|---|---|---|
+| **Alternativa local, sin SQL** | [**BARBER_BEAUTY_PORTATIL_SIN_SQL.zip**](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip) | `BarberBeauty_SIN_SQL.exe`; Windows/.NET Framework 4.8; guardado JSON; [manual](../sistema/portatil/README.md) |
+| **Original académica con SQL Server** | [**EJECUTABLE_BARBER_BEAUTY_RC1.zip**](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/EJECUTABLE_BARBER_BEAUTY_RC1.zip) | `SistemaAgendamiento.exe`; necesita SQL Server y migraciones 01 + 02 |
+
+**[Ver la Release oficial de ambas versiones](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.2)**. Las pruebas de un modo no certifican el otro. No comparten datos.
+
 ## Lee esto primero
 
-**Este sistema sí necesita SQL Server.** El ejecutable abre el programa sin Visual Studio, pero requiere que la computadora tenga acceso a una base de datos `SistemaAgendamiento` configurada. No es un modo de guardado local como el NEXUS individual.
+**Las instrucciones SQL de esta carpeta corresponden al sistema original del equipo.** Ese ejecutable necesita acceso a la base de datos `SistemaAgendamiento`. La nueva versión local alternativa se describe en [sistema/portatil/README.md](../sistema/portatil/README.md) y no requiere SQL Server.
 
 | Necesitas | Documento |
 |---|---|
@@ -18,11 +27,11 @@ Esta carpeta reúne los **cinco entregables de preparación de pruebas externas*
 | Errores y limitaciones conocidas | [05_LIMITACIONES.md](05_LIMITACIONES.md) |
 | Cómo comprobar que otra persona puede utilizarlo | [06_LISTA_DE_PRUEBAS_QA.md](06_LISTA_DE_PRUEBAS_QA.md) |
 
-**Descarga directa:** [**EJECUTABLE_BARBER_BEAUTY_RC1.zip**](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/EJECUTABLE_BARBER_BEAUTY_RC1.zip) desde la [Release oficial RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1). Ya no necesitas buscarlo en Actions.
+**Descarga directa de la versión original (SQL):** [**EJECUTABLE_BARBER_BEAUTY_RC1.zip**](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/EJECUTABLE_BARBER_BEAUTY_RC1.zip) desde la [Release oficial RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1). Ya no necesitas buscarlo en Actions.
 
 **Descarga alternativa del ejecutable:** en [GitHub Actions](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions), abre la ejecución correcta del flujo **RC1 - Ejecutable Windows Framework 4.8** y descarga el artefacto **`EJECUTABLE_BARBER_BEAUTY_RC1`**. El ZIP descargado se llama **`EJECUTABLE_BARBER_BEAUTY_RC1.zip`**. Extrae la carpeta del mismo nombre y abre **`SistemaAgendamiento.exe`** después de configurar SQL Server.
 
-## Prueba corta en cinco pasos
+## Prueba corta en cinco pasos — solo versión SQL
 
 1. Preparar SQL Server y ejecutar scripts **01 y 02**, en ese orden.
 2. Ajustar `SistemaAgendamiento.exe.config` (ejecutable) o `App.config` (código) con la instancia correcta.

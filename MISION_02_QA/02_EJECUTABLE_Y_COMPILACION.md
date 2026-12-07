@@ -2,7 +2,14 @@
 
 La consigna admite cualquiera de estos dos medios. Para facilitar QA, preparamos los **dos**.
 
-## Opción 1 — Ejecutable para abrir con doble clic
+## Elegir la versión correcta
+
+- **Sin SQL Server:** [BARBER_BEAUTY_PORTATIL_SIN_SQL.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip), ejecuta `BarberBeauty_SIN_SQL.exe`. Es una implementación alternativa, guarda en JSON local y no comparte los datos con SQL. [Cómo usar y compilar](../sistema/portatil/README.md).
+- **Aplicación original con SQL Server:** [EJECUTABLE_BARBER_BEAUTY_RC1.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/EJECUTABLE_BARBER_BEAUTY_RC1.zip), ejecuta `SistemaAgendamiento.exe`, prepara SQL Server y edita `SistemaAgendamiento.exe.config` según el equipo.
+
+[Release oficial v1.0.0-rc.2](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.2) con ambas descargas. **Los siguientes pasos corresponden únicamente al modo SQL original.**
+
+## Opción 1 — Ejecutable original con SQL Server
 
 1. Abre la [**Release oficial RC1**](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1) y descarga desde **Assets** el archivo **[EJECUTABLE_BARBER_BEAUTY_RC1.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/EJECUTABLE_BARBER_BEAUTY_RC1.zip)**. También existe una compilación de respaldo en [GitHub Actions del repositorio](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions).
 2. Si utilizas Actions como respaldo, busca el flujo **"RC1 - Ejecutable Windows Framework 4.8"** y elige una ejecución con estado **Success**.
@@ -13,7 +20,7 @@ La consigna admite cualquiera de estos dos medios. Para facilitar QA, preparamos
 
 **No requiere Visual Studio para ejecutar**, pero **sí** .NET Framework 4.8 y acceso a SQL Server. El EXE por sí solo no crea ni instala SQL Server.
 
-**Estado:** el paquete queda disponible únicamente cuando el flujo termine correctamente. La compilación del equipo en GitHub del 06/12/2026 había pasado; el nuevo paquete debe comprobarse por separado.
+**Estado:** el ejecutable original y el alternativo se han compilado en GitHub Actions. La ejecución real con datos y el QA externo deben comprobarse por separado.
 
 ## Opción 2 — Procedimiento reproducible de compilación
 
@@ -42,4 +49,4 @@ Este proyecto usa **.NET Framework 4.8**, no .NET 8. No utilizar `dotnet publish
 
 Para la Misión 02, el código con este procedimiento **cumple la consigna**. El ZIP del ejecutable facilita que otros estudiantes prueben el sistema sin abrir Visual Studio.
 
-**No hay instalador tradicional ni versión autónoma sin SQL Server.** No los anuncies como completados.
+**La aplicación SQL original no tiene instalador tradicional ni funciona sin SQL Server.** Existe una **aplicación local alternativa** sin SQL Server, descrita arriba; no debe presentarse como la misma aplicación ni como sustitución de las evidencias de conexión SQL.

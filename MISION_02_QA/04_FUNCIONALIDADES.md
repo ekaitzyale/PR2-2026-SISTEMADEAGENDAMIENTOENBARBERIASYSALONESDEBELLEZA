@@ -2,6 +2,8 @@
 
 **Sistema de Agendamiento y Gestión para Barberías y Salones de Belleza** (BARBER & BEAUTY)
 
+**Las funcionalidades detalladas a continuación describen la aplicación ORIGINAL con SQL Server.** La [Release RC2](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.2) incluye adicionalmente un **modo local alternativo** con [funcionalidades y limitaciones propias](../sistema/portatil/README.md), que no usa las mismas pantallas ni el mismo almacenamiento.
+
 Aplicación de escritorio en **C#, Windows Forms, .NET Framework 4.8 y SQL Server**, diseñada para facilitar el trabajo de recepción de barberías y salones.
 
 ## Módulos

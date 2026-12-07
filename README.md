@@ -1,11 +1,14 @@
-> **NUEVO: BARBER & BEAUTY SIN SQL SERVER — RC2** — [**DESCARGAR LA VERSIÓN LOCAL SIN SQL**](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip). Abre `BarberBeauty_SIN_SQL.exe` en Windows: guarda los registros en JSON local y no requiere SSMS. **Es una aplicación alternativa**, no la misma interfaz ni los mismos datos de la versión SQL. [Comparación e instrucciones](sistema/portatil/README.md). La **versión SQL original del equipo sigue disponible** [aquí](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1).
+# BARBER & BEAUTY — Descargas oficiales RC2
 
-# BARBER & BEAUTY — Descargar RC1
+**[DESCARGAR VERSIÓN SIN SQL SERVER — BARBER_BEAUTY_PORTATIL_SIN_SQL.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)**  
+Se abre con `BarberBeauty_SIN_SQL.exe` en Windows y guarda en JSON local. No requiere instalar SQL Server, crear base de datos ni abrir SSMS. **Es una interfaz alternativa** basada en las funcionalidades principales: no es la misma aplicación SQL ni comparte sus datos. [Guía de esta versión](sistema/portatil/README.md).
 
-**[⬇ DESCARGAR EJECUTABLE BARBER & BEAUTY RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/EJECUTABLE_BARBER_BEAUTY_RC1.zip)**  
-**[Ver publicación oficial de la Release v1.0.0-rc.1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1)**
+**[DESCARGAR VERSIÓN ORIGINAL CON SQL SERVER — EJECUTABLE_BARBER_BEAUTY_RC1.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/EJECUTABLE_BARBER_BEAUTY_RC1.zip)**  
+Se abre con `SistemaAgendamiento.exe` y **sí requiere SQL Server**, configurar `SistemaAgendamiento.exe.config` y ejecutar los scripts. [Guía QA y configuración](MISION_02_QA/README.md).
 
-El ZIP incluye `SistemaAgendamiento.exe`, `SistemaAgendamiento.exe.config`, `SQL/` e `INSTRUCCIONES/`. Para funcionar requiere **SQL Server configurado**, siguiendo la [guía paso a paso](MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md).
+**[Ver Release oficial v1.0.0-rc.2 con ambas descargas](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.2)** · [Versión anterior RC1 (solo SQL)](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1)
+
+> Ambas versiones compilaron correctamente en GitHub Actions. Aún falta confirmar mediante QA externo la ejecución, el guardado y la recuperación de datos en otra computadora. No se sincronizan entre sí.
 
 ---
 
@@ -76,7 +79,8 @@ Se conserva `documentacion/` como carpeta principal de documentación para evita
 | `.github/` | CODEOWNERS, plantillas de incidencias y Pull Requests; flujo de CI |
 | `documentacion/` | Visión, requisitos, arquitectura, modelo de datos, planificación, informe y cuestionario |
 | `equipo/` | Integrantes y responsabilidades |
-| `sistema/codigo/` | Solución de Visual Studio y código C# |
+| `sistema/codigo/` | Aplicación académica original C# / SQL Server |
+| `sistema/portatil/` | Aplicación alternativa WinForms con JSON local, sin SQL Server |
 | `sistema/base-datos/` | Scripts SQL |
 | `sistema/recursos/` | Recursos de la aplicación |
 | `pruebas/` | Casos de prueba y evidencias |
@@ -95,7 +99,7 @@ Se conserva `documentacion/` como carpeta principal de documentación para evita
 
 Ver [responsabilidades](equipo/README.md), [contribuciones individuales](documentacion/equipo/CONTRIBUCIONES_INDIVIDUALES_Y_ESTADO.md) y [acuerdos de trabajo](documentacion/equipo/acuerdos-de-trabajo.md).
 
-## 8. Requisitos previos
+## 8. Requisitos previos (modo original con SQL Server)
 
 - Windows 10 o superior.
 - Visual Studio 2022 con desarrollo de escritorio de .NET.
@@ -104,7 +108,7 @@ Ver [responsabilidades](equipo/README.md), [contribuciones individuales](documen
 - SQL Server Management Studio (SSMS) o herramienta compatible.
 - Git.
 
-## 9. Instalación, configuración y ejecución
+## 9. Instalación, configuración y ejecución (modo original con SQL Server)
 
 1. Clonar el repositorio.
 2. Abrir `sistema/codigo/SistemaAgendamiento.sln` en Visual Studio.
@@ -115,6 +119,8 @@ Ver [responsabilidades](equipo/README.md), [contribuciones individuales](documen
 La cadena incluida usa autenticación integrada como configuración de ejemplo. Cada integrante debe adaptarla a su entorno. No subir contraseñas ni credenciales privadas.
 
 Registrar la compilación y los resultados con SQL Server siguiendo el [plan de pruebas](pruebas/casos-prueba/PLAN_DE_PRUEBAS.md).
+
+Para el **modo sin SQL**, descarga el ZIP desde el inicio del README, extrae `BarberBeauty_SIN_SQL.exe` y ejecútalo en Windows con .NET Framework 4.8. No utiliza estas instrucciones de SQL Server. [Manual local](sistema/portatil/README.md).
 
 ## 10. Documentación y pruebas
 
