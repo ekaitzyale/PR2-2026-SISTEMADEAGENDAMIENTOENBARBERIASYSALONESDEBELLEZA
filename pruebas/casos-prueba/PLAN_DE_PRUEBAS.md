@@ -35,7 +35,7 @@ Comprobar que las funciones principales cumplen los requisitos, que los datos se
 | CP-13 | Entrada con caracteres especiales | Introducir caracteres especiales en un campo de texto de alta | Se trata como dato; no ejecuta SQL arbitrario | Aprobado |
 | CP-14 | Cita incompleta | Omitir por separado cliente, profesional y servicio | Se rechazan los tres guardados y la selección vacía se conserva | Aprobado |
 | CP-15 | Instalación limpia | Ejecutar 01 y 02 en orden y abrir la agenda | Se crean las cuatro tablas, la columna y su FK. La agenda carga sin error | Aprobado |
-| CP-16 | Migración de citas heredadas | Crear una cita con el esquema 01, aplicar 02 dos veces y consultar la cita | Se conserva la cita con servicio nulo. Se puede editar al seleccionar un servicio activo | Aprobado |
+| CP-16 | Migración de citas heredadas | Crear una cita con el esquema anterior sin `IdServicio`, ejecutar dos veces el instalador unificado y consultar la cita | Se conserva la cita con servicio nulo. Se puede editar al seleccionar un servicio activo | Aprobado |
 | CP-17 | Dos reservas concurrentes | Desde dos procesos WinForms, guardar el mismo intervalo para un profesional | Solo una reserva queda guardada y el otro proceso informa que el horario está ocupado | Aprobado |
 | CP-18 | Navegación y filtros | Abrir catálogos, cambiar día mediante el calendario y escoger profesional | La agenda refleja el día y el profesional seleccionados | Aprobado |
 | CP-19 | Catálogo desactivado | Abrir una cita cuya referencia de servicio o profesional se desactivó después de reservar | La agenda conserva la cita. El formulario exige selecciones activas antes de guardar cambios | Aprobado |

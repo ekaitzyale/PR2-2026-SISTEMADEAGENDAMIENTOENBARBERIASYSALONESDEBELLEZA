@@ -134,7 +134,7 @@ El producto es una aplicación de escritorio C# con Windows Forms y .NET Framewo
 Se utiliza Microsoft SQL Server mediante ADO.NET (System.Data.SqlClient). La versión exacta de la instancia instalada no está registrada. La base se denomina SistemaAgendamiento.
 
 - [01_Crear_Base_Datos.sql](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/base-datos/01_Crear_Base_Datos.sql): crea CLIENTE, PROFESIONAL, SERVICIO y CITA, claves, restricciones e índices.
-- [02_Agregar_Servicio_A_Citas.sql](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/base-datos/02_Agregar_Servicio_A_Citas.sql): añade IdServicio y su clave foránea a CITA. Debe ejecutarse después del script 01.
+- [02_Agregar_Servicio_A_Citas.sql](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/base-datos/02_Agregar_Servicio_A_Citas.sql): añade IdServicio y su clave foránea a CITA. Esta referencia documenta la migración histórica. Para instalar o actualizar desde el repositorio actual se utiliza el [script unificado](../sistema/base-datos/01_Crear_Base_Datos.sql).
 
 ### Matriz CRUD
 
@@ -176,7 +176,7 @@ El cambio de estado a Cancelada es una operación UPDATE, no DELETE. La base adm
 
 ### Componentes y conexión
 
-En el servidor se instalará SQL Server y se ejecutarán los scripts 01 y 02. La aplicación C#/.NET Framework 4.8 se instalará en los equipos Windows de recepción o pruebas. Se adaptará Data Source de App.config al servidor y puerto autorizados. La conexión actual utiliza autenticación integrada; si no existe un dominio compatible, el equipo deberá acordar con el administrador una autenticación SQL de privilegios mínimos y almacenamiento seguro de credenciales. No se expondrá SQL Server a Internet. El acceso será por red institucional o VPN autorizada, con cifrado TLS y certificado confiable; no se mantendrá TrustServerCertificate=True como configuración de producción.
+En el servidor se instalará SQL Server y se ejecutará el script unificado. La aplicación C#/.NET Framework 4.8 se instalará en los equipos Windows de recepción o pruebas. Se adaptará Data Source de App.config al servidor y puerto autorizados. La conexión actual utiliza autenticación integrada; si no existe un dominio compatible, el equipo deberá acordar con el administrador una autenticación SQL de privilegios mínimos y almacenamiento seguro de credenciales. No se expondrá SQL Server a Internet. El acceso será por red institucional o VPN autorizada, con cifrado TLS y certificado confiable; no se mantendrá TrustServerCertificate=True como configuración de producción.
 
 ### Justificación
 

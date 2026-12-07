@@ -23,7 +23,7 @@
 ## Diapositiva 4. Arquitectura y datos
 
 - C#, Windows Forms y .NET Framework 4.8 para la aplicación de escritorio. ADO.NET comunica los formularios con SQL Server.
-- El script 01 crea CLIENTE, PROFESIONAL, SERVICIO y CITA. El script 02 agrega la clave foránea del servicio en CITA.
+- El script unificado crea CLIENTE, PROFESIONAL, SERVICIO y CITA e incorpora la clave foránea del servicio en CITA.
 - Cada cita nueva selecciona un servicio. Una cita anterior a la migración puede conservar ese campo vacío.
 - La comprobación de solapamientos y el guardado se ejecutan en una transacción con bloqueo por profesional.
 

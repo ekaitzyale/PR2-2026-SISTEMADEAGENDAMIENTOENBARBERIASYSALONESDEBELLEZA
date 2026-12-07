@@ -3,7 +3,7 @@
 **Base de datos:** SistemaAgendamiento  
 **Motor:** Microsoft SQL Server  
 **Esquema vigente en el repositorio:** cuatro tablas.  
-**Fuentes:** [script 01](../sistema/base-datos/01_Crear_Base_Datos.sql) y [migración 02](../sistema/base-datos/02_Agregar_Servicio_A_Citas.sql).
+**Fuente:** [script de instalación y actualización](../sistema/base-datos/01_Crear_Base_Datos.sql).
 
 ## 1. Entidades
 
@@ -41,7 +41,7 @@
 - `Estado`: Programada, Atendida o Cancelada.
 - `IdCliente`: clave foránea hacia CLIENTE.
 - `IdProfesional`: clave foránea hacia PROFESIONAL.
-- `IdServicio`: INT, clave foránea anulable hacia SERVICIO, añadida por el script 02.
+- `IdServicio`: INT, clave foránea anulable hacia SERVICIO.
 - `Observacion`: NVARCHAR(250), opcional.
 
 ## 3. Relaciones existentes
@@ -71,7 +71,7 @@ Las citas canceladas liberan el horario. `FrmCita` comprueba el cruce y guarda d
 
 ## 7. Inicialización
 
-Seguir la [instalación SQL](../sistema/README.md#preparar-la-base-de-datos), incluidos los scripts 01 y 02. Para verificar las tablas:
+Seguir la [instalación SQL](../sistema/README.md#preparar-la-base-de-datos), con el script unificado. Para verificar las tablas:
 
 ```sql
 USE SistemaAgendamiento;

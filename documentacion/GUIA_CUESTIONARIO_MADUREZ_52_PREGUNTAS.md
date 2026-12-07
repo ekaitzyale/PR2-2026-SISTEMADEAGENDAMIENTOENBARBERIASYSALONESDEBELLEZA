@@ -168,7 +168,7 @@ Falta confirmar el alcance de la entrega y las reglas de atención del estableci
 La implementación compara ambos extremos del intervalo para el mismo profesional, excluye la cita en edición y considera libres los intervalos cancelados o consecutivos. Falta registrar las pruebas de esos casos y de concurrencia.
 
 **48. ¿Falta una dependencia o recurso?**  
-El repositorio contiene la solución y los scripts SQL 01 y 02. Falta reproducir la preparación del entorno y registrar la conexión y las operaciones con la versión vigente.
+El repositorio contiene la solución y un script SQL de instalación y actualización. Falta reproducir la preparación del entorno y registrar la conexión y las operaciones con la versión vigente.
 
 **49. ¿Cada integrante sabría qué construir primero?**  
 Sí. Integrante 1: diseñar y crear las tablas en SQL Server; Integrante 2: diseñar los formularios de Clientes y Profesionales; Integrante 3: preparar los casos de prueba que se usarán para verificar cada función. Antes de integrar todo, se acuerda el nombre y tipo de cada campo para que todo funcione correctamente.

@@ -36,7 +36,7 @@ Los formularios contienen validaciones y consultas ADO.NET parametrizadas. `Cone
 
 El modelo relacional detallado y las relaciones implementadas se mantienen en [modelo-de-datos.md](../modelo-de-datos.md). El script SQL vigente contiene cuatro tablas: CLIENTE, PROFESIONAL, SERVICIO y CITA.
 
-La migración 02 agrega `CITA.IdServicio`; el formulario requiere un servicio para guardar la cita.
+El instalador SQL incorpora `CITA.IdServicio`; el formulario requiere un servicio para guardar la cita.
 
 ## 5. Regla de solapamiento
 
@@ -48,7 +48,7 @@ Las citas canceladas liberan el horario y una edición excluye la propia cita. `
 
 ## 6. Prueba técnica y verificación
 
-1. Ejecutar los scripts 01 y 02 en el orden de la [guía de instalación](../../sistema/README.md#preparar-la-base-de-datos).
+1. Ejecutar el script unificado según la [guía de instalación](../../sistema/README.md#preparar-la-base-de-datos).
 2. Confirmar las cuatro tablas y la clave foránea `CITA.IdServicio`.
 3. Ajustar `Data Source` en `App.config` a la instancia local.
 4. Probar conexión, lectura y escritura desde la versión actual de la aplicación.

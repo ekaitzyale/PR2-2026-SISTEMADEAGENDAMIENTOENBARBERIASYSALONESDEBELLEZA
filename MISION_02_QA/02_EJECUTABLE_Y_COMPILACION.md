@@ -1,6 +1,6 @@
 # Ejecutable y compilación
 
-El [ZIP oficial](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_SQL_SERVER.zip) contiene `SistemaAgendamiento.exe`, su configuración, los scripts SQL 01 y 02 y la guía de instalación.
+El [ZIP oficial](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_SQL_SERVER.zip) incluye `SistemaAgendamiento.exe`, su configuración, el esquema SQL y la guía correspondiente a ese paquete. El workflow del repositorio empaqueta ahora un único instalador SQL, `sql/01_Crear_Base_Datos.sql`.
 
 Para compilar desde código en Windows, instala MSBuild y el paquete de destino de .NET Framework 4.8. Desde la raíz del repositorio:
 

@@ -22,7 +22,7 @@ La captura corresponde a una interfaz que tenía un botón «Probar». Para comp
 
 ![Cuatro tablas de SistemaAgendamiento en SSMS](https://github.com/user-attachments/assets/14b52a71-5a4d-46cf-871e-e61d60ea1b80)
 
-Esta vista registra las cuatro tablas en una prueba anterior. La comprobación actual debe verificar también `CITA.IdServicio` y su clave foránea después del script 02.
+Esta vista registra las cuatro tablas en una prueba anterior. La comprobación actual debe verificar también `CITA.IdServicio` y su clave foránea después de ejecutar el script unificado.
 
 ## Evidencias de nuevas ejecuciones
 

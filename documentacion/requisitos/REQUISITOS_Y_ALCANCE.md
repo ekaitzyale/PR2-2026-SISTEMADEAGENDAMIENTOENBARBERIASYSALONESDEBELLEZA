@@ -47,7 +47,7 @@ El sistema de escritorio busca centralizar la información de clientes, profesio
 | CA-10 | Al cancelar, el estado cambia y el registro permanece consultable. |
 | CA-11 | Un error de conexión se informa sin cierre inesperado ni exposición de credenciales. |
 | CA-12 | Las consultas usan parámetros y no concatenan directamente entradas del usuario en SQL. |
-| CA-13 | El servicio elegido queda asociado a la cita y se recupera en la agenda después de aplicar la migración 02. |
+| CA-13 | El servicio elegido queda asociado a la cita y se recupera en la agenda con el esquema vigente. |
 
 ## 4. Regla de disponibilidad
 
@@ -92,7 +92,7 @@ Relaciones existentes:
 - CLIENTE 1:N CITA.
 - PROFESIONAL 1:N CITA.
 
-El script 02 añade la relación SERVICIO 1:N CITA a través de `CITA.IdServicio`. El formulario registra un servicio por cita. Consultar el [modelo](../modelo-de-datos.md) para los registros anteriores a la migración.
+El script de instalación y actualización incluye la relación SERVICIO 1:N CITA a través de `CITA.IdServicio`. El formulario registra un servicio por cita. Consultar el [modelo](../modelo-de-datos.md) para los registros anteriores a la migración.
 
 ## 8. Decisiones pendientes
 

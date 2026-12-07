@@ -24,7 +24,7 @@ jobs:
           New-Item -ItemType Directory paquete, paquete/sql | Out-Null
           $salida = 'sistema/codigo/SistemaAgendamiento/bin/Release'
           Copy-Item "$salida/SistemaAgendamiento.exe", "$salida/SistemaAgendamiento.exe.config" paquete/
-          Copy-Item sistema/base-datos/01_Crear_Base_Datos.sql, sistema/base-datos/02_Agregar_Servicio_A_Citas.sql paquete/sql/
+          Copy-Item sistema/base-datos/01_Crear_Base_Datos.sql paquete/sql/
           Copy-Item MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md paquete/LEEME_SQL_SERVER.md
           Compress-Archive -Path paquete/* -DestinationPath BARBER_BEAUTY_RC1_SQL_SERVER.zip
       - uses: actions/upload-artifact@v4
