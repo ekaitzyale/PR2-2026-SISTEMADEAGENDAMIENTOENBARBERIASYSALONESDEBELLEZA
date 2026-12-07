@@ -9,11 +9,11 @@ Esta versión adicional independiente reproduce el flujo principal en Windows Fo
 2. Abre `BarberBeauty.exe` en Windows con .NET Framework 4.8.
 3. Crea un cliente, un profesional y un servicio; programa una cita.
 4. Cierra y vuelve a abrir para comprobar los registros.
-5. Usa el botón **Carpeta de datos** si necesitas ubicar `%LOCALAPPDATA%\BarberBeautyRC2\datos.json`.
+5. En el Explorador de Windows, pega en la barra de direcciones la ruta `%LOCALAPPDATA%\BarberBeautyRC2\datos.json`.
 
 Los datos no se transfieren automáticamente al reinstalar Windows ni a otro usuario. Haz copia de seguridad del JSON si es importante.
 
-**Importante:** la interfaz es alternativa y sus datos no se sincronizan con el programa SQL original. El código del equipo que usa SQL Server sigue en `sistema/codigo/` para estudio y evaluación del requisito SQL; no se ha borrado.
+**Importante:** la interfaz conserva el diseño original; los datos locales no se sincronizan con el programa SQL Server. El código del equipo que usa SQL Server sigue en `sistema/codigo/` para estudio y evaluación del requisito SQL; no se ha borrado.
 
 **Verificación:** GitHub Actions compiló el proyecto. La ejecución en otra computadora y la persistencia deben comprobarse manualmente. No es instalador MSI ni una aplicación multiusuario.
 

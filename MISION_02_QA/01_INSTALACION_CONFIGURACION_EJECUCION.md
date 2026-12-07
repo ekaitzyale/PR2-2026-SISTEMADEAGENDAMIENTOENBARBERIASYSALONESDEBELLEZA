@@ -14,7 +14,7 @@
 4. Selecciona **Clientes** → **Nuevo registro** y guarda un cliente de prueba.
 5. Registra un profesional, un servicio y una cita.
 6. Cierra y reabre el programa. Comprueba que la información persiste.
-7. Pulsa **Carpeta de datos** para abrir `%LOCALAPPDATA%\BarberBeautyRC2`, que contiene `datos.json`.
+7. Abre el Explorador de Windows, pega en la barra de direcciones `%LOCALAPPDATA%\BarberBeautyRC2`, que contiene `datos.json`.
 
 ## Si falla
 - Si Windows bloquea el EXE, comprueba que descargaste el ZIP desde la Release del repositorio y revisa la advertencia de seguridad del equipo.

@@ -26,4 +26,4 @@ Marca solo lo que hayas probado realmente:
 
 **Evidencias o capturas:** __________________________
 
-No marcar estas pruebas como ejecutadas por la simple compilación de GitHub Actions. El plan de 47 pruebas internas documenta el proyecto **SQL original**, no esta aplicación alternativa.
+No marcar estas pruebas como ejecutadas por la simple compilación de GitHub Actions. El plan de 47 pruebas internas documenta el proyecto **SQL original**, no la edición portátil con almacenamiento local.

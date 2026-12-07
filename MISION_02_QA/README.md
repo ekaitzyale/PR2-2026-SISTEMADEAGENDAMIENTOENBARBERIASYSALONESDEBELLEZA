@@ -20,4 +20,4 @@ La descarga publicada para evaluadores es **[BARBER_BEAUTY_RC1_WINDOWS.zip](http
 - [Limitaciones](05_LIMITACIONES.md)
 - [Pruebas QA](06_LISTA_DE_PRUEBAS_QA.md)
 
-**Importante:** el código SQL/ADO.NET original del equipo se conserva en el repositorio, pero este ZIP es una versión local alternativa; no se deben confundir sus evidencias de funcionamiento.
+**Importante:** el código SQL/ADO.NET original del equipo se conserva en el repositorio, y este ZIP conserva los formularios originales usando JSON local; la prueba de funcionamiento en JSON no sustituye la prueba de integración SQL.

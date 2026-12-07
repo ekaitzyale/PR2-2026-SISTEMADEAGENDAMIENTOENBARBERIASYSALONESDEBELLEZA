@@ -13,7 +13,7 @@
 4. Registra un cliente, un profesional y un servicio; luego programa una cita.
 5. Cierra y vuelve a abrir el programa para verificar que los datos siguen guardados.
 
-**Este programa sí dispone de almacenamiento persistente en una base de datos local de tipo JSON (no en SQL Server).** El sistema local guarda la información en `%LOCALAPPDATA%\BarberBeautyRC2\datos.json`. El botón **Carpeta de datos** muestra la ubicación exacta.
+**Este programa sí dispone de almacenamiento persistente en una base de datos local de tipo JSON (no en SQL Server).** El sistema local guarda la información en `%LOCALAPPDATA%\BarberBeautyRC2\datos.json`. Puedes abrir esa ubicación pegando la ruta en la barra de direcciones del Explorador de archivos.
 
 ## Qué incluye esta entrega
 - Gestión local de clientes, profesionales y servicios.
@@ -21,11 +21,11 @@
 - Edición, desactivación de profesionales y servicios, cancelación de citas y validación de horarios superpuestos.
 - Almacenamiento persistente en JSON, sin conexión a SQL Server.
 
-**Aclaración académica importante:** este ejecutable es el **mismo diseño y formularios del sistema original**, compilados con almacenamiento local creada para facilitar las pruebas sin SQL. Se conserva en `sistema/codigo/` el código original del equipo que usa SQL Server y ADO.NET, pero **ese código no es el que ejecuta este ZIP ni queda demostrado por las pruebas del modo local**. Los registros de ambos sistemas no se sincronizan. Si el docente exige demostrar ADO.NET/SQL Server, esa demostración sigue siendo independiente.
+**Aclaración académica importante:** el ejecutable conserva el diseño de bienvenida, menú y citas del sistema original y adapta la persistencia a JSON local para facilitar las pruebas. Se conserva en `sistema/codigo/` el código original del equipo que usa SQL Server y ADO.NET, y la versión portátil reutiliza sus formularios visuales; **las consultas SQL Server no se ejecutan en el modo portátil y deben demostrarse por separado**. Los registros de ambos sistemas no se sincronizan. Si el docente exige demostrar ADO.NET/SQL Server, esa demostración sigue siendo independiente.
 
 ## Código y documentación
-- [Código de la versión sin SQL](sistema/portatil/)
-- [Manual del ejecutable sin SQL](sistema/portatil/README.md)
+- [Código del ejecutable con almacenamiento local](sistema/portatil/)
+- [Manual del ejecutable con almacenamiento local](sistema/portatil/README.md)
 - [Guía de QA y datos ficticios](MISION_02_QA/README.md)
 - [Código original de equipo, conservado como fuente](sistema/codigo/SistemaAgendamiento.sln)
 - [Modelo de datos SQL original](documentacion/modelo-de-datos.md)
