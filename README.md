@@ -1,3 +1,5 @@
+> **NUEVO: BARBER & BEAUTY SIN SQL SERVER — RC2** — [**DESCARGAR LA VERSIÓN LOCAL SIN SQL**](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip). Abre `BarberBeauty_SIN_SQL.exe` en Windows: guarda los registros en JSON local y no requiere SSMS. **Es una aplicación alternativa**, no la misma interfaz ni los mismos datos de la versión SQL. [Comparación e instrucciones](sistema/portatil/README.md). La **versión SQL original del equipo sigue disponible** [aquí](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1).
+
 # BARBER & BEAUTY — Descargar RC1
 
 **[⬇ DESCARGAR EJECUTABLE BARBER & BEAUTY RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/EJECUTABLE_BARBER_BEAUTY_RC1.zip)**  
