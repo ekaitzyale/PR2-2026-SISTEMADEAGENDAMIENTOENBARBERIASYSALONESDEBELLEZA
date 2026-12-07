@@ -55,4 +55,4 @@ jobs:
             }
           }
           $names = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/v1.0.0-rc.1" --jq '.assets[].name'
-          if (@($names).Count -ne 1 -or $names[0] -ne "BARBER_BEAUTY_RC1_WINDOWS.zip") { throw "La Release debe tener un ZIP unico." }
+          if (@($names).Count -ne 1 -or $names -ne "BARBER_BEAUTY_RC1_WINDOWS.zip") { throw "La Release debe tener un ZIP unico." }
