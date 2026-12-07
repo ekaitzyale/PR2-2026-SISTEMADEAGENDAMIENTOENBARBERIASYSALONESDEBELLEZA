@@ -1,6 +1,6 @@
 # Misión 02 — Guía de evaluación
 
-La edición principal usa SQL Server y ADO.NET. La alternativa JSON permite practicar el flujo sin instalar SQL Server, sujeta a aceptación del docente. Registra cada prueba con la edición y el equipo en los que la ejecutaste.
+La entrega oficial usa SQL Server y ADO.NET. Registra cada prueba con la versión y el equipo en los que la ejecutaste.
 
 - [Instalación y ejecución](01_INSTALACION_CONFIGURACION_EJECUCION.md)
 - [Ejecutables y compilación](02_EJECUTABLE_Y_COMPILACION.md)

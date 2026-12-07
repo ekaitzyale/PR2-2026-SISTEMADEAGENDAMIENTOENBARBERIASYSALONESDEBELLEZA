@@ -1,17 +1,13 @@
-# Ejecutables y compilación
+# Ejecutable y compilación
 
-| Edición | Proyecto | Ejecutable | ZIP |
-|---|---|---|---|
-| SQL Server, principal | `sistema/codigo/SistemaAgendamiento.sln` | `SistemaAgendamiento.exe` | `BARBER_BEAUTY_RC1_SQL_SERVER.zip` |
-| JSON, portátil | `sistema/portatil/BarberBeautyLocal.csproj` | `BarberBeauty.exe` | `BARBER_BEAUTY_RC1_WINDOWS.zip` |
+El [ZIP oficial](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_SQL_SERVER.zip) contiene `SistemaAgendamiento.exe`, su configuración, los scripts SQL 01 y 02 y la guía de instalación.
 
-En Windows, con MSBuild y el paquete de destino de .NET Framework 4.8:
+Para compilar desde código en Windows, instala MSBuild y el paquete de destino de .NET Framework 4.8. Desde la raíz del repositorio:
 
 ```bat
 msbuild "sistema\codigo\SistemaAgendamiento.sln" /p:Configuration=Release
-msbuild "sistema\portatil\BarberBeautyLocal.csproj" /p:Configuration=Release
 ```
 
-Las salidas se generan en el `bin/Release` de cada proyecto. Los workflows propuestos generan artefactos de Actions con nombres distintos y permisos de solo lectura del repositorio. La publicación se autoriza por separado sobre la [Release existente](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1).
+El binario se genera en `sistema/codigo/SistemaAgendamiento/bin/Release`. El workflow de empaquetado prepara un artefacto de Actions de solo lectura respecto del repositorio. Las descargas de evaluación se administran en la [Release existente](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1).
 
 [Instrucciones de ejecución](01_INSTALACION_CONFIGURACION_EJECUCION.md)

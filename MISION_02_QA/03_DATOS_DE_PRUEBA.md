@@ -29,6 +29,6 @@ Si el horario elegido ya quedó en el pasado o tu sistema tiene otras citas, uti
 
 ### Datos de acceso
 
-La aplicación **no tiene un inicio de sesión de usuario independiente** en el MVP revisado. Por eso no se inventan usuarios ni claves. La edición SQL conecta con la cuenta de Windows autorizada. La edición JSON guarda los datos en el perfil local de Windows.
+La aplicación **no tiene un inicio de sesión de usuario independiente** en el MVP revisado. Por eso no se inventan usuarios ni claves. SQL Server autentica a la cuenta de Windows autorizada.
 
 **Privacidad:** `example.invalid` y los nombres anteriores son datos ficticios. No introduzcas personas, teléfonos o credenciales reales durante QA.

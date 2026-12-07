@@ -11,8 +11,4 @@
 
 Se distribuye una cadena de ejemplo con autenticación integrada, sin usuario ni contraseña. En un servidor remoto, usa un certificado confiable y ajusta las opciones de cifrado según el entorno.
 
-## JSON · alternativa portátil
-
-Extrae `BARBER_BEAUTY_RC1_WINDOWS.zip` y abre `BarberBeauty.exe` en Windows con .NET Framework 4.8. Consulta `LEEME_MODO_LOCAL.md` en ese ZIP. Su uso para evaluación está sujeto a aceptación del docente.
-
-[Estado y descargas RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1)
+[Descarga oficial RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_SQL_SERVER.zip)

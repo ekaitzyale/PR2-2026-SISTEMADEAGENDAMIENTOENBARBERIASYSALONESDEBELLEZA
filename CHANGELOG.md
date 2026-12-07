@@ -1,12 +1,11 @@
 # Registro de cambios
 
-Los cambios relevantes del proyecto se registran en orden cronológico. El detalle técnico de cada modificación se conserva en el historial de commits.
+## v1.0.0-rc.1
 
-## En desarrollo
-- Repositorio organizado en documentación, equipo, entregables, presentación, pruebas, scripts, sistema y configuración de GitHub.
-- Solución inicial Windows Forms en C# sobre .NET Framework 4.8.
-- Esquema SQL de cuatro tablas y migración aditiva para asociar un servicio por cita.
-- Panel profesional, pantalla de bienvenida, altas y consultas de catálogos y agenda con calendario, filtros y acciones de registro, edición y cancelación.
-- Validación transaccional de solapamientos por profesional.
-- Documentación de visión, requisitos, arquitectura, modelo de datos, planificación, validación y pruebas.
-- Consolidación de la documentación, las contribuciones y el índice de evidencias. Queda por registrar el resultado de las pruebas de integración.
+- Se distribuye un único ejecutable oficial en Windows Forms sobre .NET Framework 4.8, con ADO.NET y SQL Server.
+- El ZIP incluye configuración de ejemplo, scripts de instalación y migración e instrucciones.
+- Se completaron las operaciones de clientes, profesionales, servicios y agenda, junto con las validaciones y el ajuste visual.
+- La Misión 01 registró 47 pruebas de SQL Server aprobadas.
+- El workflow de empaquetado genera artefactos de Actions y la publicación se realiza sobre la Release existente.
+
+El detalle de las contribuciones y las ediciones anteriores se conserva en el historial de commits.

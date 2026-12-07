@@ -1,6 +1,6 @@
-# 06 — Lista de pruebas QA por edición
+# 06 — Lista de pruebas QA de SQL Server
 
-**Edición y archivo probado:** SQL Server / JSON __________________
+**Archivo oficial SQL Server probado:** __________________
 
 **Evaluador:** __________________  **Fecha:** __________________
 
@@ -9,7 +9,7 @@
 Marca solo lo que hayas probado realmente:
 
 - [ ] Descargué y extraje el ZIP.
-- [ ] Abrí el EXE siguiendo las instrucciones de la edición elegida.
+- [ ] Abrí el EXE siguiendo las instrucciones de instalación SQL Server.
 - [ ] Pude registrar y consultar un cliente ficticio.
 - [ ] Registré un profesional y un servicio.
 - [ ] Edité los datos de un cliente, un profesional o un servicio.
@@ -17,7 +17,7 @@ Marca solo lo que hayas probado realmente:
 - [ ] El programa rechazó una cita superpuesta del mismo profesional.
 - [ ] Cancelé una cita y comprobé que liberó el horario.
 - [ ] Cerré y volví a abrir la aplicación; los registros seguían guardados.
-- [ ] Verifiqué la persistencia en SQL Server o en el archivo `datos.json`, según la edición.
+- [ ] Verifiqué la persistencia en SQL Server.
 - [ ] Seguí las instrucciones sin recibir ayuda adicional.
 
 **Resultado:** Aprobado / Fallido / Bloqueado
@@ -26,4 +26,4 @@ Marca solo lo que hayas probado realmente:
 
 **Evidencias o capturas:** __________________________
 
-No marcar estas pruebas como ejecutadas por la simple compilación de GitHub Actions. El plan de 47 pruebas internas documenta el proyecto **SQL original**, no la edición portátil con almacenamiento local.
+No marcar estas pruebas como ejecutadas por la simple compilación de GitHub Actions. El plan de 47 pruebas internas se conserva como evidencia de la Misión 01.
