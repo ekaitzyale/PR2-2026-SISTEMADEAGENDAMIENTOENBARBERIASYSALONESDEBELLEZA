@@ -1,12 +1,12 @@
-# BARBER & BEAUTY — Modo local SIN SQL Server
+# BARBER & BEAUTY — Modo local con almacenamiento local
 
-**[Descargar ZIP de la única Release RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)**
+**[Descargar ZIP de la única Release RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_WINDOWS.zip)**
 
 Esta versión adicional independiente reproduce el flujo principal en Windows Forms: clientes, profesionales, servicios y citas; edición, desactivación de catálogos, cancelación de citas, comprobación de solapamientos y guardado JSON local. No necesita abrir SSMS, ejecutar scripts ni configurar servidor.
 
 ## Uso
-1. Descarga `BARBER_BEAUTY_PORTATIL_SIN_SQL.zip` y extráelo.
-2. Abre `BarberBeauty_SIN_SQL.exe` en Windows con .NET Framework 4.8.
+1. Descarga `BARBER_BEAUTY_RC1_WINDOWS.zip` y extráelo.
+2. Abre `BarberBeauty.exe` en Windows con .NET Framework 4.8.
 3. Crea un cliente, un profesional y un servicio; programa una cita.
 4. Cierra y vuelve a abrir para comprobar los registros.
 5. Usa el botón **Carpeta de datos** si necesitas ubicar `%LOCALAPPDATA%\BarberBeautyRC2\datos.json`.

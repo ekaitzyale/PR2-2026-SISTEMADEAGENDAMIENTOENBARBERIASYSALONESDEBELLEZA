@@ -1,19 +1,19 @@
-# BARBER & BEAUTY — Ejecutable para Windows SIN SQL Server
+# BARBER & BEAUTY — Ejecutable para Windows con almacenamiento local
 
 ## Descargar el programa
 
-**[DESCARGAR BARBER_BEAUTY_PORTATIL_SIN_SQL.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)**
+**[DESCARGAR BARBER_BEAUTY_RC1_WINDOWS.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_WINDOWS.zip)**
 
 **[Ver la única Release publicada: v1.0.0-rc.1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1)**
 
 ### Cómo usarlo
-1. Descarga el archivo `BARBER_BEAUTY_PORTATIL_SIN_SQL.zip`.
+1. Descarga el archivo `BARBER_BEAUTY_RC1_WINDOWS.zip`.
 2. Extrae el ZIP en Windows.
-3. Abre **`BarberBeauty_SIN_SQL.exe`**. Se necesita .NET Framework 4.8, pero **no SQL Server ni SSMS**.
+3. Abre **`BarberBeauty.exe`**. Se necesita .NET Framework 4.8, pero **no SQL Server ni SSMS**.
 4. Registra un cliente, un profesional y un servicio; luego programa una cita.
 5. Cierra y vuelve a abrir el programa para verificar que los datos siguen guardados.
 
-El sistema local guarda la información en `%LOCALAPPDATA%\BarberBeautyRC2\datos.json`. El botón **Carpeta de datos** muestra la ubicación exacta.
+**Este programa sí dispone de almacenamiento persistente en una base de datos local de tipo JSON (no en SQL Server).** El sistema local guarda la información en `%LOCALAPPDATA%\BarberBeautyRC2\datos.json`. El botón **Carpeta de datos** muestra la ubicación exacta.
 
 ## Qué incluye esta entrega
 - Gestión local de clientes, profesionales y servicios.

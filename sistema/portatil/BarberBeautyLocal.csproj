@@ -6,7 +6,7 @@
     <ProjectGuid>{D3F6830C-F021-4B9B-957D-B24A38DF2A45}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>BarberBeautyLocal</RootNamespace>
-    <AssemblyName>BarberBeauty_SIN_SQL</AssemblyName>
+    <AssemblyName>BarberBeauty</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>

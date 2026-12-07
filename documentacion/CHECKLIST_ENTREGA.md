@@ -1,7 +1,7 @@
 # Checklist de entrega — BARBER & BEAUTY
 
 ## Publicación y documentación
-- [x] Release única [v1.0.0-rc.1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1) con `BARBER_BEAUTY_PORTATIL_SIN_SQL.zip`.
+- [x] Release única [v1.0.0-rc.1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1) con `BARBER_BEAUTY_RC1_WINDOWS.zip`.
 - [x] Compilación automática exitosa del ejecutable Windows sin SQL Server.
 - [x] README principal con el enlace de descarga.
 - [x] Guía de instalación, uso, compilación, datos de prueba y limitaciones.

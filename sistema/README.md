@@ -1,9 +1,9 @@
 # Sistema BARBER & BEAUTY
 
 ## Ejecutable publicado: modo local sin SQL
-[**Descargar BARBER_BEAUTY_PORTATIL_SIN_SQL.zip**](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip) · [Release única RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1)
+[**Descargar BARBER_BEAUTY_RC1_WINDOWS.zip**](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_WINDOWS.zip) · [Release única RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1)
 
-Abre `BarberBeauty_SIN_SQL.exe` en Windows con .NET Framework 4.8. Guarda en JSON local, **sin instalar SQL Server**.
+Abre `BarberBeauty.exe` en Windows con .NET Framework 4.8. Guarda en JSON local, **sin instalar SQL Server**.
 
 Código y guía: [portatil/](portatil/).
 

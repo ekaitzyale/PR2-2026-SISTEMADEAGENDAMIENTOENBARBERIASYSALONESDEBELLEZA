@@ -1,12 +1,12 @@
 # Misión 02 — Evaluación del ejecutable BARBER & BEAUTY sin SQL
 
-La descarga publicada para evaluadores es **[BARBER_BEAUTY_PORTATIL_SIN_SQL.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)** en la [Release RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1). Solo se distribuye esta modalidad.
+La descarga publicada para evaluadores es **[BARBER_BEAUTY_RC1_WINDOWS.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_WINDOWS.zip)** en la [Release RC1](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0-rc.1). Solo se distribuye esta modalidad.
 
-**Nombre que debes abrir:** `BarberBeauty_SIN_SQL.exe`. Requiere Windows y .NET Framework 4.8; **no requiere SQL Server ni SSMS**.
+**Nombre que debes abrir:** `BarberBeauty.exe`. Requiere Windows y .NET Framework 4.8; **no requiere SQL Server ni SSMS**.
 
 ## Preparación y QA
 1. Descarga y descomprime el ZIP.
-2. Abre `BarberBeauty_SIN_SQL.exe`.
+2. Abre `BarberBeauty.exe`.
 3. Usa los [datos ficticios](03_DATOS_DE_PRUEBA.md) para crear cliente, profesional y servicio.
 4. Programa una cita y comprueba que se rechaza una segunda cita superpuesta del mismo profesional.
 5. Cierra el programa y vuelve a abrirlo; verifica que los registros siguen ahí.

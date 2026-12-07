@@ -1,6 +1,11 @@
-name: BARBER BEAUTY - Portatil SIN SQL
+name: BARBER BEAUTY - Ejecutable RC1 local
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'sistema/portatil/**'
+      - '.github/workflows/portatil-sin-sql.yml'
   workflow_dispatch:
 
 permissions:
@@ -18,25 +23,36 @@ jobs:
         shell: pwsh
         run: |
           msbuild ".\sistema\portatil\BarberBeautyLocal.csproj" /m /p:Configuration=Release /verbosity:minimal
-          if (-not (Test-Path "sistema/portatil/bin/Release/BarberBeauty_SIN_SQL.exe")) { throw "Falta el EXE local." }
+          if (-not (Test-Path "sistema/portatil/bin/Release/BarberBeauty.exe")) { throw "Falta el EXE local." }
       - name: Preparar ZIP portable
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force "paquete-local" | Out-Null
-          Copy-Item "sistema/portatil/bin/Release/BarberBeauty_SIN_SQL.exe" "paquete-local/"
+          Copy-Item "sistema/portatil/bin/Release/BarberBeauty.exe" "paquete-local/"
           Copy-Item "sistema/portatil/README.md" "paquete-local/LEEME_MODO_LOCAL.md"
-          Compress-Archive -Path "paquete-local/*" -DestinationPath "BARBER_BEAUTY_PORTATIL_SIN_SQL.zip" -Force
+          Compress-Archive -Path "paquete-local/*" -DestinationPath "BARBER_BEAUTY_RC1_WINDOWS.zip" -Force
       - name: Publicar artifacts de respaldo
         uses: actions/upload-artifact@v4
         with:
-          name: BARBER_BEAUTY_PORTATIL_SIN_SQL
-          path: BARBER_BEAUTY_PORTATIL_SIN_SQL.zip
-      - name: Actualizar unico ejecutable de la Release RC1
+          name: BARBER_BEAUTY_RC1_WINDOWS
+          path: BARBER_BEAUTY_RC1_WINDOWS.zip
+      - name: Publicar el ZIP RC1 con el nombre definitivo
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "v1.0.0-rc.1" --repo "$env:GITHUB_REPOSITORY" | Out-Null
-          if ($LASTEXITCODE -ne 0) { throw "No existe la Release RC1." }
-          gh release upload "v1.0.0-rc.1" "BARBER_BEAUTY_PORTATIL_SIN_SQL.zip" --clobber --repo "$env:GITHUB_REPOSITORY"
-          if ($LASTEXITCODE -ne 0) { throw "No se pudo actualizar el ZIP." }
+          if ($LASTEXITCODE -ne 0) { throw "No existe la Release oficial RC1." }
+          gh release upload "v1.0.0-rc.1" "BARBER_BEAUTY_RC1_WINDOWS.zip" --clobber --repo "$env:GITHUB_REPOSITORY"
+          if ($LASTEXITCODE -ne 0) { throw "No se pudo publicar el nuevo ZIP." }
+          gh release edit "v1.0.0-rc.1" --repo "$env:GITHUB_REPOSITORY" --notes-file "RELEASE_RC1.md"
+          if ($LASTEXITCODE -ne 0) { throw "No se pudo actualizar la descripcion." }
+          $old = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/v1.0.0-rc.1" --jq '.assets[] | select(.name != "BARBER_BEAUTY_RC1_WINDOWS.zip") | .id'
+          foreach ($id in $old) {
+            if ($id) {
+              gh api --method DELETE "repos/$env:GITHUB_REPOSITORY/releases/assets/$id"
+              if ($LASTEXITCODE -ne 0) { throw "No se pudo retirar el ZIP anterior." }
+            }
+          }
+          $names = gh api "repos/$env:GITHUB_REPOSITORY/releases/tags/v1.0.0-rc.1" --jq '.assets[].name'
+          if (@($names).Count -ne 1 -or $names[0] -ne "BARBER_BEAUTY_RC1_WINDOWS.zip") { throw "La Release debe tener un ZIP unico." }

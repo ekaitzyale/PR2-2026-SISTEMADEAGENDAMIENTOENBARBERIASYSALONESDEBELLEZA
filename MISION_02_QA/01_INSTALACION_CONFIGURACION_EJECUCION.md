@@ -1,6 +1,6 @@
 # 01 — Instalar y ejecutar sin SQL Server
 
-**Descarga oficial:** [BARBER_BEAUTY_PORTATIL_SIN_SQL.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)
+**Descarga oficial:** [BARBER_BEAUTY_RC1_WINDOWS.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_WINDOWS.zip)
 
 ## Requisitos
 - Windows con .NET Framework 4.8.
@@ -8,9 +8,9 @@
 - **No** se necesitan SQL Server, SSMS, contraseñas, scripts SQL ni Visual Studio.
 
 ## Pasos
-1. Descarga `BARBER_BEAUTY_PORTATIL_SIN_SQL.zip`.
+1. Descarga `BARBER_BEAUTY_RC1_WINDOWS.zip`.
 2. En Descargas, haz clic derecho sobre el ZIP y selecciona **Extraer todo**.
-3. En la carpeta extraída, abre `BarberBeauty_SIN_SQL.exe`.
+3. En la carpeta extraída, abre `BarberBeauty.exe`.
 4. Selecciona **Clientes** → **Nuevo registro** y guarda un cliente de prueba.
 5. Registra un profesional, un servicio y una cita.
 6. Cierra y reabre el programa. Comprueba que la información persiste.

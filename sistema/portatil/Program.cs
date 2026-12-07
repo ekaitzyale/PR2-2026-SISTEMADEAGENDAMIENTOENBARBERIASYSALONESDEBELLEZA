@@ -80,7 +80,7 @@ namespace BarberBeautyLocal
         private string Modulo { get { return secciones.SelectedTab == null ? "Clientes" : secciones.SelectedTab.Text; } }
         public Ventana() {
             db = DatosLocales.Leer();
-            Text = "BARBER & BEAUTY — SIN SQL SERVER | Guardado local";
+            Text = "BARBER & BEAUTY — ALMACENAMIENTO LOCAL | Guardado local";
             MinimumSize = new Size(840, 560); Size = new Size(1080, 670);
             StartPosition = FormStartPosition.CenterScreen;
             Font = new Font("Segoe UI", 10);
@@ -94,7 +94,7 @@ namespace BarberBeautyLocal
             root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
             root.RowStyles.Add(new RowStyle(SizeType.Absolute, 37));
             Controls.Add(root);
-            var cabecera = new Label { Dock = DockStyle.Top, Height = 77, Padding = new Padding(20, 12, 0, 0), BackColor = Color.FromArgb(25, 33, 44), ForeColor = oro, Text = "✦  BARBER & BEAUTY   |   MODO LOCAL SIN SQL", Font = new Font("Segoe UI", 19, FontStyle.Bold) };
+            var cabecera = new Label { Dock = DockStyle.Top, Height = 77, Padding = new Padding(20, 12, 0, 0), BackColor = Color.FromArgb(25, 33, 44), ForeColor = oro, Text = "✦  BARBER & BEAUTY   |   MODO LOCAL con almacenamiento local", Font = new Font("Segoe UI", 19, FontStyle.Bold) };
             root.Controls.Add(cabecera, 0, 0);
             var franja = new Panel { Dock = DockStyle.Top, Height = 64, Padding = new Padding(14, 8, 14, 8) };
             root.Controls.Add(franja, 0, 1);

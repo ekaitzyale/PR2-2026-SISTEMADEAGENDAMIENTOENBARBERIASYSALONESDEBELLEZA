@@ -2,9 +2,11 @@
 
 **Versión oficial para Quality Assurance Day: `v1.0.0-rc.1`**
 
-**[Descargar ejecutable: BARBER_BEAUTY_PORTATIL_SIN_SQL.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_PORTATIL_SIN_SQL.zip)**
+**[Descargar ejecutable: BARBER_BEAUTY_RC1_WINDOWS.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_WINDOWS.zip)**
 
-Extrae el ZIP y abre **`BarberBeauty_SIN_SQL.exe`** en Windows con .NET Framework 4.8. No necesita SQL Server ni SSMS.
+**El programa guarda datos de forma persistente en un archivo JSON local; no necesita instalar SQL Server.**
+
+Extrae el ZIP y abre **`BarberBeauty.exe`** en Windows con .NET Framework 4.8. No necesita SQL Server ni SSMS.
 
 ## Funcionalidades disponibles
 - Alta, consulta y edición de clientes, profesionales y servicios.
