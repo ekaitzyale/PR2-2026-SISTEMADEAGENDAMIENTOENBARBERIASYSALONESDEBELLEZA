@@ -112,6 +112,76 @@ BEGIN TRY
         CREATE INDEX IX_CITA_Cliente_Fecha ON dbo.CITA (IdCliente, FechaHoraInicio);
     END
 
+    IF COL_LENGTH(N'dbo.CLIENTE', N'Preferencias') IS NULL
+        ALTER TABLE dbo.CLIENTE ADD Preferencias NVARCHAR(500) NULL;
+
+    IF OBJECT_ID(N'dbo.HORARIO_PROFESIONAL', N'U') IS NULL
+    BEGIN
+        CREATE TABLE dbo.HORARIO_PROFESIONAL (
+            IdProfesional INT NOT NULL REFERENCES dbo.PROFESIONAL(IdProfesional),
+            Dia TINYINT NOT NULL CHECK (Dia BETWEEN 0 AND 6),
+            Apertura TIME(0) NULL,
+            Cierre TIME(0) NULL,
+            DescansoInicio TIME(0) NULL,
+            DescansoFin TIME(0) NULL,
+            PRIMARY KEY (IdProfesional, Dia),
+            CHECK ((Apertura IS NULL AND Cierre IS NULL) OR
+                   (Apertura IS NOT NULL AND Cierre IS NOT NULL AND Apertura < Cierre)),
+            CHECK ((DescansoInicio IS NULL AND DescansoFin IS NULL) OR
+                   (DescansoInicio IS NOT NULL AND DescansoFin IS NOT NULL AND Apertura IS NOT NULL
+                    AND Cierre IS NOT NULL AND Apertura <= DescansoInicio
+                    AND DescansoInicio < DescansoFin AND DescansoFin <= Cierre))
+        );
+    END;
+
+    IF OBJECT_ID(N'dbo.BLOQUEO_AGENDA', N'U') IS NULL
+    BEGIN
+        CREATE TABLE dbo.BLOQUEO_AGENDA (
+            IdBloqueo INT IDENTITY PRIMARY KEY,
+            IdProfesional INT NOT NULL REFERENCES dbo.PROFESIONAL(IdProfesional),
+            Inicio DATETIME2(0) NOT NULL,
+            Fin DATETIME2(0) NOT NULL,
+            Motivo NVARCHAR(100) NOT NULL,
+            CHECK (Inicio < Fin)
+        );
+        CREATE INDEX IX_BLOQUEO_Profesional_Inicio ON dbo.BLOQUEO_AGENDA (IdProfesional, Inicio) INCLUDE (Fin);
+    END;
+
+    IF EXISTS (SELECT 1 FROM sys.check_constraints
+               WHERE parent_object_id = OBJECT_ID(N'dbo.CITA') AND name = N'CK_CITA_Estado'
+                 AND definition NOT LIKE N'%Ausente%')
+        ALTER TABLE dbo.CITA DROP CONSTRAINT CK_CITA_Estado;
+
+    IF OBJECT_ID(N'dbo.CK_CITA_Estado', N'C') IS NULL
+        ALTER TABLE dbo.CITA WITH CHECK ADD CONSTRAINT CK_CITA_Estado
+            CHECK (Estado IN (N'Programada', N'Llegó', N'Atendida', N'Ausente', N'Cancelada'));
+
+    EXEC sys.sp_executesql N'
+        CREATE OR ALTER FUNCTION dbo.TurnoHabilitado
+        (@profesional INT, @inicio DATETIME2(0), @fin DATETIME2(0))
+        RETURNS TABLE AS RETURN
+        (
+            SELECT 1 AS Habilitado
+            WHERE NOT EXISTS (
+                SELECT 1 FROM dbo.HORARIO_PROFESIONAL h
+                CROSS APPLY (VALUES (((DATEDIFF(day, CONVERT(date, ''19000101''), @inicio) % 7) + 7) % 7)) dia(Indice)
+                WHERE h.IdProfesional = @profesional
+                    AND (
+                        (h.Dia = dia.Indice AND (
+                            h.Apertura IS NULL OR CONVERT(time, @inicio) < h.Apertura
+                            OR CONVERT(date, @inicio) <> CONVERT(date, @fin) OR CONVERT(time, @fin) > h.Cierre
+                            OR (h.DescansoInicio < CONVERT(time, @fin) AND h.DescansoFin > CONVERT(time, @inicio))
+                        ))
+                        OR DATEADD(day, ((h.Dia - dia.Indice + 6) % 7) + 1,
+                                   CONVERT(datetime2, CONVERT(date, @inicio))) < @fin
+                    )
+            )
+            AND NOT EXISTS (
+                SELECT 1 FROM dbo.BLOQUEO_AGENDA b
+                WHERE b.IdProfesional = @profesional AND b.Inicio < @fin AND b.Fin > @inicio
+            )
+        );';
+
     COMMIT TRANSACTION;
 END TRY
 BEGIN CATCH

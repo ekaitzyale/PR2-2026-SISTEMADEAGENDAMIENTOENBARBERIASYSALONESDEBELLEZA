@@ -1,12 +1,13 @@
-name: Crear paquete RC1 principal SQL Server
+name: Empaquetar Barber & Beauty para Windows
 on:
   push:
     branches: [main]
+    tags: ['v*-rc.*']
     paths:
       - 'sistema/codigo/**'
       - 'sistema/base-datos/**'
       - 'MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md'
-      - '.github/workflows/publicar-version-oficial-rc1.yml'
+      - '.github/workflows/paquete-windows.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,9 +27,29 @@ jobs:
           Copy-Item "$salida/SistemaAgendamiento.exe", "$salida/SistemaAgendamiento.exe.config" paquete/
           Copy-Item sistema/base-datos/01_Crear_Base_Datos.sql paquete/sql/
           Copy-Item MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md paquete/LEEME_SQL_SERVER.md
-          Compress-Archive -Path paquete/* -DestinationPath BARBER_BEAUTY_RC1_SQL_SERVER.zip
+          Compress-Archive -Path paquete/* -DestinationPath BARBER_BEAUTY_SQL_SERVER.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: BARBER_BEAUTY_RC1_SQL_SERVER
-          path: BARBER_BEAUTY_RC1_SQL_SERVER.zip
+          name: BARBER_BEAUTY_SQL_SERVER
+          path: BARBER_BEAUTY_SQL_SERVER.zip
           if-no-files-found: error
+
+  publicar:
+    if: github.ref_type == 'tag'
+    needs: paquete-sql
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: BARBER_BEAUTY_SQL_SERVER
+      - name: Publicar el ZIP de la etiqueta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          gh release create "$VERSION" BARBER_BEAUTY_SQL_SERVER.zip \
+            --verify-tag --prerelease --title "Barber & Beauty · $VERSION" \
+            --notes "Paquete de Windows con SQL Server. Ejecuta el script SQL incluido antes de abrir la app. El asesor de estilo requiere la variable OPENAI_API_KEY. Consulta el registro de cambios y la guía incluida en el ZIP."
