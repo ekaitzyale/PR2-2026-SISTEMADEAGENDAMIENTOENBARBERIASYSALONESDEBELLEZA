@@ -15,11 +15,11 @@ namespace SistemaAgendamiento.Forms
     // Interfaz creada por código para mantener compatibilidad con .NET Framework 4.8.
     public class FrmMenu : Form
     {
-        private readonly Color fondo = Color.FromArgb(17, 23, 32);
-        private readonly Color panel = Color.FromArgb(27, 35, 46);
-        private readonly Color dorado = Color.FromArgb(214, 179, 113);
-        private readonly Color texto = Color.FromArgb(238, 241, 245);
-        private readonly Color secundario = Color.FromArgb(158, 171, 186);
+        private readonly Color fondo = Estilo.Fondo;
+        private readonly Color panel = Estilo.Superficie;
+        private readonly Color dorado = Estilo.Oro;
+        private readonly Color texto = Estilo.Texto;
+        private readonly Color secundario = Estilo.Secundario;
         private const int LimiteNombre = 100, LimiteTelefono = 20, LimiteCorreo = 120, LimiteEspecialidad = 80;
         private static readonly Regex FormatoTelefono = new Regex(@"^\+?(?:[0-9]|\([0-9]+\))(?:[ .-]*(?:[0-9]|\([0-9]+\)))*$");
         private const string TelefonoSinSeparadoresSql = "REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(Telefono, N' ', N''), N'-', N''), N'.', N''), N'(', N''), N')', N'')";
@@ -36,7 +36,8 @@ namespace SistemaAgendamiento.Forms
         private MonthCalendar calendario;
         private FlowLayoutPanel tarjetasInicio;
         private FlowLayoutPanel accesosInicio;
-        private Label notaInicio;
+        private Panel portadaInicio;
+        private readonly Font fuenteEstado = new Font("Segoe UI", 9, FontStyle.Bold);
         private int versionConsulta;
         private bool cancelando, cambiandoEstado;
 
@@ -50,6 +51,12 @@ namespace SistemaAgendamiento.Forms
             Font = new Font("Segoe UI", 10);
             ConstruirInterfaz();
             Shown += async (s, e) => await MostrarInicio();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            base.Dispose(disposing);
+            if (disposing) fuenteEstado.Dispose();
         }
 
         private Label Etiqueta(string valor, int tamano, Color color, bool negrita = false)
@@ -66,7 +73,7 @@ namespace SistemaAgendamiento.Forms
                 Font = new Font("Segoe UI", 10, FontStyle.Bold), Cursor = Cursors.Hand,
                 Margin = new Padding(0, 5, 10, 5)
             };
-            boton.FlatAppearance.BorderSize = 0;
+            Estilo.Boton(boton, destacado);
             boton.Click += accion;
             return boton;
         }
@@ -74,15 +81,15 @@ namespace SistemaAgendamiento.Forms
         private void ConstruirInterfaz()
         {
             var lateral = new Panel { Dock = DockStyle.Left, Width = 220, BackColor = panel, Padding = new Padding(18, 24, 18, 15) };
-            var marca = new Label { Text = "✦  BARBER & BEAUTY", UseMnemonic = false, Dock = DockStyle.Top, Height = 70, ForeColor = dorado, Font = new Font("Segoe UI", 13, FontStyle.Bold) };
+            var marca = new Label { Text = "Barber & Beauty", UseMnemonic = false, Dock = DockStyle.Top, Height = 70, ForeColor = dorado, Font = Estilo.Titulo(16) };
             navegacion = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true };
-            navegacion.Controls.Add(Boton("⌂   Panel principal", async (s, e) => await MostrarInicio()));
-            navegacion.Controls.Add(Boton("◉   Clientes", async (s, e) => await MostrarModulo("Clientes")));
-            navegacion.Controls.Add(Boton("◈   Profesionales", async (s, e) => await MostrarModulo("Profesionales")));
-            navegacion.Controls.Add(Boton("◇   Servicios", async (s, e) => await MostrarModulo("Servicios")));
-            navegacion.Controls.Add(Boton("▦   Citas y agenda", async (s, e) => await MostrarModulo("Citas")));
-            navegacion.Controls.Add(Boton("↻   Actualizar", async (s, e) => await Actualizar()));
-            navegacion.Controls.Add(Boton("⏻   Salir", (s, e) => Close()));
+            AgregarNavegacion("Inicio", "Panel principal", async (s, e) => await MostrarInicio());
+            AgregarNavegacion("Citas", "Agenda", async (s, e) => await MostrarModulo("Citas"));
+            AgregarNavegacion("Clientes", "Clientes", async (s, e) => await MostrarModulo("Clientes"));
+            AgregarNavegacion("Profesionales", "Profesionales", async (s, e) => await MostrarModulo("Profesionales"));
+            AgregarNavegacion("Servicios", "Servicios", async (s, e) => await MostrarModulo("Servicios"));
+            var salir = Boton("Salir", (s, e) => Close());
+            salir.Dock = DockStyle.Bottom;
             navegacion.Resize += (s, e) =>
             {
                 int ancho = Math.Max(1, navegacion.ClientSize.Width - SystemInformation.VerticalScrollBarWidth);
@@ -93,11 +100,12 @@ namespace SistemaAgendamiento.Forms
                 }
             };
             lateral.Controls.Add(navegacion);
+            lateral.Controls.Add(salir);
             lateral.Controls.Add(marca);
 
             var principal = new Panel { Dock = DockStyle.Fill, Padding = new Padding(26, 24, 26, 20) };
             var encabezado = new Panel { Dock = DockStyle.Top, Height = 100 };
-            titulo = new Label { Dock = DockStyle.Top, Height = 48, ForeColor = texto, Font = new Font("Segoe UI", 23, FontStyle.Bold) };
+            titulo = new Label { Dock = DockStyle.Top, Height = 54, ForeColor = texto, Font = Estilo.Titulo(30) };
             subtitulo = new Label { Dock = DockStyle.Top, Height = 28, ForeColor = secundario, Font = new Font("Segoe UI", 10) };
             encabezado.Controls.Add(subtitulo);
             encabezado.Controls.Add(titulo);
@@ -111,15 +119,27 @@ namespace SistemaAgendamiento.Forms
             Controls.Add(lateral);
         }
 
+        private void AgregarNavegacion(string modulo, string nombre, EventHandler accion)
+        {
+            var boton = Boton(nombre, accion);
+            boton.Tag = modulo;
+            boton.TextAlign = ContentAlignment.MiddleLeft;
+            boton.Padding = new Padding(14, 0, 0, 0);
+            boton.Margin = new Padding(0, 5, 0, 5);
+            navegacion.Controls.Add(boton);
+        }
+
         private void Encabezado(string nombre, string descripcion)
         {
             moduloActual = nombre;
-            titulo.Text = nombre == "Inicio" ? "Panel principal" : nombre;
+            titulo.Text = nombre == "Inicio" ? "Panel principal" : nombre == "Citas" ? "Agenda" : nombre;
+            foreach (Button boton in navegacion.Controls)
+                Estilo.Boton(boton, Equals(boton.Tag, nombre));
             subtitulo.Text = descripcion;
             while (contenido.Controls.Count > 0) contenido.Controls[0].Dispose();
             tarjetasInicio = null;
             accesosInicio = null;
-            notaInicio = null;
+            portadaInicio = null;
             tabla = null;
             calendario = null;
             buscarCliente = null;
@@ -128,10 +148,11 @@ namespace SistemaAgendamiento.Forms
 
         private Panel Tarjeta(string encabezado, out Label numero)
         {
-            var tarjeta = new Panel { Width = 235, Height = 130, BackColor = panel, Margin = new Padding(0, 0, 16, 16), Padding = new Padding(18) };
+            var tarjeta = new Estilo.Portada { Width = 235, Height = 130, Margin = new Padding(0, 0, 16, 16), Padding = new Padding(18) };
             var etiqueta = Etiqueta(encabezado, 11, secundario);
             etiqueta.Dock = DockStyle.Top;
-            numero = Etiqueta("—", 25, dorado, true);
+            numero = Etiqueta("—", 25, dorado);
+            numero.Font = Estilo.Titulo(25);
             numero.Dock = DockStyle.Bottom;
             tarjeta.Controls.Add(numero);
             tarjeta.Controls.Add(etiqueta);
@@ -140,8 +161,23 @@ namespace SistemaAgendamiento.Forms
 
         private async Task MostrarInicio()
         {
-            Encabezado("Inicio", "Resumen de tu negocio y acceso rápido a las operaciones");
+            Encabezado("Inicio", DateTime.Today.ToString("D"));
             var disposicion = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true };
+            portadaInicio = new Estilo.Portada { Height = 135, Margin = new Padding(0, 0, 0, 18) };
+            var tituloPortada = new Label
+            {
+                Text = "Tu agenda, al día", Font = Estilo.Titulo(25), ForeColor = texto,
+                BackColor = Color.Transparent, Bounds = new Rectangle(20, 14, 390, 50)
+            };
+            var nuevaCita = Boton("+ Nueva cita", async (s, e) =>
+            {
+                await MostrarModulo("Citas");
+                if (!IsDisposed && moduloActual == "Citas") await AbrirCita();
+            }, true);
+            nuevaCita.Location = new Point(22, 74);
+            portadaInicio.Controls.Add(tituloPortada);
+            portadaInicio.Controls.Add(nuevaCita);
+            disposicion.Controls.Add(portadaInicio);
             var tarjetas = new FlowLayoutPanel { AutoSize = false, WrapContents = true };
             tarjetasInicio = tarjetas;
             string[] nombres = { "Clientes registrados", "Profesionales activos", "Servicios activos", "Citas programadas" };
@@ -149,14 +185,11 @@ namespace SistemaAgendamiento.Forms
             for (int i = 0; i < nombres.Length; i++)
                 tarjetas.Controls.Add(Tarjeta(nombres[i], out indicadores[i]));
             disposicion.Controls.Add(tarjetas);
-            disposicion.Controls.Add(Etiqueta("ACCESOS RÁPIDOS", 12, dorado, true));
             var accesos = new FlowLayoutPanel { Height = 65 };
             accesosInicio = accesos;
-            accesos.Controls.Add(Boton("Ver clientes", async (s, e) => await MostrarModulo("Clientes"), true));
-            accesos.Controls.Add(Boton("Ver agenda", async (s, e) => await MostrarModulo("Citas"), true));
+            accesos.Controls.Add(Boton("Ver clientes", async (s, e) => await MostrarModulo("Clientes")));
+            accesos.Controls.Add(Boton("Ver agenda", async (s, e) => await MostrarModulo("Citas")));
             disposicion.Controls.Add(accesos);
-            notaInicio = Etiqueta("Gestiona tus clientes, servicios y reservas en tiempo real. Las citas incluyen validación de horarios para evitar conflictos.", 10, secundario);
-            disposicion.Controls.Add(notaInicio);
             contenido.Controls.Add(disposicion);
             AjustarTarjetas(this, EventArgs.Empty);
             estado.Text = "Consultando indicadores…";
@@ -184,10 +217,10 @@ namespace SistemaAgendamiento.Forms
         {
             if (moduloActual != "Inicio" || tarjetasInicio == null || tarjetasInicio.IsDisposed) return;
             int ancho = Math.Max(1, contenido.ClientSize.Width - SystemInformation.VerticalScrollBarWidth - 12);
+            portadaInicio.Width = ancho;
             tarjetasInicio.Width = ancho;
             accesosInicio.Width = ancho;
-            notaInicio.MaximumSize = new Size(ancho, 0);
-            int columnas = ancho >= 990 ? 4 : ancho >= 740 ? 3 : ancho >= 420 ? 2 : 1;
+            int columnas = ancho >= 840 ? 4 : ancho >= 420 ? 2 : 1;
             int anchoTarjeta = Math.Max(1, ancho / columnas - 17);
             int altoTarjeta = columnas <= 2 ? 108 : 130;
             foreach (Control control in tarjetasInicio.Controls)
@@ -210,7 +243,7 @@ namespace SistemaAgendamiento.Forms
         private Button BotonBarra(string nombre, EventHandler accion, bool destacado = false)
         {
             var boton = Boton(nombre, accion, destacado);
-            boton.Width = TextRenderer.MeasureText(nombre, boton.Font).Width + 18;
+            boton.Width = TextRenderer.MeasureText(nombre, boton.Font).Width + 26;
             return boton;
         }
 
@@ -334,20 +367,21 @@ namespace SistemaAgendamiento.Forms
                 ReadOnly = true, AllowUserToAddRows = false, AllowUserToDeleteRows = false,
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect, MultiSelect = false,
                 RowHeadersVisible = false, EnableHeadersVisualStyles = false,
-                ColumnHeadersHeight = 46, RowTemplate = { Height = 42 },
+                ColumnHeadersHeight = 48, RowTemplate = { Height = 48 },
+                ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single,
                 AllowUserToResizeRows = false, AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None,
                 CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal,
-                AlternatingRowsDefaultCellStyle = { BackColor = Color.FromArgb(34, 43, 55), ForeColor = texto, SelectionBackColor = Color.FromArgb(67, 82, 97), SelectionForeColor = Color.White },
-                GridColor = fondo, ForeColor = texto, DefaultCellStyle = { BackColor = panel, ForeColor = texto, SelectionBackColor = Color.FromArgb(67, 82, 97), SelectionForeColor = Color.White },
-                ColumnHeadersDefaultCellStyle = { BackColor = fondo, ForeColor = dorado, Font = new Font("Segoe UI", 10, FontStyle.Bold) }
+                AlternatingRowsDefaultCellStyle = { BackColor = Estilo.Elevado, ForeColor = texto, SelectionBackColor = Estilo.Seleccion, SelectionForeColor = Color.White },
+                GridColor = Estilo.Linea, ForeColor = texto, DefaultCellStyle = { Padding = new Padding(7, 0, 5, 0), BackColor = panel, ForeColor = texto, SelectionBackColor = Estilo.Seleccion, SelectionForeColor = Color.White },
+                ColumnHeadersDefaultCellStyle = { Padding = new Padding(7, 0, 5, 0), BackColor = fondo, ForeColor = dorado, Font = new Font("Segoe UI", 10, FontStyle.Bold) }
             };
             tabla.CellFormatting += (s, e) =>
             {
                 if (s != tabla || moduloActual != "Citas" || e.RowIndex < 0 || e.ColumnIndex < 0) return;
                 if (tabla.Columns[e.ColumnIndex].Name != "Estado" || e.Value == null) return;
                 string valor = Convert.ToString(e.Value);
-                e.CellStyle.Font = new Font("Segoe UI", 9, FontStyle.Bold);
-                e.CellStyle.ForeColor = valor == "Programada" ? Color.FromArgb(114, 220, 175) : valor == "Cancelada" ? Color.FromArgb(246, 150, 150) : dorado;
+                e.CellStyle.Font = fuenteEstado;
+                e.CellStyle.ForeColor = valor == "Programada" ? Color.FromArgb(166, 214, 182) : valor == "Cancelada" ? Color.FromArgb(241, 169, 158) : dorado;
             };
             distribucion.Controls.Add(tabla, 0, esAgenda ? 3 : 1);
             if (esAgenda) AgregarCalendario(distribucion, barra, filtros);
@@ -458,7 +492,7 @@ namespace SistemaAgendamiento.Forms
                 if (esAgenda)
                 {
                     if (calendario.SelectionStart.Date != dia) calendario.SetDate(dia);
-                    fechaAgenda.Text = "AGENDA DEL " + dia.ToString("dddd, dd MMMM yyyy").ToUpperInvariant();
+                    fechaAgenda.Text = dia.ToString("D");
                 }
                 estado.Text = datos.Rows.Count + (esAgenda ? " cita(s) para la fecha seleccionada." : " registro(s) encontrados.");
             }
@@ -563,27 +597,35 @@ namespace SistemaAgendamiento.Forms
             using (var dialogo = new Form())
             {
                 dialogo.Text = (original == null ? "Nuevo registro" : "Editar registro") + " · " + modulo;
-                dialogo.Size = new Size(470, 180 + campos.Length * 62);
+                dialogo.ClientSize = new Size(470, 157 + campos.Length * 62);
                 dialogo.MinimumSize = dialogo.Size;
                 dialogo.MaximumSize = dialogo.Size;
                 dialogo.StartPosition = FormStartPosition.CenterParent;
                 dialogo.BackColor = fondo;
                 dialogo.ForeColor = texto;
                 dialogo.FormBorderStyle = FormBorderStyle.FixedDialog;
+                dialogo.Font = Font;
                 dialogo.MaximizeBox = false;
                 dialogo.MinimizeBox = false;
+                dialogo.Controls.Add(new Label
+                {
+                    Text = dialogo.Text, ForeColor = dorado, Font = Estilo.Titulo(19),
+                    Bounds = new Rectangle(26, 18, 420, 42)
+                });
                 var entradas = new List<TextBox>();
                 for (int i = 0; i < campos.Length; i++)
                 {
-                    var etiqueta = new Label { Text = campos[i], Location = new Point(26, 22 + i * 62), AutoSize = true, ForeColor = texto };
-                    var entrada = new EntradaConLimite { Location = new Point(26, 45 + i * 62), Width = 405, MaxLength = limites[i] };
+                    var etiqueta = new Label { Text = campos[i], Location = new Point(26, 73 + i * 62), AutoSize = true, ForeColor = texto };
+                    var entrada = new EntradaConLimite { Location = new Point(26, 97 + i * 62), Width = 405, MaxLength = limites[i] };
+                    Estilo.Campo(entrada);
+                    entrada.AccessibleName = campos[i];
                     if (original != null) entrada.Text = Convert.ToString(original[columnas[i]]);
                     entradas.Add(entrada);
                     dialogo.Controls.Add(etiqueta);
                     dialogo.Controls.Add(entrada);
                 }
                 var guardar = Boton("Guardar registro", (s, e) => { }, true);
-                guardar.Location = new Point(26, 55 + campos.Length * 62);
+                guardar.Location = new Point(26, 86 + campos.Length * 62);
                 bool guardando = false;
                 dialogo.FormClosing += (s, e) => { if (guardando) e.Cancel = true; };
                 guardar.Click += async (s, e) =>
@@ -604,7 +646,11 @@ namespace SistemaAgendamiento.Forms
                     }
                     if (guardado) dialogo.DialogResult = DialogResult.OK;
                 };
+                var volver = Boton("Volver", (s, e) => dialogo.DialogResult = DialogResult.Cancel);
+                volver.Bounds = new Rectangle(220, guardar.Top, 100, guardar.Height);
+                dialogo.Controls.Add(volver);
                 dialogo.Controls.Add(guardar);
+                dialogo.CancelButton = volver;
                 dialogo.AcceptButton = guardar;
                 if (dialogo.ShowDialog(this) == DialogResult.OK) await CargarTabla();
             }

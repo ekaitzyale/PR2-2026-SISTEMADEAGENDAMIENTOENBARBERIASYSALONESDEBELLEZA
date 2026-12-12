@@ -39,6 +39,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="Forms\Estilo.cs" />
     <Compile Include="Forms\FrmMenu.cs"><SubType>Form</SubType></Compile>
     <Compile Include="Forms\FrmCita.cs"><SubType>Form</SubType></Compile>
     <Compile Include="Forms\FrmBienvenida.cs"><SubType>Form</SubType></Compile>
