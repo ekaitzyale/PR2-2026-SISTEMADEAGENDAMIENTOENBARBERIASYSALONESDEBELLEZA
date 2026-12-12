@@ -1,11 +1,25 @@
-# BARBER & BEAUTY — Sistema de agendamiento
+# Barber & Beauty
 
-Aplicación académica para gestionar clientes, profesionales, servicios y citas de barberías y salones de belleza. Equipo Virus · UNIFRANZ.
+Sistema de escritorio para gestionar citas de barberías y salones de belleza. Equipo Virus · UNIFRANZ.
 
-La entrega oficial de RC1 usa **C#, Windows Forms, .NET Framework 4.8, ADO.NET y SQL Server**. Para preparar la base desde el repositorio, ejecuta [`01_Crear_Base_Datos.sql`](sistema/base-datos/01_Crear_Base_Datos.sql) en SQL Server y abre `SistemaAgendamiento.exe` con la conexión configurada. El ZIP oficial incluye el mismo script y la guía de instalación.
+- **Agenda diaria por profesional** con reservas desde los huecos libres, estados de atención y resumen de hoy.
+- **Clientes** con historial, preferencias, repetición de reservas y confirmaciones por WhatsApp.
+- **Horarios y descansos** con jornada semanal, almuerzos recurrentes y bloqueos por fecha.
+- **Asesor de estilo** que sugiere cortes y diseños a partir de una foto, con autorización del cliente.
 
-- [Descargar BARBER_BEAUTY_RC1_SQL_SERVER.zip](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.1/BARBER_BEAUTY_RC1_SQL_SERVER.zip)
-- [Instalación SQL Server](MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md) y [compilación](MISION_02_QA/02_EJECUTABLE_Y_COMPILACION.md)
-- [Guía de QA](MISION_02_QA/README.md) y [plan de 47 pruebas](pruebas/casos-prueba/PLAN_DE_PRUEBAS.md)
-- [Informe y procedencia de RC1](RELEASE_RC1.md)
-- [Modelo de datos](documentacion/modelo-de-datos.md) y [requisitos](documentacion/requisitos/REQUISITOS_Y_ALCANCE.md)
+## Instalación
+
+[Descargar RC2 para Windows](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_SQL_SERVER.zip)
+
+Requiere Windows, .NET Framework 4.8 y SQL Server 2016 SP1 o posterior. Extrae el ZIP, ejecuta el script SQL incluido para instalar o actualizar la base y configura la conexión en `SistemaAgendamiento.exe.config`. Para usar el asesor, define `OPENAI_API_KEY` en Windows.
+
+[Guía de instalación y configuración](MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md) · [Compilar desde el código](MISION_02_QA/02_EJECUTABLE_Y_COMPILACION.md)
+
+## Repositorio
+
+| Sección | Contenido |
+|---|---|
+| [Sistema](sistema/README.md) | Solución de Windows Forms y script de SQL Server |
+| [Documentación](documentacion/README.md) | Modelo de datos, requisitos e informes |
+| [Pruebas](pruebas/README.md) | Casos y evidencias de evaluación |
+| [Registro de cambios](CHANGELOG.md) | Versiones y cambios principales |

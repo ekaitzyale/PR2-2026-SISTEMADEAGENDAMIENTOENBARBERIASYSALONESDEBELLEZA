@@ -51,10 +51,5 @@
     <Compile Include="Datos\ConexionBD.cs" />
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="Forms\FrmBienvenida.resx">
-      <DependentUpon>FrmBienvenida.cs</DependentUpon>
-    </EmbeddedResource>
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

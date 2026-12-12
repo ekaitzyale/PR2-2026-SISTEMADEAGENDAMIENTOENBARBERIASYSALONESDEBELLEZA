@@ -2,7 +2,7 @@
 
 **Base de datos:** SistemaAgendamiento  
 **Motor:** Microsoft SQL Server  
-**Esquema vigente en el repositorio:** cuatro tablas.  
+**Esquema vigente en el repositorio:** seis tablas.  
 **Fuente:** [script de instalación y actualización](../sistema/base-datos/01_Crear_Base_Datos.sql).
 
 ## 1. Entidades
@@ -13,6 +13,8 @@
 | PROFESIONAL | IdProfesional | Datos de barberos y estilistas |
 | SERVICIO | IdServicio | Catálogo de servicios, duración y precio |
 | CITA | IdCita | Reserva de un cliente con un profesional |
+| HORARIO_PROFESIONAL | IdProfesional, Dia | Jornada y descanso semanal por profesional |
+| BLOQUEO_AGENDA | IdBloqueo | Intervalo bloqueado por una fecha o ausencia |
 
 ## 2. Campos principales
 
@@ -21,6 +23,7 @@
 - `Nombre`: NVARCHAR(100), obligatorio.
 - `Telefono`: NVARCHAR(20), obligatorio.
 - `Email`: NVARCHAR(120), opcional.
+- `Preferencias`: NVARCHAR(500), opcional.
 
 ### PROFESIONAL
 - `IdProfesional`: INT, identidad y clave primaria.
@@ -38,7 +41,7 @@
 ### CITA
 - `IdCita`: INT, identidad y clave primaria.
 - `FechaHoraInicio` y `FechaHoraFin`: DATETIME2, obligatorias.
-- `Estado`: Programada, Atendida o Cancelada.
+- `Estado`: Programada, Llegó, Atendida, Ausente o Cancelada.
 - `IdCliente`: clave foránea hacia CLIENTE.
 - `IdProfesional`: clave foránea hacia PROFESIONAL.
 - `IdServicio`: INT, clave foránea anulable hacia SERVICIO.
@@ -48,17 +51,18 @@
 
 - CLIENTE 1:N CITA.
 - PROFESIONAL 1:N CITA.
+- PROFESIONAL 1:N HORARIO_PROFESIONAL y 1:N BLOQUEO_AGENDA.
 - SERVICIO 1:N CITA. Cada cita admite como máximo un servicio.
 
 ## 4. Citas anteriores a la migración
 
-La migración conserva las citas existentes con `IdServicio = NULL`. La agenda puede listarlas y el formulario exige seleccionar un servicio antes de guardar una edición. Las citas nuevas requieren un servicio activo. La alternativa histórica con `DETALLE_CITA` y `FACTURA` se conserva en [la rama de diseño auditada](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/cd9c6e1de1719c64973292a54ec96971c0132e86/sistema/base-datos/01_Crear_Base_Datos.sql).
+La migración conserva las citas existentes con `IdServicio = NULL`. La agenda puede listarlas y el formulario permite corregir la cita en su turno original. Al reprogramarla se debe seleccionar un servicio activo. Las citas nuevas requieren un servicio activo. La alternativa histórica con `DETALLE_CITA` y `FACTURA` se conserva en [la rama de diseño auditada](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/cd9c6e1de1719c64973292a54ec96971c0132e86/sistema/base-datos/01_Crear_Base_Datos.sql).
 
 ## 5. Integridad
 
 - Las claves foráneas impiden referencias a clientes, profesionales o servicios inexistentes.
 - La fecha final debe ser posterior a la fecha inicial.
-- El estado solo puede ser Programada, Atendida o Cancelada.
+- El estado solo puede ser Programada, Llegó, Atendida, Ausente o Cancelada.
 - La duración del servicio debe ser positiva y su precio no negativo.
 
 ## 6. Regla de disponibilidad
@@ -67,7 +71,7 @@ Para un mismo profesional existe solapamiento cuando:
 
 `inicioNuevo < finExistente AND finNuevo > inicioExistente`
 
-Las citas canceladas liberan el horario. `FrmCita` comprueba el cruce y guarda dentro de una transacción serializable con bloqueo por profesional. En una edición excluye la propia cita.
+Las citas canceladas y las ausencias liberan el horario. `dbo.TurnoHabilitado` comprueba la jornada, los descansos y los bloqueos por fecha. `FrmCita` comprueba el cruce y guarda dentro de una transacción serializable con bloqueo por profesional. En una edición excluye la propia cita.
 
 ## 7. Inicialización
 

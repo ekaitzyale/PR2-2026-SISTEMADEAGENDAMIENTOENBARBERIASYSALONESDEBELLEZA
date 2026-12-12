@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## v1.0.0-rc.2
+
+- Interfaz renovada con navegación, panel principal, agenda y formularios rediseñados.
+- Agenda visual por profesional, resumen de hoy, estados de atención y confirmaciones por WhatsApp.
+- Historial y preferencias de clientes, con opción de repetir una reserva.
+- Horarios semanales, descansos recurrentes y bloqueos por fecha.
+- Asesor de cortes y diseños por foto con OpenAI.
+- Protección frente a ediciones simultáneas de una cita y conservación de su turno al corregir datos de un catálogo inactivo.
+
 ## v1.0.0-rc.1
 
 - Se distribuye un único ejecutable oficial en Windows Forms sobre .NET Framework 4.8, con ADO.NET y SQL Server.
