@@ -1,0 +1,60 @@
+PASS CP05 guardado
+PASS CP06 solapamiento
+PASS CP07 distinto profesional
+PASS CP08 consecutiva
+PASS CP09 intervalo cancelado
+PASS CP11 lectura en otra conexion
+PASS CP22 escritura y solapamiento medianoche
+PASS CP32 profesional inactivo al persistir
+PASS CP32 servicio inactivo al persistir
+PASS CP17 dos conexiones concurrentes de persistencia
+PASS CP10 reprogramacion a ocupado
+PASS edicion obsoleta rechazada
+PASS edicion concurrente preservada
+PASS estado rechazado desde el detalle desactualizado
+PASS estado guardado desde detalle vigente
+PASS comparación de estado admite observación y servicio en su representación SQL
+PASS bloqueo rechazado y cita afectada identificada
+PASS rechazo no crea bloqueo ni altera cita
+PASS bloqueo previo impide reserva
+PASS límite exacto del bloqueo permite cita
+PASS carrera reserva-bloqueo 1
+PASS carrera reserva-bloqueo 2
+PASS carrera reserva-bloqueo 3
+PASS carrera reserva-bloqueo 4
+PASS carrera reserva-bloqueo 5
+PASS asesor desactivado sin API key aun con foto y consentimiento
+PASS WinForms carga Clientes sin API key
+PASS WinForms carga Profesionales sin API key
+PASS WinForms carga Servicios sin API key
+PASS WinForms carga Citas sin API key
+PASS CP22 agenda incluye cita comenzada ayer
+PASS CP01 CP13 alta con caracteres literales y teléfono internacional
+PASS CP24 teléfono guardado íntegro
+PASS CP02 nombre vacío rechazado con aviso
+PASS CP24 letras rechazadas con aviso
+PASS CP24 símbolo inválido rechazado con aviso
+PASS H02 correo inválido
+PASS CP20 límite de nombre cliente
+PASS CP25 coincidencia declinada
+PASS CP25 confirmación permite coincidencia y teléfono compartido
+PASS CP26 búsqueda '_%' devuelve 2
+PASS CP26 búsqueda '[teléfono ficticio omitido]' devuelve 3
+PASS CP26 búsqueda 'sin-coincidencia-qa' devuelve 0
+PASS CP26 búsqueda '' devuelve 5
+PASS CP27 modifica cliente conserva ID
+PASS CP28 edición de cliente obsoleta
+PASS H03 alta de profesional
+PASS H04 especialidad vacía
+PASS CP29 edición de profesional
+PASS CP03 alta de servicio
+PASS CP04 duración cero y negativa
+PASS H05 precio negativo
+PASS CP30 cambio de precio y duración
+PASS CP31 declina Profesionales
+PASS CP31 desactiva Profesionales
+PASS CP31 reactiva Profesionales
+PASS CP31 declina Servicios
+PASS CP31 desactiva Servicios
+PASS CP31 reactiva Servicios
+Base temporal retirada

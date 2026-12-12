@@ -1,0 +1,8 @@
+HorarioQA.exe Error: 0 : No se pudieron abrir los horarios. System.NullReferenceException: Referencia a objeto no establecida como instancia de un objeto.
+   en SistemaAgendamiento.Forms.FrmMenu.<>c__DisplayClass83_0.<<AbrirHorarios>g__RecargarBloqueos|4>d.MoveNext() en [ruta-temporal]\\sistema\codigo\SistemaAgendamiento\Forms\FrmMenu.Fichas.cs:línea 228
+--- Fin del seguimiento de la pila de la ubicación anterior donde se produjo la excepción ---
+   en System.Runtime.ExceptionServices.ExceptionDispatchInfo.Throw()
+   en System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)
+   en SistemaAgendamiento.Forms.FrmMenu.<AbrirHorarios>d__83.MoveNext() en [ruta-temporal]\\sistema\codigo\SistemaAgendamiento\Forms\FrmMenu.Fichas.cs:línea 233
+PASS reproducción acfe787: diálogo no abre
+Base temporal retirada

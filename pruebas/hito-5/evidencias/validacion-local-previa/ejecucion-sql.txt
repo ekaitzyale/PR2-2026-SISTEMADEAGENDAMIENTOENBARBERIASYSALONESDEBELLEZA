@@ -1,0 +1,2 @@
+PASS CP16 migración desde esquema sin IdServicio, segunda ejecución y cita preservada
+Base temporal retirada

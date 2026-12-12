@@ -1,0 +1,95 @@
+Paquete b235bfe. Único cambio en la copia SQL: nombre de la base de ensayo.
+Primera ejecución:
+Changed database context to 'Hito5QA_b235bfe_Limpia'.
+Tabla
+-----
+BLOQUEO_AGENDA
+CITA
+CLIENTE
+HORARIO_PROFESIONAL
+PROFESIONAL
+SERVICIO
+
+(6 rows affected)
+COLUMN_NAME DATA_TYPE IS_NULLABLE
+----------- --------- -----------
+IdCita int NO
+FechaHoraInicio datetime2 NO
+FechaHoraFin datetime2 NO
+Estado nvarchar NO
+IdCliente int NO
+IdProfesional int NO
+Observacion nvarchar YES
+IdServicio int YES
+
+(8 rows affected)
+BaseEnsayo
+----------
+Hito5QA_b235bfe_Limpia
+Tabla
+-----
+BLOQUEO_AGENDA
+CITA
+CLIENTE
+HORARIO_PROFESIONAL
+PROFESIONAL
+SERVICIO
+FKs
+---
+5
+Funcion
+-------
+0
+Clientes
+--------
+0
+DBCC execution completed. If DBCC printed error messages, contact your system administrator.
+
+(1 rows affected)
+Segunda ejecución:
+Changed database context to 'Hito5QA_b235bfe_Limpia'.
+Tabla
+-----
+BLOQUEO_AGENDA
+CITA
+CLIENTE
+HORARIO_PROFESIONAL
+PROFESIONAL
+SERVICIO
+
+(6 rows affected)
+COLUMN_NAME DATA_TYPE IS_NULLABLE
+----------- --------- -----------
+IdCita int NO
+FechaHoraInicio datetime2 NO
+FechaHoraFin datetime2 NO
+Estado nvarchar NO
+IdCliente int NO
+IdProfesional int NO
+Observacion nvarchar YES
+IdServicio int YES
+
+(8 rows affected)
+BaseEnsayo
+----------
+Hito5QA_b235bfe_Limpia
+Tabla
+-----
+BLOQUEO_AGENDA
+CITA
+CLIENTE
+HORARIO_PROFESIONAL
+PROFESIONAL
+SERVICIO
+FKs
+---
+5
+Funcion
+-------
+0
+Clientes
+--------
+1
+DBCC execution completed. If DBCC printed error messages, contact your system administrator.
+Fila ficticia conservada sin duplicación
+Aprobada la instalación y reejecución en SQL Server.

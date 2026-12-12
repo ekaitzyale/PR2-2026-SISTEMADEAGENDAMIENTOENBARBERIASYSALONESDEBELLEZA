@@ -1,0 +1,21 @@
+PASS profesional con jornada: precarga horario registrado
+PASS profesional con descanso y bloqueo: datos y formato cargados
+PASS apertura con datos
+PASS sin jornada y sin bloqueos: grilla vacía con columnas listas
+PASS guardado de jornada confirmado
+PASS alta de horario y descanso persistida
+PASS guardado de jornada confirmado
+PASS volver al día recarga el horario y descanso editados
+PASS descanso editado afecta disponibilidad
+PASS guardado de jornada confirmado
+PASS quitar descanso persiste valores nulos
+PASS crear bloqueo persiste y recarga inmediatamente
+PASS quitar bloqueo confirmado recarga la grilla vacía
+PASS rechazo muestra la cita vigente y conserva cita y grilla sin cambios
+PASS apertura y operaciones sin datos iniciales
+PASS reapertura conserva la jornada editada y cero bloqueos
+PASS reapertura de Horarios y descansos
+PASS regresión ficha e historial con cita visible
+PASS regresión apertura ficha
+PASS regresión agenda visual genera columnas y franjas
+Base temporal retirada

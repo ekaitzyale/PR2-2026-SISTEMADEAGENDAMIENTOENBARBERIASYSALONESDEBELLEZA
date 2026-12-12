@@ -1,0 +1,7 @@
+Migración y reejecución sobre la restauración aislada del respaldo de cuatro tablas.
+Los conteos de las cuatro tablas originales coincidieron antes y después.
+IX_BLOQUEO_Profesional_Inicio
+IX_CITA_Cliente_Fecha
+IX_CITA_Profesional_Fecha
+DBCC execution completed. If DBCC printed error messages, contact your system administrator.
+Migración, reejecución e integridad SQL aprobadas.

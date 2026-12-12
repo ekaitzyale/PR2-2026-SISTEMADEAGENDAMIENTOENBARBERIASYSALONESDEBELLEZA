@@ -1,0 +1,43 @@
+PASS CP05 guardado
+PASS CP06 solapamiento
+PASS CP07 distinto profesional
+PASS CP08 consecutiva
+PASS CP09 intervalo cancelado
+PASS CP11 lectura en otra conexion
+PASS CP22 escritura y solapamiento medianoche
+PASS CP32 profesional inactivo al persistir
+PASS CP32 servicio inactivo al persistir
+PASS CP17 dos conexiones concurrentes de persistencia
+PASS CP10 reprogramacion a ocupado
+PASS edicion obsoleta rechazada
+PASS edicion concurrente preservada
+PASS estado rechazado desde el detalle desactualizado
+PASS estado guardado desde detalle vigente
+PASS comparación de estado admite observación y servicio en su representación SQL
+PASS bloqueo rechazado y cita afectada identificada
+PASS rechazo no crea bloqueo ni altera cita
+PASS bloqueo previo impide reserva
+PASS límite exacto del bloqueo permite cita
+PASS carrera reserva-bloqueo 1
+PASS carrera reserva-bloqueo 2
+PASS carrera reserva-bloqueo 3
+PASS carrera reserva-bloqueo 4
+PASS carrera reserva-bloqueo 5
+PASS asesor desactivado sin API key aun con foto y consentimiento
+PASS WinForms carga Clientes sin API key
+PASS WinForms carga Profesionales sin API key
+PASS WinForms carga Servicios sin API key
+PASS WinForms carga Citas sin API key
+PASS CP22 agenda incluye cita comenzada ayer
+PASS CP18 fecha sincroniza calendario
+PASS CP18 filtro profesional limita resultados
+PASS RC2 grilla visual poblada
+OBS agenda render 990x650 DPI 96 pantalla {X=0,Y=0,Width=1536,Height=960}
+OBS agenda render 1180x740 DPI 96 pantalla {X=0,Y=0,Width=1536,Height=960}
+OBS agenda render 1366x768 DPI 96 pantalla {X=0,Y=0,Width=1536,Height=960}
+PASS H01 bienvenida abre y cierra automáticamente
+PASS RC2 cita termina al iniciar descanso
+PASS RC2 rechazo por descanso
+PASS RC2 rechazo fuera de jornada
+PASS H11 SQL rechaza referencia inexistente
+Base temporal retirada

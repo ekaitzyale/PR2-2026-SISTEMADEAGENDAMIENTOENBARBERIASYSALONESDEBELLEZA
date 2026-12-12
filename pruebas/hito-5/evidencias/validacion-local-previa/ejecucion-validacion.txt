@@ -1,0 +1,34 @@
+PASS CP05 guardado
+PASS CP06 solapamiento
+PASS CP07 distinto profesional
+PASS CP08 consecutiva
+PASS CP09 intervalo cancelado
+PASS CP11 lectura en otra conexion
+PASS CP22 escritura y solapamiento medianoche
+PASS CP32 profesional inactivo al persistir
+PASS CP32 servicio inactivo al persistir
+PASS CP17 dos conexiones concurrentes de persistencia
+PASS CP10 reprogramacion a ocupado
+PASS edicion obsoleta rechazada
+PASS edicion concurrente preservada
+PASS estado rechazado desde el detalle desactualizado
+PASS estado guardado desde detalle vigente
+PASS comparaci�n de estado admite observaci�n y servicio en su representaci�n SQL
+PASS bloqueo rechazado y cita afectada identificada
+PASS rechazo no crea bloqueo ni altera cita
+PASS bloqueo previo impide reserva
+PASS l�mite exacto del bloqueo permite cita
+PASS carrera reserva-bloqueo 1
+PASS carrera reserva-bloqueo 2
+PASS carrera reserva-bloqueo 3
+PASS carrera reserva-bloqueo 4
+PASS carrera reserva-bloqueo 5
+PASS asesor desactivado sin API key aun con foto y consentimiento
+PASS WinForms carga Clientes sin API key
+PASS WinForms carga Profesionales sin API key
+PASS WinForms carga Servicios sin API key
+PASS WinForms carga Citas sin API key
+PASS CP22 agenda incluye cita comenzada ayer
+PASS CP01 CP13 alta con caracteres literales y tel�fono internacional
+PASS CP24 tel�fono guardado �ntegro
+Base temporal retirada

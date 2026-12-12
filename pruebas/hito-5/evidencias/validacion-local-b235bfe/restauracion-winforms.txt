@@ -1,0 +1,2 @@
+Lectura de agenda WinForms del binario b235bfe sobre la restauración temporal después de migrarla.
+Listado cargado sin exportar registros.

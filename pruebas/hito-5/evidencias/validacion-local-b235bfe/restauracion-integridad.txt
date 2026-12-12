@@ -1,0 +1,13 @@
+Restauración del respaldo principal anterior a RC2 en archivos exclusivos de ensayo.
+The backup set on file 1 is valid.
+Processed 592 pages for database 'Hito5QA_b235bfe_Restaurada', file 'SistemaAgendamiento' on file 1.
+Processed 1 pages for database 'Hito5QA_b235bfe_Restaurada', file 'SistemaAgendamiento_log' on file 1.
+RESTORE DATABASE successfully processed 593 pages in 0.025 seconds (185.058 MB/sec).
+TablaRestaurada
+---------------
+CITA
+CLIENTE
+PROFESIONAL
+SERVICIO
+DBCC execution completed. If DBCC printed error messages, contact your system administrator.
+Aprobada la restauración e integridad SQL del respaldo anterior a RC2.

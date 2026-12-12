@@ -1,0 +1,3 @@
+name type_desc
+---- ---------
+TurnoHabilitado SQL_INLINE_TABLE_VALUED_FUNCTION

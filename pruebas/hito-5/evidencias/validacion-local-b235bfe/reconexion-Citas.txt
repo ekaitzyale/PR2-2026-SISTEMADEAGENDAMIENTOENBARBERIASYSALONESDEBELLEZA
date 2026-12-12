@@ -1,0 +1,5 @@
+Inicial: 0 cita(s) para la fecha seleccionada.
+Catálogo: Hito5QA_b235bfe_Limpia
+Conexión rechazada (SQL 4060)
+Sin conexión: No se pudieron consultar los datos. Comprueba la conexión con SQL Server.
+Reconexión: 0 cita(s) para la fecha seleccionada.

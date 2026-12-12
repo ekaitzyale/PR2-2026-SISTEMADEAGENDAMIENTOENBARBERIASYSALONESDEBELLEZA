@@ -1,0 +1,15 @@
+PASS cliente sin historial abre ficha con grilla vacía y columnas internas ocultas
+PASS sin historial se avisa que debe seleccionarse una visita
+PASS preferencia guardada mediante el botón: Preferencia ficticia inicial
+PASS reabrir ficha recupera preferencia registrada
+PASS preferencia guardada mediante el botón: Preferencia ficticia editada
+PASS reabrir ficha recupera preferencia editada
+PASS preferencia guardada mediante el botón: 
+PASS borrar preferencia guarda NULL en SQL
+PASS historial con múltiples citas aparece ordenado y con formato de fecha
+PASS repetición precarga cliente, profesional y servicio de la fila
+PASS repetición no duplica una reserva en un turno ocupado
+PASS repetición se guarda en horario libre
+PASS nueva cita persistida con referencias, horario, duración y estado esperados
+PASS volver a abrir historial muestra la reserva repetida
+Base temporal retirada

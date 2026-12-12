@@ -1,0 +1,5 @@
+Inicial: 1 registro(s) encontrados.
+Catálogo: Hito5QA_b235bfe_Limpia
+Conexión rechazada (SQL 4060)
+Sin conexión: No se pudieron consultar los datos. Comprueba la conexión con SQL Server.
+Reconexión: 1 registro(s) encontrados.

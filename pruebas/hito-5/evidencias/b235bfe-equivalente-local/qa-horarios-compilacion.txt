@@ -1,0 +1,8 @@
+Versión de MSBuild 18.12.3-1.26559.12+8df097b6f para .NET Framework
+
+  SistemaAgendamiento -> [ruta-temporal]\\sistema\codigo\SistemaAgendamiento\bin\Debug\SistemaAgendamiento.exe
+PASS Build Debug
+Versión de MSBuild 18.12.3-1.26559.12+8df097b6f para .NET Framework
+
+  SistemaAgendamiento -> [ruta-temporal]\\sistema\codigo\SistemaAgendamiento\bin\Release\SistemaAgendamiento.exe
+PASS Build Release
