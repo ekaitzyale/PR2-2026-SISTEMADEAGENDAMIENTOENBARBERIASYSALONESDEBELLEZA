@@ -229,9 +229,6 @@ namespace SistemaAgendamiento.Forms
                         bloqueos.Columns["Inicio"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
                         bloqueos.Columns["Fin"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
                     }
-                    await RecargarBloqueos();
-                    if (IsDisposed || moduloActual != "Profesionales") return;
-
                     var desde = Selector(new Rectangle(24, 406, 180, 30), "dd/MM/yyyy HH:mm", hoy.AddHours(13));
                     var hasta = Selector(new Rectangle(215, 406, 180, 30), "dd/MM/yyyy HH:mm", hoy.AddHours(14));
                     desde.AccessibleName = "Inicio del bloqueo";
@@ -306,6 +303,8 @@ namespace SistemaAgendamiento.Forms
                         new Label { Bounds = new Rectangle(407, 380, 170, 24), Text = "Motivo" },
                         desde, hasta, motivo, agregar, quitar
                     });
+                    await RecargarBloqueos();
+                    if (IsDisposed || moduloActual != "Profesionales") return;
                     dialogo.ShowDialog(this);
                 }
             }
