@@ -1,8 +1,8 @@
 # Modelo de datos
 
-**Base de datos:** SistemaAgendamiento  
-**Motor:** Microsoft SQL Server  
-**Esquema vigente en el repositorio:** seis tablas.  
+**Base de datos:** SistemaAgendamiento
+**Motor:** Microsoft SQL Server
+**Esquema vigente en el repositorio:** seis tablas.
 **Fuente:** [script de instalación y actualización](../sistema/base-datos/01_Crear_Base_Datos.sql).
 
 ## 1. Entidades
