@@ -164,11 +164,17 @@ BEGIN TRY
             SELECT 1 AS Habilitado
             WHERE NOT EXISTS (
                 SELECT 1 FROM dbo.HORARIO_PROFESIONAL h
+                CROSS APPLY (VALUES (((DATEDIFF(day, CONVERT(date, ''19000101''), @inicio) % 7) + 7) % 7)) dia(Indice)
                 WHERE h.IdProfesional = @profesional
-                    AND h.Dia = ((DATEDIFF(day, CONVERT(date, ''19000101''), @inicio) % 7) + 7) % 7
-                    AND (h.Apertura IS NULL OR CONVERT(time, @inicio) < h.Apertura
-                         OR CONVERT(date, @inicio) <> CONVERT(date, @fin) OR CONVERT(time, @fin) > h.Cierre
-                         OR (h.DescansoInicio < CONVERT(time, @fin) AND h.DescansoFin > CONVERT(time, @inicio)))
+                    AND (
+                        (h.Dia = dia.Indice AND (
+                            h.Apertura IS NULL OR CONVERT(time, @inicio) < h.Apertura
+                            OR CONVERT(date, @inicio) <> CONVERT(date, @fin) OR CONVERT(time, @fin) > h.Cierre
+                            OR (h.DescansoInicio < CONVERT(time, @fin) AND h.DescansoFin > CONVERT(time, @inicio))
+                        ))
+                        OR DATEADD(day, ((h.Dia - dia.Indice + 6) % 7) + 1,
+                                   CONVERT(datetime2, CONVERT(date, @inicio))) < @fin
+                    )
             )
             AND NOT EXISTS (
                 SELECT 1 FROM dbo.BLOQUEO_AGENDA b
