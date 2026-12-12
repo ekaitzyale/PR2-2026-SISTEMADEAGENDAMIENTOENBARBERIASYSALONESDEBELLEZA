@@ -1,5 +1,6 @@
 using System;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Threading.Tasks;
@@ -68,10 +69,6 @@ namespace SistemaAgendamiento.Forms
                     };
                     Estilo.Campo(preferencias);
                     var historialGrid = GridDeDialogo(new Rectangle(24, 275, 656, 198));
-                    historialGrid.DataSource = historial;
-                    historialGrid.Columns["IdServicio"].Visible = false;
-                    historialGrid.Columns["IdProfesional"].Visible = false;
-                    historialGrid.Columns["Fecha"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
                     var guardar = Boton("Guardar preferencias", async (s, e) =>
                     {
                         var boton = (Button)s;
@@ -112,6 +109,10 @@ namespace SistemaAgendamiento.Forms
                         nombre, datos, new Label { Bounds = new Rectangle(24, 125, 650, 22), Text = "Preferencias del cliente" },
                         preferencias, guardar, historialGrid, repetir
                     });
+                    historialGrid.DataSource = historial;
+                    historialGrid.Columns["IdServicio"].Visible = false;
+                    historialGrid.Columns["IdProfesional"].Visible = false;
+                    historialGrid.Columns["Fecha"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
                     dialogo.ShowDialog(this);
                 }
             }
@@ -251,9 +252,31 @@ namespace SistemaAgendamiento.Forms
                         }
                         await OperacionHorario(dialogo, async () =>
                         {
-                            await EjecutarAsync("INSERT dbo.BLOQUEO_AGENDA (IdProfesional, Inicio, Fin, Motivo) VALUES (@id,@inicio,@fin,@motivo)",
-                                Parametro("@id", SqlDbType.Int, id), Parametro("@inicio", SqlDbType.DateTime2, inicio),
-                                Parametro("@fin", SqlDbType.DateTime2, fin), Parametro("@motivo", SqlDbType.NVarChar, motivo.Text.Trim()));
+                            var afectadas = await IntentarBloquearAgendaAsync(id, inicio, fin, motivo.Text.Trim());
+                            if (afectadas == null)
+                            {
+                                MessageBox.Show(dialogo, "La agenda está ocupada. Intenta guardar el bloqueo nuevamente.");
+                                return;
+                            }
+                            if (afectadas.Rows.Count > 0)
+                            {
+                                using (var aviso = CrearDialogo("Bloqueo rechazado · citas vigentes", new Size(730, 360)))
+                                {
+                                    var lista = new DataGridView
+                                    {
+                                        Dock = DockStyle.Fill, ReadOnly = true, AllowUserToAddRows = false,
+                                        AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill, DataSource = afectadas
+                                    };
+                                    aviso.Controls.Add(lista);
+                                    aviso.Controls.Add(new Label
+                                    {
+                                        Dock = DockStyle.Top, Height = 42,
+                                        Text = "El intervalo coincide con estas reservas. Elige otro horario para el bloqueo."
+                                    });
+                                    aviso.ShowDialog(dialogo);
+                                }
+                                return;
+                            }
                             motivo.Clear();
                             await RecargarBloqueos();
                         });
@@ -287,6 +310,55 @@ namespace SistemaAgendamiento.Forms
                 }
             }
             catch (Exception ex) { MostrarError("No se pudieron abrir los horarios.", ex); }
+        }
+
+        private static async Task<DataTable> IntentarBloquearAgendaAsync(int id, DateTime inicio, DateTime fin, string motivo)
+        {
+            using (var conexion = ConexionBD.ObtenerConexion())
+            {
+                await conexion.OpenAsync();
+                using (var transaccion = conexion.BeginTransaction(IsolationLevel.Serializable))
+                {
+                    using (var bloqueo = ConexionBD.CrearBloqueoAgenda(conexion, transaccion, id))
+                        if (Convert.ToInt32(await bloqueo.ExecuteScalarAsync()) < 0) return null;
+
+                    var afectadas = new DataTable();
+                    using (var consultar = new SqlCommand(@"SELECT c.IdCita AS Cita, cl.Nombre AS Cliente,
+                        c.FechaHoraInicio AS Inicio, c.FechaHoraFin AS Fin, c.Estado
+                        FROM dbo.CITA c INNER JOIN dbo.CLIENTE cl ON cl.IdCliente = c.IdCliente
+                        WHERE c.IdProfesional=@id AND c.Estado NOT IN (N'Cancelada', N'Ausente')
+                            AND c.FechaHoraInicio < @fin AND c.FechaHoraFin > @inicio
+                        ORDER BY c.FechaHoraInicio, c.IdCita", conexion, transaccion))
+                    {
+                        consultar.Parameters.AddRange(new[] { Parametro("@id", SqlDbType.Int, id),
+                            Parametro("@inicio", SqlDbType.DateTime2, inicio), Parametro("@fin", SqlDbType.DateTime2, fin) });
+                        using (var lector = await consultar.ExecuteReaderAsync())
+                        {
+                            for (int i = 0; i < lector.FieldCount; i++)
+                                afectadas.Columns.Add(lector.GetName(i), lector.GetFieldType(i));
+                            while (await lector.ReadAsync())
+                            {
+                                var valores = new object[lector.FieldCount];
+                                lector.GetValues(valores);
+                                afectadas.Rows.Add(valores);
+                            }
+                        }
+                    }
+                    if (afectadas.Rows.Count == 0)
+                    {
+                        using (var insertar = new SqlCommand(@"INSERT dbo.BLOQUEO_AGENDA
+                            (IdProfesional, Inicio, Fin, Motivo) VALUES (@id,@inicio,@fin,@motivo)", conexion, transaccion))
+                        {
+                            insertar.Parameters.AddRange(new[] { Parametro("@id", SqlDbType.Int, id),
+                                Parametro("@inicio", SqlDbType.DateTime2, inicio), Parametro("@fin", SqlDbType.DateTime2, fin),
+                                Parametro("@motivo", SqlDbType.NVarChar, motivo) });
+                            await insertar.ExecuteNonQueryAsync();
+                        }
+                    }
+                    transaccion.Commit();
+                    return afectadas;
+                }
+            }
         }
 
         private async Task OperacionHorario(Form dialogo, Func<Task> operacion)

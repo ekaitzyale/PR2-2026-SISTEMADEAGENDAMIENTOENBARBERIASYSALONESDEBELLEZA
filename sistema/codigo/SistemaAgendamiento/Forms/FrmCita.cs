@@ -339,11 +339,8 @@ namespace SistemaAgendamiento.Forms
                 // Serializa reservas del mismo profesional mediante bloqueo de aplicación por transacción.
                 using (var transaccion = conexion.BeginTransaction(IsolationLevel.Serializable))
                 {
-                    using (var lockCmd = new SqlCommand("DECLARE @r INT; EXEC @r = sp_getapplock @Resource = @recurso, @LockMode = 'Exclusive', @LockOwner = 'Transaction', @LockTimeout = 10000; SELECT @r;", conexion, transaccion))
-                    {
-                        lockCmd.Parameters.Add("@recurso", SqlDbType.NVarChar, 255).Value = "AgendaProfesional:" + profesional;
+                    using (var lockCmd = ConexionBD.CrearBloqueoAgenda(conexion, transaccion, profesional))
                         if (Convert.ToInt32(lockCmd.ExecuteScalar()) < 0) return ResultadoGuardado.Bloqueo;
-                    }
                     // Solo se conservan catálogos inactivos en el turno original.
                     bool mismoTurno = inicio == inicioOriginal && fin - inicio == intervaloOriginal
                         && profesional == profesionalOriginal && servicio == servicioOriginal;

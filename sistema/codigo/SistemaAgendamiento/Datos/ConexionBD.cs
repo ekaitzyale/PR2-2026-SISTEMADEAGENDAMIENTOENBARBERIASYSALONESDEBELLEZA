@@ -13,6 +13,16 @@ namespace SistemaAgendamiento.Datos
             return new SqlConnection(cadena);
         }
 
+        internal static SqlCommand CrearBloqueoAgenda(SqlConnection conexion, SqlTransaction transaccion, int profesional)
+        {
+            var comando = new SqlCommand(@"DECLARE @r INT;
+                EXEC @r = sp_getapplock @Resource = @recurso, @LockMode = 'Exclusive',
+                    @LockOwner = 'Transaction', @LockTimeout = 10000;
+                SELECT @r;", conexion, transaccion);
+            comando.Parameters.Add("@recurso", SqlDbType.NVarChar, 255).Value = "AgendaProfesional:" + profesional;
+            return comando;
+        }
+
         public static Task<DataTable> ConsultarAsync(string consulta, params SqlParameter[] parametros)
         {
             // SqlDataAdapter.Fill es síncrono en .NET Framework.

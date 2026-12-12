@@ -237,17 +237,33 @@ namespace SistemaAgendamiento.Forms
                 {
                     try
                     {
-                        int filas = await EjecutarAsync(
-                            "UPDATE dbo.CITA SET Estado=@siguiente WHERE IdCita=@id AND Estado=@anterior",
-                            Parametro("@id", SqlDbType.Int, id),
-                            Parametro("@anterior", SqlDbType.NVarChar, anterior),
-                            Parametro("@siguiente", SqlDbType.NVarChar, siguiente));
-                        if (filas == 0) MessageBox.Show(this, "El estado cambió. Revisa la agenda actualizada.");
+                        int filas = await CambiarEstadoCitaAsync(cita, siguiente);
+                        if (filas == 0) MessageBox.Show(this, "La cita cambió desde que abriste el detalle. Revisa la agenda y vuelve a abrirla.");
                         await CargarTabla();
                     }
                     catch (Exception ex) { MostrarError("No se pudo actualizar la cita.", ex); }
                 }
             }
+        }
+
+        private static Task<int> CambiarEstadoCitaAsync(DataRow original, string siguiente)
+        {
+            return EjecutarAsync(@"UPDATE dbo.CITA SET Estado=@siguiente WHERE IdCita=@id AND Estado=@anterior
+                AND NOT EXISTS (
+                    SELECT IdCliente, IdProfesional, IdServicio, FechaHoraInicio, FechaHoraFin,
+                           CONVERT(VARBINARY(500), Observacion), DATALENGTH(Observacion)
+                    EXCEPT
+                    SELECT @cliente, @profesional, @servicio, @inicio, @fin,
+                           CONVERT(VARBINARY(500), @nota), DATALENGTH(@nota))",
+                Parametro("@id", SqlDbType.Int, original["IdCita"]),
+                Parametro("@anterior", SqlDbType.NVarChar, original["Estado"]),
+                Parametro("@siguiente", SqlDbType.NVarChar, siguiente),
+                Parametro("@cliente", SqlDbType.Int, original["IdCliente"]),
+                Parametro("@profesional", SqlDbType.Int, original["IdProfesional"]),
+                Parametro("@servicio", SqlDbType.Int, original["IdServicio"]),
+                Parametro("@inicio", SqlDbType.DateTime2, original["FechaHoraInicio"]),
+                Parametro("@fin", SqlDbType.DateTime2, original["FechaHoraFin"]),
+                Parametro("@nota", SqlDbType.NVarChar, original["Observacion"]));
         }
 
         private static void AbrirWhatsApp(IWin32Window owner, DataRow cita)

@@ -491,7 +491,7 @@ namespace SistemaAgendamiento.Forms
                     consulta = @"SELECT c.IdCita, CONVERT(varchar(5), c.FechaHoraInicio, 108) AS Inicio,
                         CONVERT(varchar(5), c.FechaHoraFin, 108) AS Fin, c.Estado,
                         cl.Nombre AS Cliente, p.Nombre AS Profesional, sv.Nombre AS Servicio, c.Observacion,
-                        cl.Telefono, c.IdProfesional, c.FechaHoraInicio, c.FechaHoraFin
+                        cl.Telefono, c.IdProfesional, c.FechaHoraInicio, c.FechaHoraFin, c.IdCliente, c.IdServicio
                         FROM dbo.CITA c INNER JOIN dbo.CLIENTE cl ON cl.IdCliente = c.IdCliente
                         INNER JOIN dbo.PROFESIONAL p ON p.IdProfesional = c.IdProfesional
                         LEFT JOIN dbo.SERVICIO sv ON sv.IdServicio = c.IdServicio
@@ -568,7 +568,7 @@ namespace SistemaAgendamiento.Forms
             }
             if (moduloActual == "Citas")
             {
-                foreach (string campo in new[] { "Telefono", "IdProfesional", "FechaHoraInicio", "FechaHoraFin" })
+                foreach (string campo in new[] { "Telefono", "IdProfesional", "FechaHoraInicio", "FechaHoraFin", "IdCliente", "IdServicio" })
                     tabla.Columns[campo].Visible = false;
                 AjustarColumna("IdCita", "Nº", 44);
                 AjustarColumna("Inicio", "Inicio", 59);

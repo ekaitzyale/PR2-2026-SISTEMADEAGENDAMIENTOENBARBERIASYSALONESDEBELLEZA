@@ -64,7 +64,7 @@ namespace SistemaAgendamiento.Forms
             pedido.MaxLength = 450;
             pedido.AccessibleName = etiqueta.Text;
             Estilo.Campo(pedido);
-            consentimiento.Text = "El cliente autoriza enviar esta foto a OpenAI para recibir sugerencias.";
+            consentimiento.Text = "El cliente autoriza enviar a OpenAI esta foto y las preferencias indicadas.";
             consentimiento.Bounds = new Rectangle(328, 195, 496, 47);
             consentimiento.CheckedChanged += (s, e) => ActualizarBoton();
             generar.Text = "Sugerir estilos";
@@ -79,7 +79,7 @@ namespace SistemaAgendamiento.Forms
             Estilo.Campo(resultado);
             estado.Bounds = new Rectangle(328, 529, 496, 40);
             estado.ForeColor = Estilo.Secundario;
-            estado.Text = string.IsNullOrWhiteSpace(Clave()) ? "Configura OPENAI_API_KEY para activar el asesor." : "Carga una foto JPEG o PNG.";
+            estado.Text = string.IsNullOrWhiteSpace(Clave()) ? "Asesor opcional. Configura OPENAI_API_KEY para activarlo." : "Carga una foto JPEG o PNG.";
             Controls.AddRange(new Control[] { titulo, vista, cargar, etiqueta, pedido, consentimiento, generar, resultado, estado });
             ActualizarBoton();
         }
@@ -96,6 +96,13 @@ namespace SistemaAgendamiento.Forms
             using (var archivo = new OpenFileDialog { Filter = "Fotos (JPEG, PNG)|*.jpg;*.jpeg;*.png", CheckFileExists = true })
             {
                 if (archivo.ShowDialog(this) != DialogResult.OK) return;
+                foto = null;
+                var fotoAnterior = vista.Image;
+                vista.Image = null;
+                fotoAnterior?.Dispose();
+                consentimiento.Checked = false;
+                resultado.Clear();
+                ActualizarBoton();
                 try
                 {
                     using (var flujo = File.OpenRead(archivo.FileName))
@@ -126,20 +133,17 @@ namespace SistemaAgendamiento.Forms
                                 }
                             }
                             catch { imagen.Dispose(); throw; }
-                            vista.Image?.Dispose();
                             vista.Image = imagen;
                         }
                     }
-                    consentimiento.Checked = false;
-                    resultado.Clear();
-                    estado.Text = string.IsNullOrWhiteSpace(Clave()) ? "Configura OPENAI_API_KEY para activar el asesor." :
+                    estado.Text = string.IsNullOrWhiteSpace(Clave()) ? "Asesor opcional. Configura OPENAI_API_KEY para activarlo." :
                         "Confirma que el cliente autorizó el envío.";
                     ActualizarBoton();
                 }
                 catch (Exception ex) when (ex is ArgumentException || ex is IOException || ex is UnauthorizedAccessException ||
                     ex is System.Runtime.InteropServices.ExternalException || ex is OutOfMemoryException)
                 {
-                    MessageBox.Show(this, "No se pudo leer la foto. Elige un JPEG o PNG válido.");
+                    estado.Text = "No se pudo leer la foto. Elige un JPEG o PNG válido.";
                 }
             }
         }
