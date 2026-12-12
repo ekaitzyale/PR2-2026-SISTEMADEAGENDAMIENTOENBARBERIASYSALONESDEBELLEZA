@@ -26,7 +26,7 @@ namespace SistemaAgendamiento.Forms
         private readonly Label resumen = new Label();
         private readonly Color fondo = Estilo.Fondo, panel = Estilo.Elevado, oro = Estilo.Oro;
 
-        public FrmCita(int? cita = null)
+        public FrmCita(int? cita = null, DateTime? turno = null, int? profesional = null, int? cliente = null, int? servicio = null)
         {
             idCita = cita;
             Text = cita.HasValue ? "Editar cita" : "Nueva cita";
@@ -100,19 +100,19 @@ namespace SistemaAgendamiento.Forms
             observacion.MaxLength = 250;
             guardar.Enabled = false;
             resumen.Text = "Cargando datos de la cita…";
-            Shown += async (s, e) => await CargarDatos();
+            Shown += async (s, e) => await CargarDatos(turno, profesional, cliente, servicio);
             FormClosing += (s, e) => { if (guardando) e.Cancel = true; };
         }
 
-        private async Task CargarDatos()
+        private async Task CargarDatos(DateTime? turno, int? profesional, int? cliente, int? servicio)
         {
             try
             {
                 if (idCita.HasValue)
                 {
                     var datos = await ConexionBD.ConsultarAsync(
-                        @"SELECT IdCliente, IdProfesional, IdServicio, FechaHoraInicio, FechaHoraFin, Observacion
-                          FROM dbo.CITA WHERE IdCita = @id AND Estado = N'Programada'",
+                        @"SELECT IdCliente, IdProfesional, IdServicio, FechaHoraInicio, FechaHoraFin, Observacion, Estado
+                          FROM dbo.CITA WHERE IdCita = @id AND Estado IN (N'Programada', N'Llegó')",
                         new SqlParameter("@id", SqlDbType.Int) { Value = idCita.Value });
                     if (IsDisposed) return;
                     if (datos.Rows.Count == 0)
@@ -142,6 +142,17 @@ namespace SistemaAgendamiento.Forms
                 CargarLista(profesionales, await listaProfesionales);
                 CargarLista(servicios, await listaServicios);
                 if (citaOriginal != null) MostrarCitaOriginal();
+                else
+                {
+                    Seleccionar(clientes, cliente);
+                    Seleccionar(profesionales, profesional);
+                    Seleccionar(servicios, servicio);
+                    if (turno.HasValue)
+                    {
+                        fecha.Value = turno.Value.Date;
+                        hora.Value = turno.Value;
+                    }
+                }
                 ActualizarResumen();
                 guardar.Enabled = true;
             }
@@ -295,6 +306,9 @@ namespace SistemaAgendamiento.Forms
 
             switch (resultado)
             {
+                case ResultadoGuardado.FueraDeHorario:
+                    MessageBox.Show(this, "El turno queda fuera del horario laboral o coincide con un bloqueo.");
+                    return;
                 case ResultadoGuardado.HorarioOcupado:
                     MessageBox.Show(this, "El profesional ya tiene una cita en ese horario. Selecciona otro turno.", "Horario ocupado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -349,8 +363,19 @@ namespace SistemaAgendamiento.Forms
                         if (!conservaIntervalo && TimeSpan.FromMinutes((int)minutos) != fin - inicio)
                             return ResultadoGuardado.DuracionActualizada;
                     }
+                    if (!mismoTurno)
+                    {
+                        using (var horario = new SqlCommand(
+                            "SELECT Habilitado FROM dbo.TurnoHabilitado(@profesional, @inicio, @fin)", conexion, transaccion))
+                        {
+                            horario.Parameters.Add("@profesional", SqlDbType.Int).Value = profesional;
+                            horario.Parameters.Add("@inicio", SqlDbType.DateTime2).Value = inicio;
+                            horario.Parameters.Add("@fin", SqlDbType.DateTime2).Value = fin;
+                            if (horario.ExecuteScalar() == null) return ResultadoGuardado.FueraDeHorario;
+                        }
+                    }
                     using (var verificar = new SqlCommand(@"SELECT COUNT(*) FROM dbo.CITA WITH (UPDLOCK, HOLDLOCK)
-                        WHERE IdProfesional = @profesional AND Estado <> N'Cancelada'
+                        WHERE IdProfesional = @profesional AND Estado NOT IN (N'Cancelada', N'Ausente')
                         AND FechaHoraInicio < @fin AND FechaHoraFin > @inicio
                         AND (@id IS NULL OR IdCita <> @id)", conexion, transaccion))
                     {
@@ -363,7 +388,7 @@ namespace SistemaAgendamiento.Forms
                     string sql = idCita.HasValue
                         ? @"UPDATE dbo.CITA SET IdCliente=@cliente, IdProfesional=@profesional, IdServicio=@servicio,
                             FechaHoraInicio=@inicio, FechaHoraFin=@fin, Observacion=@nota
-                            WHERE IdCita=@id AND Estado=N'Programada'
+                            WHERE IdCita=@id AND Estado=@estadoOriginal
                             AND NOT EXISTS (
                                 SELECT IdCliente, IdProfesional, IdServicio, FechaHoraInicio, FechaHoraFin,
                                        CONVERT(VARBINARY(500), Observacion), DATALENGTH(Observacion)
@@ -384,6 +409,7 @@ namespace SistemaAgendamiento.Forms
                         if (idCita.HasValue)
                         {
                             cmd.Parameters.Add("@id", SqlDbType.Int).Value = idCita.Value;
+                            cmd.Parameters.Add("@estadoOriginal", SqlDbType.NVarChar, 20).Value = citaOriginal["Estado"];
                             cmd.Parameters.Add("@clienteOriginal", SqlDbType.Int).Value = citaOriginal["IdCliente"];
                             cmd.Parameters.Add(IdOpcional("@profesionalOriginal", profesionalOriginal));
                             cmd.Parameters.Add(IdOpcional("@servicioOriginal", servicioOriginal));
@@ -399,7 +425,7 @@ namespace SistemaAgendamiento.Forms
             }
         }
 
-        private enum ResultadoGuardado { Guardada, HorarioOcupado, Bloqueo, CitaNoEditable, CatalogoNoDisponible, DuracionActualizada }
+        private enum ResultadoGuardado { Guardada, FueraDeHorario, HorarioOcupado, Bloqueo, CitaNoEditable, CatalogoNoDisponible, DuracionActualizada }
 
     }
 }

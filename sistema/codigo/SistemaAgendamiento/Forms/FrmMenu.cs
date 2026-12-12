@@ -13,7 +13,7 @@ using SistemaAgendamiento.Datos;
 namespace SistemaAgendamiento.Forms
 {
     // Interfaz creada por código para mantener compatibilidad con .NET Framework 4.8.
-    public class FrmMenu : Form
+    public partial class FrmMenu : Form
     {
         private readonly Color fondo = Estilo.Fondo;
         private readonly Color panel = Estilo.Superficie;
@@ -39,7 +39,7 @@ namespace SistemaAgendamiento.Forms
         private Panel portadaInicio;
         private readonly Font fuenteEstado = new Font("Segoe UI", 9, FontStyle.Bold);
         private int versionConsulta;
-        private bool cancelando, cambiandoEstado;
+        private bool cambiandoEstado;
 
         public FrmMenu()
         {
@@ -87,6 +87,7 @@ namespace SistemaAgendamiento.Forms
             AgregarNavegacion("Citas", "Agenda", async (s, e) => await MostrarModulo("Citas"));
             AgregarNavegacion("Clientes", "Clientes", async (s, e) => await MostrarModulo("Clientes"));
             AgregarNavegacion("Profesionales", "Profesionales", async (s, e) => await MostrarModulo("Profesionales"));
+            AgregarNavegacion("Asesor", "Asesor de estilo", (s, e) => AbrirAsesor());
             AgregarNavegacion("Servicios", "Servicios", async (s, e) => await MostrarModulo("Servicios"));
             var salir = Boton("Salir", (s, e) => Close());
             salir.Dock = DockStyle.Bottom;
@@ -139,6 +140,8 @@ namespace SistemaAgendamiento.Forms
             while (contenido.Controls.Count > 0) contenido.Controls[0].Dispose();
             tarjetasInicio = null;
             accesosInicio = null;
+            resumenHoy = null;
+            vistaAgenda = null;
             portadaInicio = null;
             tabla = null;
             calendario = null;
@@ -187,9 +190,13 @@ namespace SistemaAgendamiento.Forms
             disposicion.Controls.Add(tarjetas);
             var accesos = new FlowLayoutPanel { Height = 65 };
             accesosInicio = accesos;
+            accesos.Controls.Add(Boton("Ver citas de hoy", async (s, e) => await MostrarModulo("Citas"), true));
             accesos.Controls.Add(Boton("Ver clientes", async (s, e) => await MostrarModulo("Clientes")));
             accesos.Controls.Add(Boton("Ver agenda", async (s, e) => await MostrarModulo("Citas")));
             disposicion.Controls.Add(accesos);
+            resumenHoy = Etiqueta("Cargando la agenda de hoy…", 11, secundario);
+            resumenHoy.Margin = new Padding(0, 8, 0, 0);
+            disposicion.Controls.Add(resumenHoy);
             contenido.Controls.Add(disposicion);
             AjustarTarjetas(this, EventArgs.Empty);
             estado.Text = "Consultando indicadores…";
@@ -203,13 +210,16 @@ namespace SistemaAgendamiento.Forms
                 if (IsDisposed || tarjetas != tarjetasInicio) return;
                 for (int i = 0; i < indicadores.Length; i++)
                     indicadores[i].Text = Convert.ToString(datos.Rows[0][i]);
-                estado.Text = "Indicadores actualizados.";
+                await CargarResumenHoy(tarjetas);
             }
             catch (Exception ex)
             {
                 Trace.TraceError("Error al cargar indicadores: {0}", ex);
                 if (!IsDisposed && tarjetas == tarjetasInicio)
-                    estado.Text = "No se pudieron consultar los indicadores. Comprueba la conexión.";
+                {
+                    resumenHoy.Text = "No se pudo cargar la agenda de hoy.";
+                    estado.Text = "Comprueba la conexión y actualiza el panel.";
+                }
             }
         }
 
@@ -220,6 +230,7 @@ namespace SistemaAgendamiento.Forms
             portadaInicio.Width = ancho;
             tarjetasInicio.Width = ancho;
             accesosInicio.Width = ancho;
+            if (resumenHoy != null && !resumenHoy.IsDisposed) resumenHoy.MaximumSize = new Size(ancho, 0);
             int columnas = ancho >= 840 ? 4 : ancho >= 420 ? 2 : 1;
             int anchoTarjeta = Math.Max(1, ancho / columnas - 17);
             int altoTarjeta = columnas <= 2 ? 108 : 130;
@@ -310,7 +321,7 @@ namespace SistemaAgendamiento.Forms
                 distribucion.SuspendLayout();
                 distribucion.SetCellPosition(panelCalendario, new TableLayoutPanelCellPosition(1, fila));
                 distribucion.SetRowSpan(panelCalendario, agendaAncha ? 1 : 3);
-                distribucion.SetColumnSpan(tabla, agendaAncha ? 1 : 2);
+                distribucion.SetColumnSpan(tabla.Parent, agendaAncha ? 1 : 2);
                 foreach (Control control in new Control[] { barra, filtros, fechaAgenda })
                     distribucion.SetColumnSpan(control, agendaAncha ? 2 : 1);
                 distribucion.ResumeLayout(true);
@@ -340,14 +351,28 @@ namespace SistemaAgendamiento.Forms
                     var registro = RegistroSeleccionado();
                     if (registro != null) await NuevoRegistro(registro);
                 }));
-                if (modulo == "Clientes") AgregarBusqueda(barra);
-                else barra.Controls.Add(BotonBarra("Activar/desactivar", async (s, e) => await CambiarEstadoCatalogo()));
+                if (modulo == "Clientes")
+                {
+                    barra.Controls.Add(BotonBarra("Ficha e historial", async (s, e) => await AbrirFicha()));
+                    AgregarBusqueda(barra);
+                }
+                else if (modulo == "Profesionales")
+                    barra.Controls.Add(BotonBarra("Horarios y descansos", async (s, e) => await AbrirHorarios()));
+                if (modulo != "Clientes") barra.Controls.Add(BotonBarra("Activar/desactivar", async (s, e) => await CambiarEstadoCatalogo()));
             }
             else
             {
                 barra.Controls.Add(BotonBarra("+ Nueva cita", async (s, e) => await AbrirCita(), true));
-                barra.Controls.Add(BotonBarra("Editar cita", async (s, e) => await EditarCita()));
-                barra.Controls.Add(BotonBarra("Cancelar cita", async (s, e) => await CancelarCita()));
+                barra.Controls.Add(BotonBarra("Detalle de cita", async (s, e) =>
+                {
+                    if (vistaAgenda.Visible && vistaAgenda.Enabled) await AbrirDetalleVisual();
+                    else if (RegistroSeleccionado() is DataRow cita) await AbrirDetalle(cita);
+                }));
+                barra.Controls.Add(BotonBarra("Calendario / Lista", (s, e) =>
+                {
+                    vistaAgenda.Visible = !vistaAgenda.Visible;
+                    tabla.Visible = !vistaAgenda.Visible;
+                }));
                 filtros = BarraFlexible();
                 PrepararFiltrosAgenda(filtros);
                 fechaAgenda = Etiqueta("", 12, dorado, true);
@@ -383,8 +408,17 @@ namespace SistemaAgendamiento.Forms
                 e.CellStyle.Font = fuenteEstado;
                 e.CellStyle.ForeColor = valor == "Programada" ? Color.FromArgb(166, 214, 182) : valor == "Cancelada" ? Color.FromArgb(241, 169, 158) : dorado;
             };
-            distribucion.Controls.Add(tabla, 0, esAgenda ? 3 : 1);
-            if (esAgenda) AgregarCalendario(distribucion, barra, filtros);
+            if (esAgenda)
+            {
+                var cuerpo = new Panel { Dock = DockStyle.Fill, Margin = Padding.Empty };
+                vistaAgenda = CrearVistaAgenda();
+                cuerpo.Controls.Add(tabla);
+                cuerpo.Controls.Add(vistaAgenda);
+                tabla.Visible = false;
+                distribucion.Controls.Add(cuerpo, 0, 3);
+                AgregarCalendario(distribucion, barra, filtros);
+            }
+            else distribucion.Controls.Add(tabla, 0, 1);
             contenido.Controls.Add(distribucion);
             if (esAgenda)
                 await Task.WhenAll(CargarTabla(), CargarFiltroProfesionales(filtroProfesional));
@@ -456,7 +490,8 @@ namespace SistemaAgendamiento.Forms
                 case "Citas":
                     consulta = @"SELECT c.IdCita, CONVERT(varchar(5), c.FechaHoraInicio, 108) AS Inicio,
                         CONVERT(varchar(5), c.FechaHoraFin, 108) AS Fin, c.Estado,
-                        cl.Nombre AS Cliente, p.Nombre AS Profesional, sv.Nombre AS Servicio, c.Observacion
+                        cl.Nombre AS Cliente, p.Nombre AS Profesional, sv.Nombre AS Servicio, c.Observacion,
+                        cl.Telefono, c.IdProfesional, c.FechaHoraInicio, c.FechaHoraFin
                         FROM dbo.CITA c INNER JOIN dbo.CLIENTE cl ON cl.IdCliente = c.IdCliente
                         INNER JOIN dbo.PROFESIONAL p ON p.IdProfesional = c.IdProfesional
                         LEFT JOIN dbo.SERVICIO sv ON sv.IdServicio = c.IdServicio
@@ -466,6 +501,11 @@ namespace SistemaAgendamiento.Forms
                 default: return;
             }
             estado.Text = "Consultando datos…";
+            if (esAgenda)
+            {
+                vistaAgenda.Enabled = false;
+                vistaAgenda.Columns.Clear();
+            }
             try
             {
                 SqlParameter[] parametros;
@@ -493,7 +533,11 @@ namespace SistemaAgendamiento.Forms
                 {
                     if (calendario.SelectionStart.Date != dia) calendario.SetDate(dia);
                     fechaAgenda.Text = dia.ToString("D");
+                    int profesional = ((OpcionProfesional)filtroProfesional.SelectedItem).Id;
+                    await CargarVistaAgenda(dia, profesional, datos, version);
+                    if (IsDisposed || destino != tabla || version != versionConsulta) return;
                 }
+                if (esAgenda) vistaAgenda.Enabled = true;
                 estado.Text = datos.Rows.Count + (esAgenda ? " cita(s) para la fecha seleccionada." : " registro(s) encontrados.");
             }
             catch (Exception ex)
@@ -501,6 +545,7 @@ namespace SistemaAgendamiento.Forms
                 Trace.TraceError("Error al consultar listado: {0}", ex);
                 if (IsDisposed || destino != tabla || version != versionConsulta) return;
                 destino.DataSource = null;
+                if (esAgenda) vistaAgenda.Columns.Clear();
                 estado.Text = "No se pudieron consultar los datos. Comprueba la conexión con SQL Server.";
             }
         }
@@ -523,6 +568,8 @@ namespace SistemaAgendamiento.Forms
             }
             if (moduloActual == "Citas")
             {
+                foreach (string campo in new[] { "Telefono", "IdProfesional", "FechaHoraInicio", "FechaHoraFin" })
+                    tabla.Columns[campo].Visible = false;
                 AjustarColumna("IdCita", "Nº", 44);
                 AjustarColumna("Inicio", "Inicio", 59);
                 AjustarColumna("Fin", "Fin", 59);
@@ -858,50 +905,12 @@ namespace SistemaAgendamiento.Forms
 
         private async Task AbrirCita()
         {
-            using (var formulario = new FrmCita())
+            DateTime? turno = moduloActual == "Citas" && filtroFecha.Value.Date != DateTime.Today
+                ? filtroFecha.Value.Date.AddHours(9) : (DateTime?)null;
+            int? profesional = moduloActual == "Citas" && filtroProfesional.SelectedItem is OpcionProfesional opcion && opcion.Id > 0
+                ? opcion.Id : (int?)null;
+            using (var formulario = new FrmCita(turno: turno, profesional: profesional))
                 if (formulario.ShowDialog(this) == DialogResult.OK) await CargarTabla();
-        }
-
-        private async Task EditarCita()
-        {
-            if (tabla == null || tabla.SelectedRows.Count == 0)
-            {
-                MessageBox.Show("Selecciona primero una cita programada.");
-                return;
-            }
-            int id = Convert.ToInt32(tabla.SelectedRows[0].Cells["IdCita"].Value);
-            using (var formulario = new FrmCita(id))
-                if (formulario.ShowDialog(this) == DialogResult.OK) await CargarTabla();
-        }
-
-        private async Task CancelarCita()
-        {
-            if (cancelando) return;
-            if (tabla == null || tabla.SelectedRows.Count == 0) { MessageBox.Show("Selecciona una cita de la tabla."); return; }
-            var fila = tabla.SelectedRows[0];
-            int id = Convert.ToInt32(fila.Cells["IdCita"].Value);
-            if (MessageBox.Show("¿Cancelar la cita #" + id + "? El registro se conservará.", "Confirmar cancelación", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-            cancelando = true;
-            estado.Text = "Cancelando cita…";
-            try
-            {
-                using (var conexion = ConexionBD.ObtenerConexion())
-                using (var cmd = new SqlCommand("UPDATE dbo.CITA SET Estado = N'Cancelada' WHERE IdCita = @id AND Estado = N'Programada'", conexion))
-                {
-                    cmd.Parameters.Add("@id", SqlDbType.Int).Value = id;
-                    await conexion.OpenAsync();
-                    int afectados = await cmd.ExecuteNonQueryAsync();
-                    if (IsDisposed) return;
-                    MessageBox.Show(afectados == 1 ? "Cita cancelada correctamente." : "Solo se pueden cancelar citas programadas.");
-                }
-                await CargarTabla();
-            }
-            catch (Exception ex)
-            {
-                Trace.TraceError("Error al cancelar cita: {0}", ex);
-                if (!IsDisposed) estado.Text = "No se pudo cancelar la cita. Comprueba la conexión y vuelve a intentarlo.";
-            }
-            finally { cancelando = false; }
         }
 
         private async Task Actualizar()

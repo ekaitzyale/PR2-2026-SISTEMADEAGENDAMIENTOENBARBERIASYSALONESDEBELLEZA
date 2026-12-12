@@ -36,11 +36,16 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web.Extensions" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Forms\Estilo.cs" />
     <Compile Include="Forms\FrmMenu.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="Forms\FrmMenu.Agenda.cs" />
+    <Compile Include="Forms\FrmMenu.Fichas.cs" />
+    <Compile Include="Forms\FrmAsesor.cs" />
     <Compile Include="Forms\FrmCita.cs"><SubType>Form</SubType></Compile>
     <Compile Include="Forms\FrmBienvenida.cs"><SubType>Form</SubType></Compile>
     <Compile Include="Datos\ConexionBD.cs" />
