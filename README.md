@@ -23,3 +23,9 @@ Requiere Windows, .NET Framework 4.8 y SQL Server 2016 SP1 o posterior. Extrae e
 | [Documentación](documentacion/README.md) | Modelo de datos, requisitos e informes |
 | [Pruebas](pruebas/README.md) | Casos y evidencias de evaluación |
 | [Registro de cambios](CHANGELOG.md) | Versiones y cambios principales |
+
+## Entregables del Hito 5
+
+- **04 · Manual técnico y de despliegue.** [Markdown](documentacion/manual-tecnico/Manual_Tecnico_Despliegue.md) · [PDF](documentacion/manual-tecnico/Manual_Tecnico_Despliegue.pdf)
+- **08 · Informe individual de Ekaitz Yale Yauli.** [Markdown](entregables/contribuciones-individuales/Ekaitz_Yale.md) · [PDF](entregables/contribuciones-individuales/Ekaitz_Yale.pdf)
+- **Apoyo al entregable 07.** [Base técnica para el pitch](presentacion/BASE_TECNICA_PITCH.md)
