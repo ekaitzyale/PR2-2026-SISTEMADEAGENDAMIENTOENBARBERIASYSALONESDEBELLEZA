@@ -21,7 +21,7 @@ Mi trabajo se enfocó en la interfaz, los formularios, la navegación y la docum
 Escala de Windows, creación y eliminación de bloqueos por fecha y persistencia tras reapertura no verificadas de forma concluyente. La dificultad inicial de conexión se resolvió mediante configuración local, no mediante una modificación del código fuente. El QA definitivo corresponde al informe grupal.
 
 ## Entrega
-Las evidencias se enviaron a Jairo para consolidar el QA. El manual de usuario y la presentación están preparados; sus archivos PDF/PPTX y el informe ilustrado deben incorporarse a esta rama antes de solicitar la integración definitiva. Este registro acredita documentación y validación, no autoría de código C# sin referencias específicas.
+Las evidencias se enviaron a Jairo para consolidar el QA. El [manual de usuario](../manual-usuario/Manual_de_Usuario%281%29.pdf), la [presentación PDF](../../presentacion/Presentacion_Final%281%29.pdf), el [PowerPoint](../../presentacion/Presentacion_Final%281%29.pptx) y el [informe individual](Leonor_Almanza_Final%281%29.pdf) están publicados en esta rama. Mi contribución se registra en el [Pull Request #20](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/pull/20). Este registro acredita documentación y validación, no autoría de código C# sin referencias específicas.
 
 ## Reflexión
 Aprendí que una interfaz clara necesita pruebas de guardado, cambios de estado y conflictos de horarios. Organizar los resultados permite que otros integrantes comprueben lo realizado y reconozcan lo que aún falta validar.
