@@ -13,4 +13,4 @@ Equipo Virus · Demo Day 14/12/2026
 10. Viabilidad: SQL Server Express Bs 0 de licencia; instalación 2–4 h y mantenimiento 1–2 h/mes como supuestos. Tarifas por cotizar; no hay ventas ni costos históricos consolidados.
 11. Cierre: piloto en una sede con Windows y SQL Server, aceptación externa y publicación v1.0.0 por responsable de release.
 
-Fuentes: [QA](../pruebas/QA_ACCEPTANCE_REPORT.md), [base técnica](BASE_TECNICA_PITCH.md), [costos](COSTOS_Y_VIABILIDAD.md). Versión de evaluación b235bfe. Archivos publicados: [PowerPoint](Barber_Beauty_Demo_Day.pptx) y [PDF](Barber_Beauty_Demo_Day.pdf).
+Fuentes: [QA](../pruebas/hito-5/Informe_QA_y_Aceptacion.md), [base técnica](BASE_TECNICA_PITCH.md), [costos](COSTOS_Y_VIABILIDAD.md). Versión de evaluación b235bfe. Archivos publicados: [PowerPoint](Barber_Beauty_Demo_Day.pptx) y [PDF](Barber_Beauty_Demo_Day.pdf).

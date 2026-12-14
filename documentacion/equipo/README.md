@@ -16,4 +16,4 @@
 
 Todo el equipo participa en la definición del alcance, revisión de requisitos, integración de módulos, revisión del repositorio y preparación de la demostración final.
 
-Consultar el [registro de contribuciones](../documentacion/equipo/CONTRIBUCIONES_INDIVIDUALES_Y_ESTADO.md) y los [acuerdos de colaboración](../documentacion/equipo/acuerdos-de-trabajo.md).
+Consultar el [registro de contribuciones](CONTRIBUCIONES_INDIVIDUALES_Y_ESTADO.md) y los [acuerdos de colaboración](acuerdos-de-trabajo.md).

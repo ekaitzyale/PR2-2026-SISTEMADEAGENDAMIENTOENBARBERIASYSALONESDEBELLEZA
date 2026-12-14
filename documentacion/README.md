@@ -16,7 +16,10 @@ Esta carpeta reúne los documentos de análisis, requisitos, diseño, planificac
 | [Checklist de entrega](CHECKLIST_ENTREGA.md) | Lista de comprobación de repositorio, documentación, aplicación y entrega. |
 | [Acuerdos de trabajo](equipo/acuerdos-de-trabajo.md) | Reglas de coordinación y colaboración. |
 | [Contribuciones](equipo/CONTRIBUCIONES_INDIVIDUALES_Y_ESTADO.md) | Aportes de Ekaitz, Leonor y Jairo. |
-| [Engineering Review](../BOOTCAMP_2026_JORNADA_01/ENGINEERING_REVIEW.md) | Revisión técnica, datos y propuesta de infraestructura. |
+| [Informes individuales del Hito 5](../entregables/contribuciones-individuales/README.md) | Informes de cada integrante y trazabilidad. |
+| [Instalación](instalacion/Instalacion_Configuracion_y_Ejecucion.md) y [compilación](instalacion/Ejecutable_y_Compilacion.md) | Requisitos y procedimientos vigentes. |
+| [Archivo histórico](historico/README.md) | Jornada del Bootcamp y misiones de RC1. |
+| [Engineering Review](historico/bootcamp-2026/jornada-01/Revision_Tecnica.md) | Revisión técnica, datos y propuesta de infraestructura. |
 | [Evidencias](../pruebas/evidencias/README.md) | Capturas históricas de interfaz y conexión y pautas para nuevas ejecuciones. |
 
 ## Criterio de actualización

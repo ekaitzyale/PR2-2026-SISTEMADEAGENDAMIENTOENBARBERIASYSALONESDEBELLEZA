@@ -6,4 +6,4 @@
 - [x] Conservar las 47 pruebas de la Misión 01.
 - [ ] Repetir la entrega en otro equipo Windows y adjuntar evidencias.
 
-Consulta el [informe RC1](../RELEASE_RC1.md) para la descarga oficial y el resultado de las misiones.
+Consulta el [informe RC1](historico/misiones/Informe_RC1.md) para la descarga oficial y el resultado de las misiones.

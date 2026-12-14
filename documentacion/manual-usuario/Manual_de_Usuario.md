@@ -17,4 +17,4 @@ Solicita al encargado técnico instalar el esquema SQL y configurar la conexión
 Si no carga la agenda, revisa conexión SQL con el técnico. Si no guarda, verifica campos obligatorios y disponibilidad. No compartas credenciales.
 
 ## Versión y validación
-Compilación de evaluación b235bfe; aceptación técnica local parcial. [QA consolidado](../../pruebas/QA_ACCEPTANCE_REPORT.md): 30 aprobados, 20 parciales, 10 pendientes y 1 excluido. El [PDF ilustrado](Manual_de_Usuario%281%29.pdf) está publicado y complementa esta guía.
+Compilación de evaluación b235bfe; aceptación técnica local parcial. [QA consolidado](../../pruebas/hito-5/Informe_QA_y_Aceptacion.md): 30 aprobados, 20 parciales, 10 pendientes y 1 excluido. El [PDF ilustrado](Manual_de_Usuario.pdf) está publicado y complementa esta guía.

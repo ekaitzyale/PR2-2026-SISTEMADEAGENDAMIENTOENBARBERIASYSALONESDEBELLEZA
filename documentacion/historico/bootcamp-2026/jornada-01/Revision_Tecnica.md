@@ -134,7 +134,7 @@ El producto es una aplicación de escritorio C# con Windows Forms y .NET Framewo
 Se utiliza Microsoft SQL Server mediante ADO.NET (System.Data.SqlClient). La versión exacta de la instancia instalada no está registrada. La base se denomina SistemaAgendamiento.
 
 - [01_Crear_Base_Datos.sql](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/base-datos/01_Crear_Base_Datos.sql): crea CLIENTE, PROFESIONAL, SERVICIO y CITA, claves, restricciones e índices.
-- [02_Agregar_Servicio_A_Citas.sql](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/base-datos/02_Agregar_Servicio_A_Citas.sql): añade IdServicio y su clave foránea a CITA. Esta referencia documenta la migración histórica. Para instalar o actualizar desde el repositorio actual se utiliza el [script unificado](../sistema/base-datos/01_Crear_Base_Datos.sql).
+- [02_Agregar_Servicio_A_Citas.sql](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/base-datos/02_Agregar_Servicio_A_Citas.sql): añade IdServicio y su clave foránea a CITA. Esta referencia documenta la migración histórica. Para instalar o actualizar desde el repositorio actual se utiliza el [script unificado](../../../../sistema/base-datos/01_Crear_Base_Datos.sql).
 
 ### Matriz CRUD
 
@@ -152,10 +152,10 @@ El cambio de estado a Cancelada es una operación UPDATE, no DELETE. La base adm
 ### Mejoras pendientes y comprobación
 
 - Completar edición y baja lógica de catálogos según los requisitos acordados, conservando la integridad referencial.
-- Verificar la preparación de la base siguiendo la [guía de instalación](../sistema/README.md) y documentar los casos de migración y concurrencia.
+- Verificar la preparación de la base siguiendo la [guía de instalación](../../../../sistema/README.md) y documentar los casos de migración y concurrencia.
 - Investigar los indicadores sin cifra observados en la captura del panel.
 - Confirmar versión de SQL Server mediante `SELECT @@VERSION;` y comprobar conexión desde la aplicación.
-- Ejecutar el [plan de pruebas vigente](../pruebas/casos-prueba/PLAN_DE_PRUEBAS.md), especialmente alta, edición, cancelación, solapamiento, citas consecutivas y persistencia al cerrar y abrir el sistema.
+- Ejecutar el [plan de pruebas vigente](../../../../pruebas/casos-prueba/PLAN_DE_PRUEBAS.md), especialmente alta, edición, cancelación, solapamiento, citas consecutivas y persistencia al cerrar y abrir el sistema.
 - Registrar resultados observados, responsable, fecha y capturas; definir copias de seguridad y restauración.
 - Revisar si IdServicio debe ser obligatorio para todas las citas después de migrar registros antiguos.
 
@@ -197,7 +197,7 @@ Esta propuesta constituye una mejora futura: la versión de escritorio es la bas
 ## Evidencias
 
 - [Compilación automatizada exitosa de main, 30/11/2026](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions/runs/46447557200): referencia histórica consignada en el informe original.
-- [Índice vigente de evidencias](../pruebas/evidencias/README.md).
+- [Índice vigente de evidencias](../../../../pruebas/evidencias/README.md).
 - [Capturas históricas de Windows Forms](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/2bb03a10894b418218bcfd9db88933242e072cb5/pruebas/Windows%20Forms%20Evidencias.md): evidencias históricas aportadas por el equipo, no certifican el estado actual.
 - [Código fuente y solución Visual Studio](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/tree/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/codigo).
 - [Scripts de base de datos](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/tree/2bb03a10894b418218bcfd9db88933242e072cb5/sistema/base-datos).

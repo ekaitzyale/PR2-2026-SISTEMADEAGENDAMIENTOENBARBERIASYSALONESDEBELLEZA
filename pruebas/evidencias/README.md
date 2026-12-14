@@ -1,5 +1,7 @@
 # Evidencias del sistema
 
+Para las ejecuciones y capturas del Hito 5, consulta su [índice de evidencias](../hito-5/evidencias/README.md).
+
 Las capturas de esta página corresponden a comprobaciones anteriores aportadas por el equipo. El commit de ejecución no quedó documentado para estas imágenes. Los resultados con la aplicación y la base vigentes se registran en el [plan de pruebas](../casos-prueba/PLAN_DE_PRUEBAS.md).
 
 ## Interfaz Windows Forms

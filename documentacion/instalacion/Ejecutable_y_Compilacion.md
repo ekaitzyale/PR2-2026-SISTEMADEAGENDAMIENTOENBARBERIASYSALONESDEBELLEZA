@@ -10,4 +10,4 @@ msbuild "sistema\codigo\SistemaAgendamiento.sln" /p:Configuration=Release
 
 El binario se genera en `sistema/codigo/SistemaAgendamiento/bin/Release`. El workflow de empaquetado prepara un artefacto de Actions de solo lectura respecto del repositorio. Las descargas de evaluación se administran en la [página de versiones](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases).
 
-[Instrucciones de ejecución](01_INSTALACION_CONFIGURACION_EJECUCION.md)
+[Instrucciones de ejecución](Instalacion_Configuracion_y_Ejecucion.md)

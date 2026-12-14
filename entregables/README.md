@@ -1,11 +1,3 @@
-# Entregables académicos
+# Entregables del Hito 5
 
-Guardar aquí únicamente las versiones finales solicitadas por la consigna y el docente.
-
-Posibles entregables:
-- Informe final en PDF.
-- Manual de usuario o manual técnico, si corresponde.
-- Presentación final exportada, si se solicita una copia.
-- Otros archivos expresamente solicitados.
-
-Los borradores permanecen en sus carpetas de documentación. Antes de entregar, comprobar que los archivos correspondan a la versión final revisada y que los enlaces funcionen.
+El [índice de ocho entregables](../README.md#entregables-del-hito-5) enlaza las versiones de referencia del software, las guías, las pruebas y la presentación. Esta carpeta reúne el [video de demostración](Video_Demostracion.md) y los [informes individuales](contribuciones-individuales/README.md).

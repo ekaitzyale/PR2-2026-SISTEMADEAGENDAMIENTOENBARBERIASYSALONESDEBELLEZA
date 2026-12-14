@@ -1,6 +1,8 @@
 # QA & Acceptance Report — Hito 5
 Equipo Virus · Barber & Beauty · Programación II · 13/12/2026
 
+Este informe conserva el corte de evaluación del 13/12/2026. El [video de demostración](../../entregables/Video_Demostracion.md), el [informe individual de Jairo](../../entregables/contribuciones-individuales/Jairo_Rodriguez.md) y la [versión oficial v1.0.0](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0) se publicaron después de ese corte.
+
 ## Alcance y versión
 Consolidación grupal documental del paquete b235bfe, no una nueva ejecución de pruebas. SHA-256 del ZIP de referencia: `4d3b54d8f065415c7edb9af823467cf758706fb31285f1e3a9dfb8dd65f584ec`. Se evalúan catálogos, citas, agenda, ficha, horarios, bloqueos, persistencia, instalación e integración SQL. El asesor externo es opcional.
 
@@ -13,7 +15,7 @@ Consolidación grupal documental del paquete b235bfe, no una nueva ejecución de
 | Excluida | 1 |
 | Total | 61 |
 
-La [matriz consolidada](hito-5/MATRIZ_QA_CONSOLIDADA.csv) contiene escenario, esperado, obtenido, estado, evidencia, versión y observaciones complementarias declaradas por Leonor. Se conserva la clasificación técnica de la [matriz de referencia](hito-5/MATRIZ_QA_HITO5_b235bfe.csv): no se promueven casos sin evidencia suficiente. No equivale a 61 pruebas aprobadas.
+La [matriz consolidada](MATRIZ_QA_CONSOLIDADA.csv) contiene escenario, esperado, obtenido, estado, evidencia, versión y observaciones complementarias declaradas por Leonor. Se conserva la clasificación técnica de la [matriz de referencia](MATRIZ_QA_HITO5_b235bfe.csv): no se promueven casos sin evidencia suficiente. No equivale a 61 pruebas aprobadas.
 
 ## Ensayos y correcciones
 | Escenario | Esperado | Obtenido |
@@ -26,7 +28,7 @@ La [matriz consolidada](hito-5/MATRIZ_QA_CONSOLIDADA.csv) contiene escenario, es
 | Horarios y bloqueos | Abrir, editar y rechazar bloqueo incompatible | Fallo reproducido en acfe787 y corregido en b235bfe equivalente local |
 | Estado obsoleto | Rechazar cambios sobre turno modificado | Ruta de persistencia rechazó copia obsoleta |
 
-Evidencias: [ensayos técnicos locales](hito-5/ENSAYOS_TECNICOS_LOCALES.md), [registros y capturas](hito-5/evidencias). Correcciones de código: [acfe787](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/commit/acfe787d57794aaa14e94f15797800b3ac03ffc4) y [b235bfe](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/commit/b235bfe780aa3ed3140b747f2329bdc4602ca672).
+Evidencias: [ensayos técnicos locales](ENSAYOS_TECNICOS_LOCALES.md), [registros y capturas](evidencias). Correcciones de código: [acfe787](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/commit/acfe787d57794aaa14e94f15797800b3ac03ffc4) y [b235bfe](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/commit/b235bfe780aa3ed3140b747f2329bdc4602ca672).
 
 ## Aceptación funcional declarada por Leonor
 Según su [informe individual en PR 20](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/pull/20), observó registro y edición de catálogos, precio de corte de Bs 50 a Bs 60, registro y reprogramación de cita a las 18:00, vistas lista/calendario, advertencia de horario ocupado, estados Llegó/Atendida/Cancelada/Ausente, apertura y mensaje de WhatsApp con envío manual (recepción no verificada), maximización/restauración y navegación Tab, foto y consentimiento del asesor sin generación. No se adjuntaron aquí las capturas originales ni se confirmó la versión exacta de esa ejecución. Se registran como declaraciones complementarias, no como pruebas independientes verificadas. El envío manual no acredita el escenario de borrador sin envío.

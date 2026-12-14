@@ -71,7 +71,7 @@ El proyecto no declara paquetes NuGet. El JSON se utiliza como formato de mensaj
 | `sistema/codigo/`<br>`SistemaAgendamiento/` | Proyecto, `Program.cs`, configuración de ejemplo, `Forms/` y `Datos/`. |
 | `sistema/base-datos/`<br>`01_Crear_Base_Datos.sql` | Instalador y actualización del esquema SQL. |
 | `.github/workflows/` | `build.yml` y `paquete-windows.yml`. |
-| `MISION_02_QA/`<br>`documentacion/`<br>`pruebas/` | Guías, modelo de datos, requisitos, casos y evidencias históricas. |
+| `documentacion/historico/misiones/mision-02-qa/`<br>`documentacion/`<br>`pruebas/` | Guías, modelo de datos, requisitos, casos y evidencias históricas. |
 | `documentacion/manual-tecnico/` | Este manual y los recursos gráficos. |
 
 Al iniciar, `Program.Main` configura WinForms, muestra `FrmBienvenida` y ejecuta el bucle de mensajes de `FrmMenu`. La configuración del proyecto está en `App.config`. El ejecutable compilado lee `SistemaAgendamiento.exe.config`.
@@ -188,7 +188,7 @@ Las claves foráneas y los `CHECK` también se aplican a escrituras SQL directas
 | Compilar el código | Visual Studio o MSBuild en Windows, herramientas de desarrollo de escritorio .NET y paquete de destino de .NET Framework 4.8. |
 | Integraciones opcionales | Navegador y acceso a WhatsApp para el borrador. Conexión a Internet, cuenta API, modelo con visión y consentimiento para el asesor. |
 
-[Guía de instalación existente](../../MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md) · [Guía de compilación](../../MISION_02_QA/02_EJECUTABLE_Y_COMPILACION.md)
+[Guía de instalación existente](../instalacion/Instalacion_Configuracion_y_Ejecucion.md) · [Guía de compilación](../instalacion/Ejecutable_y_Compilacion.md)
 
 <a name="s13"></a>
 ## 13. Instalación y configuración
@@ -338,7 +338,7 @@ Ante una pérdida o migración fallida, detenga las escrituras, conserve la base
 
 - [Commit base b235bfe](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/commit/b235bfe780aa3ed3140b747f2329bdc4602ca672), [fuentes](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/tree/b235bfe780aa3ed3140b747f2329bdc4602ca672/sistema/codigo) e [instalador SQL](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/blob/b235bfe780aa3ed3140b747f2329bdc4602ca672/sistema/base-datos/01_Crear_Base_Datos.sql).
 - [Compilación de Actions 48941525758](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions/runs/48941525758) y [empaquetado 48941525761](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions/runs/48941525761), ambos exitosos para el SHA de referencia. SHA-256 del ZIP de evaluación: `4d3b54d8f065415c7edb9af823467cf758706fb31285f1e3a9dfb8dd65f584ec`.
-- [Engineering Review](../../BOOTCAMP_2026_JORNADA_01/ENGINEERING_REVIEW.md), [modelo de datos](../modelo-de-datos.md), [arquitectura documentada](../diagramas/ARQUITECTURA_Y_DATOS.md), [instalación](../../MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md) y [compilación](../../MISION_02_QA/02_EJECUTABLE_Y_COMPILACION.md).
+- [Engineering Review](../historico/bootcamp-2026/jornada-01/Revision_Tecnica.md), [modelo de datos](../modelo-de-datos.md), [arquitectura documentada](../diagramas/ARQUITECTURA_Y_DATOS.md), [instalación](../instalacion/Instalacion_Configuracion_y_Ejecucion.md) y [compilación](../instalacion/Ejecutable_y_Compilacion.md).
 - [Plan histórico de pruebas](../../pruebas/casos-prueba/PLAN_DE_PRUEBAS.md) e [índice de evidencias del repositorio](../../pruebas/evidencias/README.md). Los 47 escenarios históricos corresponden a la ronda RC1.
 
 La carpeta local de evaluación contiene la matriz `MATRIZ_QA_HITO5_b235bfe.csv` y sus evidencias. El consolidado de distintas rondas comprende **61 escenarios, 30 aprobados, 20 parciales, 10 pendientes y 1 excluido**. En horarios se conservan la reproducción en `acfe787` y las 20 comprobaciones del cambio equivalente a `b235bfe`, junto con las compilaciones Debug y Release. La ronda nueva verificó cinco escenarios de la matriz y dejó constancia de sus variantes pendientes.
