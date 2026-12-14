@@ -9,9 +9,9 @@ Sistema de escritorio para gestionar citas de barberías y salones de belleza. E
 
 ## Instalación
 
-[Descargar RC2 para Windows](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0-rc.2/BARBER_BEAUTY_SQL_SERVER.zip)
+[Descargar BARBER & BEAUTY v1.0.0 para Windows](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0/BARBER_BEAUTY_v1.0.0_SQL_SERVER.zip) · [Notas de la versión y SHA-256](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0)
 
-Requiere Windows, .NET Framework 4.8 y SQL Server 2016 SP1 o posterior. Extrae el ZIP, ejecuta el script SQL incluido para instalar o actualizar la base y configura la conexión en `SistemaAgendamiento.exe.config`. Para usar el asesor, define `OPENAI_API_KEY` en Windows.
+Requiere Windows, .NET Framework 4.8 y SQL Server 2016 SP1 o posterior. Extrae el ZIP, ejecuta el script SQL incluido para instalar o actualizar la base y configura la conexión en `SistemaAgendamiento.exe.config`. El asesor de estilo con OpenAI es opcional, experimental y no validado con la API externa.
 
 [Guía de instalación y configuración](MISION_02_QA/01_INSTALACION_CONFIGURACION_EJECUCION.md) · [Compilar desde el código](MISION_02_QA/02_EJECUTABLE_Y_COMPILACION.md)
 

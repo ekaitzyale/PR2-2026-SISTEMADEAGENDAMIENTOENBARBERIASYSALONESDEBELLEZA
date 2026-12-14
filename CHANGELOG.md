@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## v1.0.0
+
+- Versión oficial para Windows con SQL Server. Incluye el ejecutable, una configuración de ejemplo, el instalador SQL único y las instrucciones.
+- Incorpora las correcciones posteriores a RC2 en agenda, concurrencia de reservas y bloqueos, ficha de clientes y apertura de Horarios y descansos.
+- El asesor de estilo con OpenAI permanece opcional, experimental y sin validación con la API externa. La evidencia del Hito 5 corresponde a validación local y conserva sus escenarios pendientes.
+
 ## v1.0.0-rc.2
 
 - Interfaz renovada con navegación, panel principal, agenda y formularios rediseñados.

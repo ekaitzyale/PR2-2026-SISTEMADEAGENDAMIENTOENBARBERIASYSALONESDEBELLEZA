@@ -48,6 +48,6 @@ BARBER & BEAUTY organiza la agenda de una barbería o salón desde una aplicaci�
 - La compilación y el empaquetado de `b235bfe` pasaron en Actions. La matriz reúne 61 escenarios de distintas rondas, con 30 aprobados, 20 parciales, 10 pendientes y 1 excluido. El equipo aún debe registrar la aceptación en otro equipo Windows.
 - La ronda local verificó instalación y reejecución, restauración y migración con integridad, y recuperación de Agenda y Clientes después de una pérdida de acceso a la base temporal. Dos procesos confirmaron que solo una reserva incompatible se guardó. Sigue pendiente repetir la carrera desde los botones de ambas ventanas.
 - Para la exposición comercial, usar los supuestos en bolivianos y el esquema de piloto del [análisis de costos y viabilidad](COSTOS_Y_VIABILIDAD.md).
-- Presentar `b235bfe` como compilación de evaluación posterior a RC2. La versión definitiva sigue pendiente.
+- Presentar `b235bfe` como compilación de evaluación posterior a RC2. La [versión oficial v1.0.0](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0) tiene su propio paquete y notas de publicación.
 
 [Compilación verificada](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions/runs/48941525758) · [Empaquetado verificado](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/actions/runs/48941525761)
