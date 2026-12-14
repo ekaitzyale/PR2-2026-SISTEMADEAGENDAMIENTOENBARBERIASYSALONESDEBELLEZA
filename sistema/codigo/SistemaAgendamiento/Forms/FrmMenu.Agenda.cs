@@ -210,6 +210,7 @@ namespace SistemaAgendamiento.Forms
                 dialogo.Controls.Add(acciones);
                 string siguiente = null;
                 bool editar = false;
+                bool eliminar = false;
                 acciones.Controls.Add(BotonBarra("WhatsApp", (s, e) => AbrirWhatsApp(dialogo, cita)));
                 if (anterior == "Programada" || anterior == "Llegó")
                 {
@@ -227,8 +228,10 @@ namespace SistemaAgendamiento.Forms
                         }));
                     }
                 }
+                acciones.Controls.Add(BotonBarra("Eliminar cita", (s, e) => { eliminar = true; dialogo.Close(); }));
                 dialogo.ShowDialog(this);
-                if (editar)
+                if (eliminar) await EliminarRegistroAsync("Citas", cita);
+                else if (editar)
                 {
                     using (var editor = new FrmCita(id))
                         if (editor.ShowDialog(this) == DialogResult.OK) await CargarTabla();

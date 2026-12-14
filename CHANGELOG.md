@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## v1.0.1
+
+- Preparación automática del catálogo configurado cuando falta o está vacío. Se utiliza el mismo instalador SQL que en la instalación manual.
+- Actualización de catálogos antiguos que carecían de la columna `Activo`.
+- Eliminación confirmada de citas y registros de catálogo. Se protegen las relaciones y se comprueba la vigencia de la fila seleccionada.
+
 ## v1.0.0
 
 - Versión oficial para Windows con SQL Server. Incluye el ejecutable, una configuración de ejemplo, el instalador SQL único y las instrucciones.

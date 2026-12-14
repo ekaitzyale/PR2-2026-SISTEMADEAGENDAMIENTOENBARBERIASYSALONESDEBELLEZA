@@ -9,7 +9,7 @@ Sistema de escritorio para gestionar citas de barberías y salones de belleza. E
 
 ## Instalación
 
-[Descargar BARBER & BEAUTY v1.0.0 para Windows](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.0/BARBER_BEAUTY_v1.0.0_SQL_SERVER.zip) · [Notas de la versión y SHA-256](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.0)
+[Descargar BARBER & BEAUTY v1.0.1 para Windows](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/download/v1.0.1/BARBER_BEAUTY_v1.0.1_SQL_SERVER.zip) · [Notas de la versión y SHA-256](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/releases/tag/v1.0.1)
 
 Requiere Windows, .NET Framework 4.8 y SQL Server 2016 SP1 o posterior. Extrae el ZIP, ejecuta el script SQL incluido para instalar o actualizar la base y configura la conexión en `SistemaAgendamiento.exe.config`. El asesor de estilo con OpenAI es opcional, experimental y no validado con la API externa.
 
@@ -28,7 +28,7 @@ Requiere Windows, .NET Framework 4.8 y SQL Server 2016 SP1 o posterior. Extrae e
 | 07 | Presentación y defensa técnica | [PDF](presentacion/Barber_Beauty_Demo_Day.pdf) · [PowerPoint](presentacion/Barber_Beauty_Demo_Day.pptx) · [Base técnica](presentacion/BASE_TECNICA_PITCH.md) · [Costos y viabilidad](presentacion/COSTOS_Y_VIABILIDAD.md) |
 | 08 | Informes individuales de contribución | [Ekaitz, Leonor y Jairo](entregables/contribuciones-individuales/README.md) |
 
-El informe de QA y el video identifican la compilación de evaluación `b235bfe`. La distribución oficial está en v1.0.0.
+El informe de QA y el video identifican la compilación de evaluación `b235bfe`. La fila 01 conserva la entrega original del Hito 5. La descarga vigente está en la sección de instalación.
 
 ## Repositorio
 

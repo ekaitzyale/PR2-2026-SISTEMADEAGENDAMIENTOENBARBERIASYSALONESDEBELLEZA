@@ -8,7 +8,7 @@ namespace SistemaAgendamiento.Forms
     {
         private readonly Timer temporizador;
 
-        public FrmBienvenida()
+        public FrmBienvenida(bool cierreAutomatico = true)
         {
             Text = "Barber & Beauty";
             FormBorderStyle = FormBorderStyle.None;
@@ -42,7 +42,7 @@ namespace SistemaAgendamiento.Forms
                 temporizador.Stop();
                 Close();
             };
-            Shown += (s, e) => temporizador.Start();
+            if (cierreAutomatico) Shown += (s, e) => temporizador.Start();
         }
 
         protected override void Dispose(bool disposing)

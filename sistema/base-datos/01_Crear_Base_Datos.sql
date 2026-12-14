@@ -3,7 +3,7 @@
  Equipo: Virus
  Base de datos: SistemaAgendamiento
  Motor: Microsoft SQL Server
- Crea las cuatro tablas del MVP y actualiza las instalaciones anteriores.
+ Crea las seis tablas y actualiza las instalaciones anteriores compatibles.
  Las citas existentes sin servicio conservan IdServicio en NULL.
  Ejecutar desde SQL Server Management Studio (SSMS).
 */
@@ -15,10 +15,17 @@ END
 GO
 
 USE SistemaAgendamiento;
+-- INICIO_ESQUEMA_APLICACION
 SET XACT_ABORT ON;
 
 BEGIN TRY
     BEGIN TRANSACTION;
+    DECLARE @bloqueoEsquema INT;
+    EXEC @bloqueoEsquema = sys.sp_getapplock
+        @Resource = N'BarberBeauty:Esquema', @LockMode = 'Exclusive',
+        @LockOwner = 'Transaction', @LockTimeout = 30000;
+    IF @bloqueoEsquema < 0
+        THROW 51000, 'No se pudo obtener el acceso exclusivo al esquema.', 1;
 
     /* 1. CLIENTE */
     IF OBJECT_ID(N'dbo.CLIENTE', N'U') IS NULL
@@ -61,6 +68,12 @@ BEGIN TRY
             CONSTRAINT CK_SERVICIO_Precio CHECK (Precio >= 0)
         );
     END
+
+    /* Completar instalaciones anteriores sin sobrescribir catálogos existentes. */
+    IF COL_LENGTH(N'dbo.PROFESIONAL', N'Activo') IS NULL
+        ALTER TABLE dbo.PROFESIONAL ADD Activo BIT NOT NULL CONSTRAINT DF_PROFESIONAL_Activo DEFAULT (1) WITH VALUES;
+    IF COL_LENGTH(N'dbo.SERVICIO', N'Activo') IS NULL
+        ALTER TABLE dbo.SERVICIO ADD Activo BIT NOT NULL CONSTRAINT DF_SERVICIO_Activo DEFAULT (1) WITH VALUES;
 
     /* 4. CITA */
     IF OBJECT_ID(N'dbo.CITA', N'U') IS NULL
@@ -189,6 +202,7 @@ BEGIN CATCH
         ROLLBACK TRANSACTION;
     THROW;
 END CATCH;
+-- FIN_ESQUEMA_APLICACION
 
 /* Verificar las tablas creadas */
 SELECT TABLE_NAME AS Tabla

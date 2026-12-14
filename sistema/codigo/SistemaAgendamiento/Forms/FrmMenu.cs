@@ -351,6 +351,11 @@ namespace SistemaAgendamiento.Forms
                     var registro = RegistroSeleccionado();
                     if (registro != null) await NuevoRegistro(registro);
                 }));
+                barra.Controls.Add(BotonBarra("Eliminar registro", async (s, e) =>
+                {
+                    var registro = RegistroSeleccionado();
+                    if (registro != null) await EliminarRegistroAsync(modulo, registro);
+                }));
                 if (modulo == "Clientes")
                 {
                     barra.Controls.Add(BotonBarra("Ficha e historial", async (s, e) => await AbrirFicha()));
@@ -614,6 +619,68 @@ namespace SistemaAgendamiento.Forms
                 tabla.SelectedRows[0].DataBoundItem is DataRowView fila) return fila.Row;
             MessageBox.Show(this, "Selecciona un registro en el listado.");
             return null;
+        }
+
+        private bool eliminandoRegistro;
+
+        private async Task EliminarRegistroAsync(string modulo, DataRow registro)
+        {
+            if (eliminandoRegistro) return;
+            eliminandoRegistro = true;
+            try
+            {
+                string nombre = modulo == "Citas" ? "la cita seleccionada" : Convert.ToString(registro["Nombre"]);
+                if (MessageBox.Show(this, "¿Eliminar definitivamente " + nombre + "? Esta acción no se puede deshacer.",
+                    "Confirmar eliminación", MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                    MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+                int filas = await BorrarRegistroAsync(modulo, registro);
+                if (IsDisposed) return;
+                if (filas == 0)
+                    MessageBox.Show(this, "El registro cambió o ya fue eliminado. Actualiza el listado y vuelve a seleccionarlo.");
+                if (moduloActual == modulo) await CargarTabla();
+            }
+            catch (SqlException ex) when (ex.Number == 547)
+            {
+                if (!IsDisposed)
+                    MessageBox.Show(this, "El registro tiene citas, horarios, bloqueos u otros datos relacionados. No se eliminó ningún dato.");
+            }
+            catch (Exception ex) { MostrarError("No se pudo eliminar el registro. Comprueba la conexión.", ex); }
+            finally { eliminandoRegistro = false; }
+        }
+
+        private static Task<int> BorrarRegistroAsync(string modulo, DataRow fila)
+        {
+            switch (modulo)
+            {
+                case "Clientes":
+                    return EjecutarAsync(@"DELETE dbo.CLIENTE WHERE IdCliente=@id AND NOT EXISTS (
+                            SELECT Nombre, Telefono, Email EXCEPT SELECT @nombre, @telefono, @email)",
+                        Parametro("@id", SqlDbType.Int, fila["IdCliente"]), Parametro("@nombre", SqlDbType.NVarChar, fila["Nombre"]),
+                        Parametro("@telefono", SqlDbType.NVarChar, fila["Telefono"]), Parametro("@email", SqlDbType.NVarChar, fila["Email"]));
+                case "Profesionales":
+                    return EjecutarAsync(@"DELETE dbo.PROFESIONAL WHERE IdProfesional=@id AND NOT EXISTS (
+                            SELECT Nombre, Especialidad, Activo EXCEPT SELECT @nombre, @especialidad, @activo)",
+                        Parametro("@id", SqlDbType.Int, fila["IdProfesional"]), Parametro("@nombre", SqlDbType.NVarChar, fila["Nombre"]),
+                        Parametro("@especialidad", SqlDbType.NVarChar, fila["Especialidad"]), Parametro("@activo", SqlDbType.Bit, fila["Activo"]));
+                case "Servicios":
+                    return EjecutarAsync(@"DELETE dbo.SERVICIO WHERE IdServicio=@id AND NOT EXISTS (
+                            SELECT Nombre, DuracionMinutos, Precio, Activo EXCEPT SELECT @nombre, @duracion, @precio, @activo)",
+                        Parametro("@id", SqlDbType.Int, fila["IdServicio"]), Parametro("@nombre", SqlDbType.NVarChar, fila["Nombre"]),
+                        Parametro("@duracion", SqlDbType.Int, fila["DuracionMinutos"]), Parametro("@precio", SqlDbType.Decimal, fila["Precio"]),
+                        Parametro("@activo", SqlDbType.Bit, fila["Activo"]));
+                case "Citas":
+                    return EjecutarAsync(@"DELETE dbo.CITA WHERE IdCita=@id AND Estado=@estado AND NOT EXISTS (
+                            SELECT IdCliente, IdProfesional, IdServicio, FechaHoraInicio, FechaHoraFin,
+                                CONVERT(VARBINARY(500), Observacion), DATALENGTH(Observacion)
+                            EXCEPT SELECT @cliente, @profesional, @servicio, @inicio, @fin,
+                                CONVERT(VARBINARY(500), @nota), DATALENGTH(@nota))",
+                        Parametro("@id", SqlDbType.Int, fila["IdCita"]), Parametro("@estado", SqlDbType.NVarChar, fila["Estado"]),
+                        Parametro("@cliente", SqlDbType.Int, fila["IdCliente"]), Parametro("@profesional", SqlDbType.Int, fila["IdProfesional"]),
+                        Parametro("@servicio", SqlDbType.Int, fila["IdServicio"]), Parametro("@inicio", SqlDbType.DateTime2, fila["FechaHoraInicio"]),
+                        Parametro("@fin", SqlDbType.DateTime2, fila["FechaHoraFin"]), Parametro("@nota", SqlDbType.NVarChar, fila["Observacion"]));
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(modulo));
+            }
         }
 
         private async Task NuevoRegistro(DataRow original = null)
