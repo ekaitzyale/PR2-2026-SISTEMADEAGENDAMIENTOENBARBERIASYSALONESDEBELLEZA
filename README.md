@@ -28,5 +28,6 @@ Requiere Windows, .NET Framework 4.8 y SQL Server 2016 SP1 o posterior. Extrae e
 
 - **04 · Manual técnico y de despliegue.** [Markdown](documentacion/manual-tecnico/Manual_Tecnico_Despliegue.md) · [PDF](documentacion/manual-tecnico/Manual_Tecnico_Despliegue.pdf)
 - **08 · Informe individual de Ekaitz Yale Yauli.** [Markdown](entregables/contribuciones-individuales/Ekaitz_Yale.md) · [PDF](entregables/contribuciones-individuales/Ekaitz_Yale.pdf)
+- **07 · Presentación Demo Day, con aporte de Leonor Alejandra Almanza Arroyo.** [PDF](presentacion/Barber_Beauty_Demo_Day.pdf) · [PowerPoint](presentacion/Barber_Beauty_Demo_Day.pptx)
 - **Apoyo al entregable 07.** [Base técnica para el pitch](presentacion/BASE_TECNICA_PITCH.md) · [Costos y viabilidad comercial](presentacion/COSTOS_Y_VIABILIDAD.md)
 - **Validación del Hito 5.** [Matriz QA de 61 escenarios](pruebas/hito-5/MATRIZ_QA_HITO5_b235bfe.csv) · [Ensayos técnicos locales](pruebas/hito-5/ENSAYOS_TECNICOS_LOCALES.md) · [Evidencias](pruebas/hito-5/evidencias/)

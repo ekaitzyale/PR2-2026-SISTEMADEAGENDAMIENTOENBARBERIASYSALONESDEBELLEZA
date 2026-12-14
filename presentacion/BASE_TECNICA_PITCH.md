@@ -3,6 +3,8 @@
 **BARBER & BEAUTY | Equipo Virus | Hito 5**  
 Material de apoyo para Leonor Alejandra Almanza Arroyo. Referencia técnica: [commit b235bfe](https://github.com/ekaitzyale/PR2-2026-SISTEMADEAGENDAMIENTOENBARBERIASYSALONESDEBELLEZA/commit/b235bfe780aa3ed3140b747f2329bdc4602ca672).
 
+[Presentación Demo Day (PDF)](Barber_Beauty_Demo_Day.pdf) · [Archivo editable (PowerPoint)](Barber_Beauty_Demo_Day.pptx)
+
 ## Qué mostrar
 
 BARBER & BEAUTY organiza la agenda de una barbería o salón desde una aplicación de escritorio. El recorrido más representativo es elegir cliente, profesional y servicio, seleccionar un hueco y confirmar la cita. La agenda visual guía la selección. Al guardar, el sistema vuelve a comprobar duración, horario, descansos, bloqueos y cruces con otras reservas.
